@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+
+# Giữ cấu trúc thư mục dữ liệu nhưng không commit dữ liệu.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
