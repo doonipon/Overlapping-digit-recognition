@@ -1,43 +1,41 @@
-# Việc cần làm trước khi viết code
+# Phân công tìm hiểu ban đầu
 
-## 1. Mô tả bài toán bằng ví dụ
+**Giai đoạn hiện tại:** tìm hiểu bài toán, dữ liệu và hướng giải; chưa viết code.
 
-**Cần làm**
+Mỗi người cập nhật tiến độ trong GitHub Issue được giao. Khi hoàn thành, đăng kết quả ngắn gọn kèm ảnh ví dụ hoặc liên kết nguồn. Nhóm chỉ đánh dấu hoàn thành sau khi có kết quả để mọi người cùng xem.
 
-- Tìm hoặc tự vẽ 3–5 ảnh ví dụ: chữ số đứng riêng, chạm nhau và đè lên nhau.
-- Với mỗi ảnh, viết kết quả mong muốn: có bao nhiêu chữ số, là những số nào, có cần ảnh tách riêng từng số không.
-- Chọn trường hợp nhóm sẽ xử lý trước, ví dụ ảnh chỉ có **2 chữ số đè lên nhau**.
+## 1. Xác định phạm vi bài toán — `TahoPhuong`
 
-**Kết quả cần có:** một mô tả ngắn về **đầu vào**, **đầu ra** và phạm vi đề tài để đưa vào README.
+- [ ] Tìm hoặc tự vẽ 3–5 ảnh ví dụ: chữ số đứng riêng, chạm nét và đè lên nhau.
+- [ ] Với mỗi ảnh, ghi số lượng chữ số, nhãn đúng và liệu có cần tách thành ảnh riêng từng số.
+- [ ] Đề xuất phạm vi đầu tiên, ví dụ mỗi ảnh có 2 chữ số đè lên nhau.
+- [ ] Viết 3–5 câu mô tả đầu vào, đầu ra và những trường hợp chưa xử lý.
 
-## 2. Tìm hiểu dữ liệu
+**Kết quả cần nộp:** ảnh ví dụ và mô tả phạm vi trong Issue #1. Sau khi cả nhóm đồng ý, đưa phần mô tả đã chốt vào README.
 
-**Cần làm**
+## 2. Tìm và đánh giá dữ liệu — `QuynhAnh17122006`
 
-- Tìm bộ ảnh chữ số viết tay và kiểm tra có sẵn ảnh chồng chéo hay chưa.
-- Nếu chưa có, tìm hiểu cách ghép hai ảnh chữ số để tạo ảnh chồng chéo và nhãn tương ứng.
-- Ghi lại nguồn dữ liệu, kích thước ảnh, số lượng ảnh, loại nhãn và điều kiện sử dụng.
-- Xem thử một vài ảnh để chắc rằng dữ liệu giống với bài toán nhóm đã chọn.
+- [ ] Tìm ít nhất một bộ dữ liệu chữ số viết tay có thể dùng; ghi link nguồn và điều kiện sử dụng.
+- [ ] Ghi số lượng ảnh, kích thước ảnh và loại nhãn có sẵn.
+- [ ] Kiểm tra bộ dữ liệu đã có ảnh chữ số chồng chéo hay chưa; xem thử vài ảnh cụ thể.
+- [ ] Nếu chưa có ảnh chồng chéo, đề xuất cách ghép 2 ảnh chữ số và tạo nhãn đúng cho ảnh ghép.
+- [ ] Nêu điểm phù hợp và điểm còn thiếu so với phạm vi nhóm chọn.
 
-**Kết quả cần có:** ít nhất một phương án dữ liệu khả thi và các điểm còn thiếu.
+**Kết quả cần nộp:** một phương án dữ liệu khả thi, kèm nguồn, vài ảnh mẫu và nhận xét ngắn. Đăng trong Issue được giao sau khi tạo.
 
-## 3. Khảo sát cách giải
+## 3. Khảo sát cách giải — `doonipon`
 
-**Cần làm**
+- [ ] Tìm hiểu hướng tách từng chữ số rồi nhận dạng.
+- [ ] Tìm hiểu hướng nhận dạng trực tiếp từ ảnh chồng chéo.
+- [ ] Với mỗi hướng, ghi các bước chính, loại dữ liệu/nhãn cần có, ưu điểm và khó khăn.
+- [ ] Đề xuất một cách làm đơn giản để làm mốc so sánh.
+- [ ] Đề xuất cách đánh giá: đúng từng chữ số, đúng cả ảnh và/hoặc chất lượng ảnh tách.
 
-- Tìm hiểu một cách đơn giản để làm mốc so sánh.
-- Tìm hiểu hướng **tách từng chữ số rồi nhận dạng** và hướng **nhận dạng trực tiếp từ ảnh chồng chéo**.
-- Với mỗi hướng, ghi: cần loại nhãn nào, các bước chính, ưu điểm, khó khăn và khả năng làm được trong thời gian của nhóm.
-- Ghi tóm tắt vào [RESEARCH.md](RESEARCH.md); thêm liên kết nguồn ngay dưới phần đã đọc.
+**Kết quả cần nộp:** bảng so sánh ngắn hai hướng, có link nguồn và đề xuất hướng làm đầu tiên. Đăng trong Issue được giao sau khi tạo.
 
-**Kết quả cần có:** bảng hoặc đoạn so sánh ngắn để nhóm chọn hướng làm.
+## 4. Cả nhóm chốt hướng làm
 
-## 4. Họp nhóm và chốt hướng ban đầu
+- [ ] Xem kết quả của cả ba người và thống nhất phạm vi bài toán.
+- [ ] Chọn dữ liệu, hướng giải đầu tiên và cách đánh giá.
+- [ ] Ghi quyết định đã thống nhất vào README, rồi mới chia việc viết code.
 
-**Cần làm**
-
-- Chọn phạm vi bài toán, phương án dữ liệu và hướng giải đầu tiên.
-- Chọn cách đánh giá: đúng từng chữ số, đúng cả ảnh, và/hoặc chất lượng ảnh tách.
-- Ghi quyết định vào README, sau đó mới chia việc triển khai.
-
-**Kết quả cần có:** mọi thành viên hiểu cùng một đầu vào, đầu ra, dữ liệu và mục tiêu đánh giá.
