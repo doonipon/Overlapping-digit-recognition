@@ -2,11 +2,11 @@
 
 ## 1. Thông tin bộ dữ liệu
 - **Tên bộ dữ liệu:** MNIST Dataset
-- **Link tải gốc:** [Kaggle - MNIST Dataset](https://www.kaggle.com/datasets/hojjatk/mnist-dataset)
-- **Điều kiện sử dụng:** Miễn phí cho mục đích học tập và nghiên cứu.
+- **Link tải:** [Kaggle - MNIST Dataset](https://www.kaggle.com/datasets/hojjatk/mnist-dataset)
+- **Điều kiện sử dụng:** Cần kiểm tra điều kiện sử dụng tại nguồn tải trước khi chia sẻ lại dữ liệu hoặc ảnh mẫu.
 
 ## 2. Hướng dẫn tải và cài đặt
-Vì bộ dữ liệu lớn, **tuyệt đối không đưa dữ liệu ảnh lên GitHub**. Các thành viên trong nhóm vui lòng làm theo các bước sau để thiết lập trên máy cá nhân:
+Vì bộ dữ liệu có nhiều ảnh, nhóm lưu dữ liệu gốc trên máy từng thành viên, không commit các tệp dữ liệu vào repo. Các thành viên trong nhóm vui lòng làm theo các bước sau để thiết lập trên máy cá nhân:
 1. Truy cập link Kaggle trên và tải về toàn bộ các file nén/ubyte.
 2. Lưu các file dữ liệu gốc vào thư mục `data/raw/` của dự án.
 3. **Cấu trúc thư mục sau khi tải về phải như sau:**
@@ -27,12 +27,12 @@ Vì bộ dữ liệu lớn, **tuyệt đối không đưa dữ liệu ảnh lên
 
 ## 4. Đề xuất cách ghép ảnh và tạo nhãn
 - **Hiện trạng:** Bộ dữ liệu rất chuẩn và phổ biến, tuy nhiên đây chỉ là các chữ số đơn lẻ, hoàn toàn chưa có sự chồng chéo.
-- **Giải pháp đề xuất:** Nhóm sẽ sử dụng các chữ số đơn lẻ này làm nguồn. Sau đó, viết một đoạn mã Python để bốc ngẫu nhiên 2 chữ số, dịch chuyển tọa độ và chồng pixel lên nhau nhằm tạo ra bộ ảnh chữ số chồng chéo phù hợp với yêu cầu của đề tài. Mã nguồn (script) tạo dữ liệu này sẽ được chia sẻ lên kho lưu trữ sau.Về phần nhãn: Mã nguồn cũng sẽ tự động tạo nhãn kép dạng mảng (ví dụ `[3, 5]`) tương ứng với 2 chữ số gốc đã được ghép đè lên nhau.
+- **Giải pháp đề xuất:** Nhóm sẽ sử dụng các chữ số đơn lẻ này làm nguồn. Sau đó, viết một đoạn mã Python để bốc ngẫu nhiên 2 chữ số, dịch chuyển tọa độ và chồng pixel lên nhau nhằm tạo ra bộ ảnh chữ số chồng chéo phù hợp với yêu cầu của đề tài. Mã nguồn tạo dữ liệu này sẽ được chia sẻ lên repo sau. Mỗi ảnh ghép có đúng hai nhãn, lưu dạng cặp được sắp xếp tăng dần: `[3, 8]` và `[8, 3]` là cùng đáp án, còn `[3, 3]` vẫn hợp lệ. Không dùng nhãn kiểu chỉ ghi chữ số có xuất hiện vì sẽ mất trường hợp hai số giống nhau. Chia ảnh gốc thành tập huấn luyện và kiểm tra trước khi ghép để tránh một ảnh gốc xuất hiện ở cả hai tập.
 
 ## 5. Điểm phù hợp và điểm còn thiếu so với phạm vi đề tài
 - **Điểm phù hợp:** 
-  - **Dữ liệu sạch và chuẩn:** MNIST đã được gán nhãn chính xác tuyệt đối, ảnh đen trắng (grayscale) kích thước nhỏ (28x28).
-  - **Tối ưu tài nguyên:** Giúp nhóm dễ dàng thao tác tính toán ma trận điểm ảnh (pixel) để tạo ảnh ghép, đồng thời thời gian huấn luyện mô hình (training) sẽ rất nhanh, phù hợp với tài nguyên máy tính cá nhân của sinh viên.
+  - **Dữ liệu sạch và chuẩn:** MNIST có nhãn chữ số đi kèm, ảnh đen trắng (grayscale) kích thước nhỏ (28x28).
+  - **Tối ưu tài nguyên:** Giúp nhóm dễ dàng thao tác tính toán ma trận điểm ảnh (pixel) để tạo ảnh ghép, và thuận tiện để thử mô hình mốc trên máy cá nhân, phù hợp với tài nguyên máy tính cá nhân của sinh viên.
 - **Điểm còn thiếu:**
   - **Thiếu tính chồng chéo thực tế:** Bộ gốc chỉ là các chữ số đơn lẻ, đứng một mình ở trung tâm bức ảnh.
-  - **Thiếu độ nhiễu:** Các chữ số đều đã được chuẩn hóa kích thước và nét chữ khá rõ. Trong thực tế, dữ liệu chữ số chồng chéo có thể bị mờ, kích thước to nhỏ không đều hoặc nét bút khác nhau. Nhóm sẽ cần dùng các kỹ thuật Data Augmentation (xoay, kéo giãn, thêm nhiễu) trong quá trình viết script ghép ảnh để bù đắp điểm thiếu hụt này.
+  - **Thiếu độ nhiễu:** Các chữ số đều đã được chuẩn hóa kích thước và nét chữ khá rõ. Trong thực tế, dữ liệu chữ số chồng chéo có thể bị mờ, kích thước to nhỏ không đều hoặc nét bút khác nhau. Có thể thử tăng cường dữ liệu (xoay, kéo giãn, thêm nhiễu) khi tạo ảnh ghép. Cách này chưa thay thế việc thu thập và đánh giá riêng ảnh chữ số chồng chéo ngoài thực tế mà nhóm đã chọn.
