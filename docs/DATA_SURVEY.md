@@ -27,7 +27,7 @@ Vì bộ dữ liệu có nhiều ảnh, nhóm lưu dữ liệu gốc trên máy 
 
 ## 4. Đề xuất cách ghép ảnh và tạo nhãn
 - **Hiện trạng:** Bộ dữ liệu rất chuẩn và phổ biến, tuy nhiên đây chỉ là các chữ số đơn lẻ, hoàn toàn chưa có sự chồng chéo.
-- **Giải pháp đề xuất:** Nhóm sẽ sử dụng các chữ số đơn lẻ này làm nguồn. Sau đó, viết một đoạn mã Python để bốc ngẫu nhiên 2 chữ số, dịch chuyển tọa độ và chồng pixel lên nhau nhằm tạo ra bộ ảnh chữ số chồng chéo phù hợp với yêu cầu của đề tài. Mã nguồn tạo dữ liệu này sẽ được chia sẻ lên repo sau. Mỗi ảnh ghép có đúng hai nhãn, lưu dạng cặp được sắp xếp tăng dần: `[3, 8]` và `[8, 3]` là cùng đáp án, còn `[3, 3]` vẫn hợp lệ. Không dùng nhãn kiểu chỉ ghi chữ số có xuất hiện vì sẽ mất trường hợp hai số giống nhau. Chia ảnh gốc thành tập huấn luyện và kiểm tra trước khi ghép để tránh một ảnh gốc xuất hiện ở cả hai tập.
+- **Giải pháp đề xuất:** Nhóm sẽ sử dụng các chữ số đơn lẻ này làm nguồn. Sau đó, viết một đoạn mã Python để bốc ngẫu nhiên 2 chữ số, dịch chuyển tọa độ và chồng pixel lên nhau nhằm tạo ra bộ ảnh chữ số chồng chéo phù hợp với yêu cầu của đề tài. Mã nguồn tạo dữ liệu này sẽ được chia sẻ lên repo sau. Mỗi ảnh ghép có đúng hai nhãn. Sắp xếp hai nhãn tăng dần trước khi lưu và đánh giá: `[8, 3]` được chuẩn hóa thành `[3, 8]`, còn `[3, 3]` vẫn hợp lệ. Không dùng nhãn kiểu chỉ ghi chữ số có xuất hiện vì sẽ mất trường hợp hai số giống nhau. Chia ảnh gốc thành tập huấn luyện và kiểm tra trước khi ghép để tránh một ảnh gốc xuất hiện ở cả hai tập.
 
 ## 5. Điểm phù hợp và điểm còn thiếu so với phạm vi đề tài
 - **Điểm phù hợp:** 
