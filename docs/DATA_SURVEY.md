@@ -25,6 +25,14 @@ Vì bộ dữ liệu lớn, **tuyệt đối không đưa dữ liệu ảnh lên
 - **Xem ảnh mẫu:** Do dữ liệu gốc lưu dưới định dạng tệp nhị phân (`.ubyte`), không thể xem trực tiếp như file ảnh thông thường. Mình đã chạy code để đọc và hiển thị ảnh mẫu, mọi người xem trực tiếp tại đây:
 **[Link Google Colab - Đọc và hiển thị ảnh MNIST](https://colab.research.google.com/drive/1ROudnkPgqXnZ_7V4lYlKWJtoTNR1cXok)**
 
-## 4. Nhận xét & Đánh giá mức độ phù hợp
+## 4. Đề xuất cách ghép ảnh và tạo nhãn
 - **Hiện trạng:** Bộ dữ liệu rất chuẩn và phổ biến, tuy nhiên đây chỉ là các chữ số đơn lẻ, hoàn toàn chưa có sự chồng chéo.
-- **Giải pháp đề xuất:** Nhóm sẽ sử dụng các chữ số đơn lẻ này làm nguồn. Sau đó, viết một đoạn mã Python để bốc ngẫu nhiên 2 chữ số, dịch chuyển tọa độ và chồng pixel lên nhau nhằm tạo ra bộ ảnh chữ số chồng chéo phù hợp với yêu cầu của đề tài. Mã nguồn (script) tạo dữ liệu này sẽ được chia sẻ lên kho lưu trữ sau.
+- **Giải pháp đề xuất:** Nhóm sẽ sử dụng các chữ số đơn lẻ này làm nguồn. Sau đó, viết một đoạn mã Python để bốc ngẫu nhiên 2 chữ số, dịch chuyển tọa độ và chồng pixel lên nhau nhằm tạo ra bộ ảnh chữ số chồng chéo phù hợp với yêu cầu của đề tài. Mã nguồn (script) tạo dữ liệu này sẽ được chia sẻ lên kho lưu trữ sau.Về phần nhãn: Mã nguồn cũng sẽ tự động tạo nhãn kép dạng mảng (ví dụ `[3, 5]`) tương ứng với 2 chữ số gốc đã được ghép đè lên nhau.
+
+## 5. Điểm phù hợp và điểm còn thiếu so với phạm vi đề tài
+- **Điểm phù hợp:** 
+  - **Dữ liệu sạch và chuẩn:** MNIST đã được gán nhãn chính xác tuyệt đối, ảnh đen trắng (grayscale) kích thước nhỏ (28x28).
+  - **Tối ưu tài nguyên:** Giúp nhóm dễ dàng thao tác tính toán ma trận điểm ảnh (pixel) để tạo ảnh ghép, đồng thời thời gian huấn luyện mô hình (training) sẽ rất nhanh, phù hợp với tài nguyên máy tính cá nhân của sinh viên.
+- **Điểm còn thiếu:**
+  - **Thiếu tính chồng chéo thực tế:** Bộ gốc chỉ là các chữ số đơn lẻ, đứng một mình ở trung tâm bức ảnh.
+  - **Thiếu độ nhiễu:** Các chữ số đều đã được chuẩn hóa kích thước và nét chữ khá rõ. Trong thực tế, dữ liệu chữ số chồng chéo có thể bị mờ, kích thước to nhỏ không đều hoặc nét bút khác nhau. Nhóm sẽ cần dùng các kỹ thuật Data Augmentation (xoay, kéo giãn, thêm nhiễu) trong quá trình viết script ghép ảnh để bù đắp điểm thiếu hụt này.
