@@ -6,7 +6,7 @@ Mỗi người cập nhật tiến độ trong GitHub Issue được giao. Khi h
 
 ## 1. Xác định phạm vi bài toán — `TahoPhuong`
 
-- [ ] Tìm hoặc tự vẽ 3–5 ảnh ví dụ: chữ số đứng riêng, chạm nét và đè lên nhau.
+- [ ] Tìm hoặc tự vẽ 15 ảnh ví dụ: 5 ảnh chữ số đứng riêng, 5 ảnh chữ số chạm nét và 5 ảnh chữ số đè lên nhau.
 - [ ] Với mỗi ảnh, ghi số lượng chữ số, nhãn đúng và liệu có cần tách thành ảnh riêng từng số.
 - [ ] Đề xuất phạm vi đầu tiên, ví dụ mỗi ảnh có 2 chữ số đè lên nhau.
 - [ ] Viết 3–5 câu mô tả đầu vào, đầu ra và những trường hợp chưa xử lý.
