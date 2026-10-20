@@ -18,7 +18,7 @@ Vì bộ dữ liệu lớn, **tuyệt đối không đưa dữ liệu ảnh lên
    │       ├── train-labels-idx1-ubyte
    │       ├── t10k-images-idx3-ubyte
    │       └── t10k-labels-idx1-ubyte
-
+   ```
 ## 3. Chi tiết Dữ liệu & Ảnh mẫu
 - **Số lượng ảnh:** 60.000 ảnh train / 10.000 ảnh test.
 - **Loại nhãn:** Các chữ số từ 0 đến 9.
