@@ -1,43 +1,38 @@
 # Phân tách và nhận dạng chữ số chồng chéo
 
-Đề tài môn **Nhập môn AI**: tìm hiểu cách nhận dạng hai chữ số viết tay chồng chéo trong ảnh.
+Đề tài môn **Nhập môn AI**. Mô hình chính dự kiến là **CapsNet 65 lớp cải biên** để nhận dạng ảnh chứa một hoặc hai chữ số viết tay.
 
-## Phạm vi đã chốt
+## Phạm vi
 
-- Mỗi ảnh cần nhận dạng **hai chữ số**; đầu ra chỉ cần **hai nhãn**, chưa yêu cầu tạo hai ảnh chữ số tách riêng.
-- Cho phép hai chữ số có cùng giá trị, ví dụ `(3,3)`.
-- Không xét thứ tự: `(3,8)` và `(8,3)` là cùng một đáp án.
-- Nhóm dùng ảnh ghép từ chữ số viết tay và ảnh chữ số chồng chéo ngoài thực tế. Kết quả trên hai nguồn ảnh cần được đánh giá riêng.
-- Thời gian dự kiến để thực hiện là khoảng **6 tuần**.
+- Đầu vào là ảnh có **một hoặc hai chữ số**; hai số có thể đứng riêng, chạm nét hoặc chồng lên nhau. Ảnh có từ ba số trở lên nằm ngoài phạm vi.
+- Đầu ra là danh sách **một hoặc hai nhãn**. `[3]` khác `[3,3]`; `[3,8]` và `[8,3]` là cùng đáp án. Không yêu cầu xuất ảnh tách riêng.
+- Mô hình chưa được thiết kế để tự phát hiện hoặc từ chối ảnh ngoài phạm vi.
+- Dùng MNIST để tạo ảnh tổng hợp và thu thập ảnh thực tế; đánh giá riêng từng nguồn và nhóm số lượng chữ số.
+- Thời gian triển khai dự kiến: **4 tuần**. MNIST là nguồn chính dự kiến; đầu vào 36×36 chỉ khóa sau pilot dữ liệu và benchmark Colab ngày 1–3.
 
-Các ví dụ cụ thể và giới hạn trường hợp xử lý đang được bổ sung tại [Issue #1](https://github.com/doonipon/Overlapping-digit-recognition/issues/1).
+## Tài liệu
 
-## Mục tiêu
+Vào [mục lục tài liệu](docs/README.md), sau đó đọc [kế hoạch và phân công hiện hành](docs/PLAN.md), [kiến trúc](docs/ARCHITECTURE.md), [dữ liệu](docs/DATA.md) và [đánh giá](docs/EVALUATION.md).
 
-- Khảo sát dữ liệu và các cách nhận dạng chữ số chồng chéo.
-- Xây dựng cách làm đầu tiên và đánh giá độ chính xác của **cả cặp nhãn**, không xét thứ tự.
-- Phân tích trường hợp nhận dạng sai trên ảnh ghép và ảnh ngoài thực tế.
+Các kết quả [khảo sát dữ liệu](docs/research/DATA_SURVEY.md) và [khảo sát hướng giải](docs/research/SOLUTION_SURVEY.md) được giữ để tra cứu. [Phân công ban đầu](docs/archive/INITIAL_TASKS.md) và [câu hỏi nghiên cứu ban đầu](docs/archive/INITIAL_RESEARCH.md) là tài liệu lưu trữ, không phải kế hoạch hiện hành.
 
-## Cấu trúc repo
+## Cấu trúc tài liệu
 
 ```text
-data/
-├── raw/                # Dữ liệu gốc trên máy từng thành viên
-└── processed/          # Dữ liệu đã xử lý trên máy từng thành viên
 docs/
-├── RESEARCH.md         # Nội dung cần tìm hiểu
-├── TASKS.md            # Phân công ban đầu
-├── DATA_SURVEY.md      # Khảo sát dữ liệu
-└── SOLUTION_SURVEY.md  # Khảo sát hướng giải
-README.md
-.gitignore
+├── README.md
+├── PLAN.md
+├── ARCHITECTURE.md
+├── DATA.md
+├── EVALUATION.md
+├── research/
+│   ├── DATA_SURVEY.md
+│   └── SOLUTION_SURVEY.md
+└── archive/
+    ├── INITIAL_TASKS.md
+    └── INITIAL_RESEARCH.md
 ```
 
-Dữ liệu ảnh trong `data/raw/` và `data/processed/` không được commit vào repo; mỗi thành viên tải dữ liệu theo hướng dẫn trong tài liệu khảo sát.
+## Trạng thái repo
 
-## Tài liệu nhóm
-
-- [Nội dung cần tìm hiểu](docs/RESEARCH.md)
-- [Phân công ban đầu](docs/TASKS.md)
-- [Khảo sát dữ liệu](docs/DATA_SURVEY.md)
-- [Khảo sát hướng giải](docs/SOLUTION_SURVEY.md)
+Repo hiện có tài liệu, `.gitignore` và `data/raw/`, `data/processed/` với `.gitkeep`. Chưa có mã mô hình, checkpoint hoặc kết quả huấn luyện. Cấu trúc code dự kiến nằm trong [ARCHITECTURE.md](docs/ARCHITECTURE.md); dữ liệu và checkpoint sẽ lưu ngoài Git.
