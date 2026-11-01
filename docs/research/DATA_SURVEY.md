@@ -1,5 +1,7 @@
 # Khảo sát Dữ liệu Chữ số (Issue #3)
 
+Quy trình triển khai: [nguồn tải, tạo ảnh ghép và kiểm tra dữ liệu](../DATA.md).
+
 ## 1. Thông tin bộ dữ liệu
 - **Tên bộ dữ liệu:** MNIST Dataset
 - **Link tải:** [Kaggle - MNIST Dataset](https://www.kaggle.com/datasets/hojjatk/mnist-dataset)

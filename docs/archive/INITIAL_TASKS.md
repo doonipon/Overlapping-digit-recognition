@@ -1,6 +1,6 @@
 # Phân công tìm hiểu ban đầu
 
-**Giai đoạn hiện tại:** tìm hiểu bài toán, dữ liệu và hướng giải; chưa viết code.
+Kế hoạch triển khai: [Phân công phối hợp 4 tuần](../PLAN.md).
 
 Mỗi người cập nhật tiến độ trong GitHub Issue được giao. Khi hoàn thành, đăng kết quả ngắn gọn kèm ảnh ví dụ hoặc liên kết nguồn. Nhóm chỉ đánh dấu hoàn thành sau khi có kết quả để mọi người cùng xem.
 
@@ -38,4 +38,3 @@ Mỗi người cập nhật tiến độ trong GitHub Issue được giao. Khi h
 - [ ] Xem kết quả của cả ba người và thống nhất phạm vi bài toán.
 - [ ] Chọn dữ liệu, hướng giải đầu tiên và cách đánh giá.
 - [ ] Ghi quyết định đã thống nhất vào README, rồi mới chia việc viết code.
-

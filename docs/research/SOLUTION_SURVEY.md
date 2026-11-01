@@ -1,7 +1,7 @@
 # Khảo sát hướng giải cho Issue #4
 
 **Phụ trách:** `doonipon`  
-**Trạng thái:** Bản khảo sát cho Issue #4, chờ nhóm xem và góp ý.
+**Trạng thái:** Khảo sát ban đầu; các đề xuất và mốc 6 tuần dưới đây không phải kế hoạch hiện hành. Xem [PLAN.md](../PLAN.md).
 
 Tài liệu này so sánh các cách xử lý ảnh có hai chữ số chồng chéo. Phần phân tích dùng các điều kiện nhóm đã cung cấp: đầu ra là **hai nhãn**, cho phép **hai chữ số giống nhau**, **không xét thứ tự**, có ảnh ghép từ chữ số viết tay và ảnh chồng chéo ngoài thực tế, thời gian khoảng **6 tuần**. Đây là kết quả khảo sát phương pháp cho Issue #4; các quyết định chung của nhóm sẽ được cập nhật riêng.
 
