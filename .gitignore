@@ -7,3 +7,9 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 
+
+# Local Python environment and pilot runs
+.venv/
+output/
+__pycache__/
+*.pyc
