@@ -49,6 +49,19 @@ class PilotTests(unittest.TestCase):
                        dict(labels_list=[3,3],source_ids=[1,1],offsets=[[0,0],[0,0]])]:
             with self.subTest(change=change), self.assertRaises((ValueError,TypeError)):
                 self.record(**change)
+    def test_source_id_format(self):
+        for sid in ('mnist_train:abc','mnist_test:','mnist_train:-1','mnist_train:1:2',
+                    'mnist_train:1.5','other:1','mnist_train: 1', 'mnist_train:01',
+                    'mnist_train:00','mnist_train:60000','mnist_test:10000'):
+            with self.subTest(sid=sid),self.assertRaises(ValueError):self.record(source_ids=[sid])
+        self.assertEqual(self.record(source_ids=['mnist_test:12'])['source_ids'],['mnist_test:12'])
+        for sid in ('mnist_train:0','mnist_train:59999','mnist_test:0','mnist_test:9999'):
+            self.assertEqual(self.record(source_ids=[sid])['source_ids'],[sid])
+        with self.assertRaises(ValueError):
+            self.record(labels_list=[3,3],source_ids=['mnist_train:1','mnist_train:01'],
+                        offsets=[[0,0],[1,1]],blend_mode='sum_clip',overlap_ratio=.1)
+
+
     def test_real(self):
         for labels in ([3], [3,8]):
             r=self.record(domain='real',split='val',labels_list=labels,source_ids=['original:1'],
