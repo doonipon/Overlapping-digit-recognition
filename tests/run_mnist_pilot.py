@@ -66,4 +66,3 @@ for image,record in ns['pilot_dataset']:
         assert record[key]==meta[key],key
 print('PASS REAL MNIST: 130 samples, 65 classes, 20/90/20; reconstruction, seed replay, 260 PNG, two isolated runs and config paths.')
 print('Output:',first[0],ns['OUTPUT_DIR'])
-

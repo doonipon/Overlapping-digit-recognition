@@ -52,15 +52,26 @@ class PilotTests(unittest.TestCase):
     def test_source_id_format(self):
         for sid in ('mnist_train:abc','mnist_test:','mnist_train:-1','mnist_train:1:2',
                     'mnist_train:1.5','other:1','mnist_train: 1', 'mnist_train:01',
-                    'mnist_train:00','mnist_train:60000','mnist_test:10000'):
+                    'mnist_train:00','mnist_train:60000'):
             with self.subTest(sid=sid),self.assertRaises(ValueError):self.record(source_ids=[sid])
-        self.assertEqual(self.record(source_ids=['mnist_test:12'])['source_ids'],['mnist_test:12'])
+        self.assertEqual(self.record(split='test',source_ids=['mnist_test:12'])['source_ids'],['mnist_test:12'])
         for sid in ('mnist_train:0','mnist_train:59999','mnist_test:0','mnist_test:9999'):
-            self.assertEqual(self.record(source_ids=[sid])['source_ids'],[sid])
+            split = 'test' if sid.startswith('mnist_test:') else 'train'
+            self.assertEqual(self.record(split=split,source_ids=[sid])['source_ids'],[sid])
         with self.assertRaises(ValueError):
             self.record(labels_list=[3,3],source_ids=['mnist_train:1','mnist_train:01'],
                         offsets=[[0,0],[1,1]],blend_mode='sum_clip',overlap_ratio=.1)
 
+
+    def test_mnist_source_partition_matches_split(self):
+        for split, source_id in (('train', 'mnist_test:0'), ('val', 'mnist_test:0'),
+                                 ('test', 'mnist_train:0')):
+            with self.subTest(split=split, source_id=source_id):
+                with self.assertRaisesRegex(ValueError, 'partition does not match split'):
+                    self.record(split=split, source_ids=[source_id])
+        with self.assertRaisesRegex(ValueError, 'out-of-range'):
+            self.record(split='test', source_ids=['mnist_test:10000'])
+        self.assertEqual(self.record(split='val', source_ids=['mnist_train:59999'])['split'], 'val')
 
     def test_real(self):
         for labels in ([3], [3,8]):

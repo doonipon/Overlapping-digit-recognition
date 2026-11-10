@@ -55,6 +55,7 @@ class MappingCheckoutTests(unittest.TestCase):
             self.assertTrue(any('fetch' in c and COMMIT in c for c in calls))
             self.assertEqual(subprocess.check_output(['git','-C',str(dest),'rev-parse','HEAD'],text=True).strip(),COMMIT)
             self.run_cell(dest,original)
+            original(['git','-C',str(dest),'config','status.showUntrackedFiles','no'],check=True)
             target=dest/'dirty.txt';target.write_text('preserve me')
             with self.assertRaisesRegex(RuntimeError,'Dirty'):
                 self.run_cell(dest,original)
