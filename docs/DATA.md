@@ -55,18 +55,50 @@ Chạy pilot để kiểm tra mỗi nhóm có đủ mẫu; nếu điều chỉnh
 
 ## 4. Manifest tối thiểu
 
-| Trường | Ý nghĩa |
-| --- | --- |
-| `schema_version`, `dataset_version` | Phiên bản định dạng và bộ dữ liệu |
-| `sample_id`, `split`, `domain` | ID duy nhất; train/val/test; synthetic/real |
-| `labels`, `class_id`, `digit_count` | Danh sách 1/2 nhãn, ID 0–64 và số lượng chữ số |
-| `source_ids`, `source_group` | Synthetic: đúng 1 ID ảnh MNIST cho mẫu đơn, đúng 2 ID khác nhau cho mẫu đôi; real: ID ảnh gốc và nhóm người viết/phiên/nguồn |
-| `seed`, `offsets`, `blend_mode` | Offset có 1 hoặc 2 vị trí theo số ảnh nguồn synthetic; `blend_mode=null` cho mẫu đơn, giá trị đã khai báo cho mẫu đôi |
-| `overlap_ratio`, `overlap_bin` | Chỉ tính cho mẫu đôi synthetic khi biết hai mask; mẫu đơn và real không có mask để `null`, không dùng `0` giả |
-| `image_path` | Đường dẫn tương đối hoặc khóa tái tạo |
-| `label_status`, `exclusion_reason` | Trạng thái kiểm tra nhãn; lý do loại nếu có |
+Manifest là JSONL UTF-8, mỗi dòng một object. Bảng dưới đây là **hợp đồng định dạng đề xuất cho P01**; ba người kiểm tra bằng pilot trước khi khóa phiên bản. Mọi khóa trong bảng đều có mặt trên mỗi dòng; chỉ dùng JSON `null` ở nơi ghi rõ. Không dùng chuỗi `"null"` hoặc tự suy ra nhãn từ số lượng `source_ids` của ảnh thật.
 
-Manifest JSONL và config sinh dữ liệu phải đủ tạo lại ảnh synthetic. Ràng buộc kiểm tra: `digit_count=len(labels)`, `class_id` khớp danh sách nhãn, `source_ids` có 1/2 phần tử cho synthetic đơn/đôi, `offsets` có cùng số vị trí; các trường không áp dụng dùng `null`. Với real, `source_ids` chứa ID ảnh gốc (một ảnh dù có hai chữ số); `source_group` ghi người vẽ/phiên/nguồn để chia tập. Lưu chính sách dùng ảnh và lịch sử xử lý; không đưa thông tin cá nhân không cần thiết lên repo. Dùng `domain=real` và `split=val` cho real-dev, `split=test` cho real-test; không trộn real-dev vào synthetic validation khi chọn checkpoint mô hình chính.
+| Trường | Kiểu và giá trị | Null / ràng buộc |
+| --- | --- | --- |
+| `schema_version`, `dataset_version` | Chuỗi không rỗng; phiên bản schema và bộ dữ liệu | Bắt buộc, không null; schema hiện đề xuất `"1"`. Tăng `schema_version` khi đổi trường/kiểu/nghĩa; tạo `dataset_version` mới khi đổi manifest, chia nguồn hoặc cấu hình sinh/tiền xử lý đã khóa |
+| `sample_id` | Chuỗi không rỗng, duy nhất trong `dataset_version` | Bắt buộc, không null |
+| `split`, `domain` | Chuỗi: `train`/`val`/`test`; `synthetic`/`real` | Bắt buộc, không null. Real-dev dùng `val`, real-test dùng `test`; không dùng real-dev để chọn checkpoint mô hình chính |
+| `labels` | Mảng JSON dài 1 hoặc 2, mỗi phần tử là số nguyên 0–9 | Bắt buộc, không null; cặp sắp tăng dần và giữ số lặp |
+| `class_id`, `digit_count` | Số nguyên: ID 0–64 và số lượng 1/2 | Bắt buộc, không null; `class_id=encode_labels(labels)`, `digit_count=len(labels)` |
+| `source_ids` | Mảng chuỗi ID nguồn không rỗng | Bắt buộc; synthetic đơn có 1 ID MNIST, đôi có 2 ID MNIST khác nhau; real có 1 ID ảnh gốc dù ảnh chứa hai số |
+| `source_group` | Chuỗi nhóm người viết/phiên/nguồn ảnh thật | Null với synthetic; real dùng giá trị đã biết, null nếu chưa rõ và ghi hạn chế khi chia tập |
+| `seed` | Số nguyên không âm cho sinh ảnh synthetic | Null với real |
+| `offsets` | Mảng tọa độ `[x,y]` nguyên, một tọa độ cho mỗi ảnh nguồn synthetic | Null với real; số phần tử khớp `source_ids` synthetic; giới hạn offset theo config pilot đã khóa |
+| `blend_mode` | Chuỗi `sum_clip` cho mẫu đôi đầu tiên (`clip(s1+s2,0,1)`) | Null với mẫu đơn và real; phép trộn khác cần phiên bản/config riêng |
+| `config_id` | Chuỗi đường dẫn tương đối từ thư mục manifest tới file cấu hình JSON bất biến của `dataset_version` | Bắt buộc, không null; file phải được lưu cùng bộ dữ liệu và chứa canvas, offset, chuẩn hóa, blend/mask hoặc tiền xử lý real tương ứng. Không dùng đường dẫn tuyệt đối máy cá nhân |
+| `overlap_ratio`, `overlap_bin` | Tỷ lệ số thực trong [0,1] và nhóm `none`/`low`/`medium`/`high` theo mục 3 | Null với mẫu đơn và real không có mask nguồn; mẫu đôi synthetic có hai mask hợp lệ phải tính cả hai giá trị |
+| `image_path` | Chuỗi đường dẫn tương đối từ thư mục manifest tới ảnh, nếu có tệp ảnh | Có thể null với synthetic tái tạo từ nguồn và config; bắt buộc với real; không dùng đường dẫn tuyệt đối máy cá nhân |
+| `label_status`, `exclusion_reason` | `pending`/`verified`/`excluded`; lý do loại là chuỗi | `label_status` bắt buộc; `exclusion_reason` null trừ khi `excluded`, khi đó phải là chuỗi không rỗng. Chỉ dùng nhãn `verified` cho tập huấn luyện/đánh giá đã khóa |
+
+Với synthetic, `source_ids` tham chiếu ảnh MNIST gốc bằng cả split nguồn và chỉ số ảnh; generator phải chia ảnh nguồn trước khi tạo mẫu đơn/đôi. Cùng một nguồn không được đi qua nhiều split. Với real, `source_ids` là ID của ảnh gốc chụp/vẽ, **không** giả làm ID MNIST hay hai ảnh chữ số sạch. Giữ metadata nhóm ảnh thật trong `source_group` để tránh rò rỉ; nếu không biết nhóm nguồn thì ghi hạn chế. Tệp ảnh và cấu hình lưu ngoài Git theo hướng dẫn dữ liệu. Mỗi `config_id` phải trỏ tới đúng một file cấu hình được giữ cùng manifest; không sửa file đó tại chỗ sau khi khóa `dataset_version`. Với synthetic, file này phải đủ thông số để tái tạo ảnh từ `source_ids`, `seed`, `offsets` và `blend_mode`.
+
+### Dùng mapping trong generator và notebook
+
+Chạy từ thư mục gốc repo với Python 3.10+ và đặt `src/` trên `PYTHONPATH` (chưa có `pyproject.toml` để cài package). PowerShell: `$env:PYTHONPATH='src'; python -m unittest discover -s tests -v`. Colab/bash: `PYTHONPATH=src python -m unittest discover -s tests -v`. Khi notebook import, thêm thư mục `src/` của checkout vào Python path hoặc dùng package sau khi cấu hình cài đặt được bổ sung. Import `from overlap_digits.labels import normalize_labels, encode_labels, decode_class_id, CLASS_TO_LABELS`. Hàm nhận `list` hoặc `tuple` chứa **Python `int`**; boolean, số thực và giá trị ngoài 0–9 bị từ chối, không ép kiểu ngầm. `normalize_labels([8,3])` trả list mới `[3,8]`; `encode_labels([8,3])` trả `42`; `decode_class_id(42)` trả list `[3,8]`. `CLASS_TO_LABELS` là bảng đầy đủ theo ID 0–64. Tại điểm generator đọc nhãn scalar từ NumPy/PyTorch, trước hết xác minh đó là scalar có dtype số nguyên (không phải bool hoặc float), rồi mới dùng `.item()` để lấy Python `int`; sau đó để `normalize_labels` kiểm tra miền 0–9. Không dùng `int(...)` trực tiếp vì có thể cắt mất phần thập phân. Module `labels.py` không phụ thuộc NumPy/PyTorch và **không** kiểm tra toàn bộ manifest. Với nhãn nguồn do generator cung cấp:
+
+```python
+labels = normalize_labels(raw_labels)
+class_id = encode_labels(labels)
+digit_count = len(labels)
+```
+
+Notebook dùng các trường `labels`, `class_id`, `digit_count` này từ cùng manifest; không tự viết bảng ánh xạ khác. Ví dụ một dòng manifest để đọc trong notebook là dòng mẫu đơn dưới đây.
+
+### Ví dụ JSONL về định dạng
+
+Ba dòng sau **chỉ minh họa định dạng và ID từ mapping**, không phải ảnh đã sinh, nhãn đã kiểm chứng hay số liệu pilot. `format-example` và `configs/format-example.json` là giá trị minh họa, không trỏ tới dữ liệu hoặc file cấu hình đã tạo; các tỷ lệ chồng cũng chỉ minh họa. Mỗi dòng là một object JSON độc lập.
+
+```jsonl
+{"schema_version":"1","dataset_version":"format-example","sample_id":"format-only-single-001","split":"train","domain":"synthetic","labels":[3],"class_id":3,"digit_count":1,"source_ids":["mnist-train-000001"],"source_group":null,"seed":17,"offsets":[[4,4]],"blend_mode":null,"config_id":"configs/format-example.json","overlap_ratio":null,"overlap_bin":null,"image_path":null,"label_status":"pending","exclusion_reason":null}
+{"schema_version":"1","dataset_version":"format-example","sample_id":"format-only-pair-001","split":"train","domain":"synthetic","labels":[3,8],"class_id":42,"digit_count":2,"source_ids":["mnist-train-000002","mnist-train-000003"],"source_group":null,"seed":18,"offsets":[[2,4],[5,4]],"blend_mode":"sum_clip","config_id":"configs/format-example.json","overlap_ratio":0.20,"overlap_bin":"medium","image_path":null,"label_status":"pending","exclusion_reason":null}
+{"schema_version":"1","dataset_version":"format-example","sample_id":"format-only-repeat-001","split":"train","domain":"synthetic","labels":[3,3],"class_id":37,"digit_count":2,"source_ids":["mnist-train-000004","mnist-train-000005"],"source_group":null,"seed":19,"offsets":[[4,4],[5,4]],"blend_mode":"sum_clip","config_id":"configs/format-example.json","overlap_ratio":0.40,"overlap_bin":"high","image_path":null,"label_status":"pending","exclusion_reason":null}
+```
+
+Ngưỡng `none/low/medium/high` tương ứng `r=0`, `0<r≤0.15`, `0.15<r≤0.35`, `r>0.35` ở mục 3. Kích thước canvas, số mẫu và tỷ lệ các nhóm chỉ khóa sau pilot và benchmark Colab.
 
 ## 5. Ảnh thực tế
 

@@ -35,4 +35,4 @@ docs/
 
 ## Trạng thái repo
 
-Repo hiện có tài liệu, `.gitignore` và `data/raw/`, `data/processed/` với `.gitkeep`. Chưa có mã mô hình, checkpoint hoặc kết quả huấn luyện. Cấu trúc code dự kiến nằm trong [ARCHITECTURE.md](docs/ARCHITECTURE.md); dữ liệu và checkpoint sẽ lưu ngoài Git.
+Repo hiện có tài liệu, module mapping nhãn `src/overlap_digits/labels.py` và kiểm tra nhỏ, `.gitignore` cùng `data/raw/`, `data/processed/` với `.gitkeep`. Chưa có mã mô hình, checkpoint hoặc kết quả huấn luyện. Cấu trúc code dự kiến nằm trong [ARCHITECTURE.md](docs/ARCHITECTURE.md); dữ liệu và checkpoint sẽ lưu ngoài Git.
