@@ -73,6 +73,36 @@ class PilotTests(unittest.TestCase):
             self.record(split='test', source_ids=['mnist_test:10000'])
         self.assertEqual(self.record(split='val', source_ids=['mnist_train:59999'])['split'], 'val')
 
+    def test_overlap_pixels_valid_integer_counts(self):
+        for pixels in (None, 0, 1, 36, 784):
+            with self.subTest(pixels=pixels):
+                record = self.record(
+                    labels_list=[3, 8], source_ids=[1, 2],
+                    offsets=[[0, 0], [1, 1]], blend_mode='sum_clip',
+                    overlap_ratio=0 if pixels == 0 else .2,
+                    overlap_pixels=pixels,
+                )
+                self.assertEqual(record['overlap_pixels'], pixels)
+                self.assertIs(type(record['overlap_pixels']), type(pixels))
+
+    def test_overlap_pixels_rejects_coercion_and_negative_counts(self):
+        class IntLike:
+            def __int__(self):
+                return 2
+
+        invalid = (
+            True, False, 2.0, 2.8, -0.5, -1, float('nan'), float('inf'),
+            '2', '', [], {}, complex(2, 0), IntLike(), np.bool_(True),
+        )
+        for pixels in invalid:
+            with self.subTest(pixels=pixels):
+                with self.assertRaisesRegex(ValueError, 'overlap_pixels'):
+                    self.record(
+                        labels_list=[3, 8], source_ids=[1, 2],
+                        offsets=[[0, 0], [1, 1]], blend_mode='sum_clip',
+                        overlap_ratio=.2, overlap_pixels=pixels,
+                    )
+
     def test_real(self):
         for labels in ([3], [3,8]):
             r=self.record(domain='real',split='val',labels_list=labels,source_ids=['original:1'],
