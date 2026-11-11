@@ -172,4 +172,39 @@ class PilotTests(unittest.TestCase):
         for c in NOTEBOOK['cells']:
             if c['cell_type']=='code': ast.parse(''.join(c['source']))
 
+    def test_overlap_pixels_regression_valid(self):
+        """Kiểm tra các trường hợp hợp lệ cho overlap_pixels."""
+        valid_cases = [
+            {"pixels": None, "ratio": 0.2},
+            {"pixels": 0, "ratio": 0.0},
+            {"pixels": 15, "ratio": 0.2},
+            {"pixels": 100, "ratio": 0.35},
+        ]
+        for case in valid_cases:
+            with self.subTest(case=case):
+                rec = self.record(
+                    labels_list=[3, 8],
+                    source_ids=[1, 2],
+                    offsets=[[0, 0], [1, 1]],
+                    blend_mode='sum_clip',
+                    overlap_ratio=case["ratio"],
+                    overlap_pixels=case["pixels"],
+                )
+                self.assertEqual(rec['overlap_pixels'], case["pixels"])
+
+    def test_overlap_pixels_regression_invalid(self):
+        """Kiểm tra phản đối/báo lỗi với các trường hợp không hợp lệ."""
+        invalid_cases = [-5, -1, 1.5, "10", True, False, [10]]
+        for pixels in invalid_cases:
+            with self.subTest(pixels=pixels):
+                with self.assertRaises((ValueError, TypeError)):
+                    self.record(
+                        labels_list=[3, 8],
+                        source_ids=[1, 2],
+                        offsets=[[0, 0], [1, 1]],
+                        blend_mode='sum_clip',
+                        overlap_ratio=0.2,
+                        overlap_pixels=pixels,
+                    )
+
 if __name__=='__main__': unittest.main()
