@@ -76,7 +76,7 @@ Checkpoint tối thiểu: `model_state`, `optimizer_state`, `epoch`, `best_val_a
 
 ## 5. Cấu trúc repo dự kiến
 
-Hiện repo chỉ có tài liệu, `.gitignore` và `data/raw/`, `data/processed/` với `.gitkeep`. Các thư mục code, cấu hình, notebook, kiểm thử, kết quả và `pyproject.toml` dưới đây là **dự kiến**, chưa được tạo hoặc triển khai.
+Hiện repo có tài liệu, `.gitignore`, `data/raw/`, `data/processed/` với `.gitkeep`, cùng module `src/overlap_digits/labels.py` và `tests/test_labels.py` cho hợp đồng nhãn. Các thành phần mô hình, generator, cấu hình, notebook, kết quả và `pyproject.toml` dưới đây vẫn là **dự kiến**, chưa được tạo hoặc triển khai.
 
 ```text
 configs/             # data, capsnet; phiên bản và seed
