@@ -45,7 +45,9 @@ class PilotTests(unittest.TestCase):
         for change in [dict(split='validation'), dict(seed=True), dict(seed=1.5), dict(seed='42'),
                        dict(seed=-1), dict(offsets=[[-1,0]]), dict(offsets=[[9,0]]),
                        dict(offsets=[[True,0]]), dict(offsets=[]), dict(domain='other'),
-                       dict(label_status=''), dict(exclusion_reason=3), dict(source_ids=[]),
+                       dict(label_status=''), dict(label_status='unknown'),
+                       dict(label_status='pending '), dict(label_status=None),
+                       dict(exclusion_reason=3), dict(source_ids=[]),
                        dict(labels_list=[3,3],source_ids=[1,1],offsets=[[0,0],[0,0]])]:
             with self.subTest(change=change), self.assertRaises((ValueError,TypeError)):
                 self.record(**change)
@@ -103,14 +105,45 @@ class PilotTests(unittest.TestCase):
                         overlap_ratio=.2, overlap_pixels=pixels,
                     )
 
+    def test_label_status_accepts_only_allowed_values(self):
+        for status in ('pending', 'verified', 'excluded'):
+            with self.subTest(status=status):
+                reason = 'duplicate or unusable image' if status == 'excluded' else None
+                record = self.record(label_status=status, exclusion_reason=reason)
+                self.assertEqual(record['label_status'], status)
+
+    def test_label_status_rejects_invalid_values(self):
+        for status in ('', 'unknown', 'pending ', None):
+            with self.subTest(status=status), self.assertRaises(ValueError):
+                self.record(label_status=status)
+
+    def test_excluded_requires_nonempty_reason(self):
+        for reason in (None, '', '   '):
+            with self.subTest(reason=reason), self.assertRaises(ValueError):
+                self.record(label_status='excluded', exclusion_reason=reason)
+        record = self.record(label_status='excluded', exclusion_reason='duplicate image')
+        self.assertEqual(record['exclusion_reason'], 'duplicate image')
+
     def test_real(self):
         for labels in ([3], [3,8]):
             r=self.record(domain='real',split='val',labels_list=labels,source_ids=['original:1'],
-                          source_group='session-a',seed=None,offsets=None)
+                          source_group='session-a',image_path='images/real.png',
+                          seed=None,offsets=None)
             self.assertEqual(r['source_ids'], ['original:1'])
             for key in ('seed','offsets','overlap_ratio','overlap_bin','blend_mode'):
                 self.assertIsNone(r[key])
-        with self.assertRaises(ValueError): self.record(domain='real',split='val',source_group=None)
+
+    def test_real_allows_unknown_source_group(self):
+        record = self.record(domain='real', split='val', source_ids=['original:1'],
+                             source_group=None, image_path='images/real.png',
+                             seed=None, offsets=None)
+        self.assertIsNone(record['source_group'])
+
+    def test_real_requires_nonempty_image_path(self):
+        for path in (None, '', '   '):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                self.record(domain='real', split='val', source_ids=['original:1'],
+                            source_group=None, image_path=path, seed=None, offsets=None)
     def test_reconstruct_and_png(self):
         # Controlled source pixels, not MNIST: exercise actual notebook placement functions.
         for labels in ([3], [3,3], [3,8]):
