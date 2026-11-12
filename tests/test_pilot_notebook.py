@@ -124,6 +124,11 @@ class PilotTests(unittest.TestCase):
         record = self.record(label_status='excluded', exclusion_reason='duplicate image')
         self.assertEqual(record['exclusion_reason'], 'duplicate image')
 
+    def test_other_statuses_require_null_exclusion_reason(self):
+        for status in ('pending', 'verified'):
+            with self.subTest(status=status), self.assertRaisesRegex(ValueError, 'exclusion_reason'):
+                self.record(label_status=status, exclusion_reason='duplicate image')
+
     def test_real(self):
         for labels in ([3], [3,8]):
             r=self.record(domain='real',split='val',labels_list=labels,source_ids=['original:1'],
@@ -144,6 +149,13 @@ class PilotTests(unittest.TestCase):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 self.record(domain='real', split='val', source_ids=['original:1'],
                             source_group=None, image_path=path, seed=None, offsets=None)
+
+    def test_real_image_path_stays_relative_to_manifest(self):
+        for path in ('/images/real.png', 'C:/images/real.png', 'C:real.png',
+                     '//server/share/real.png', '../real.png', r'images\..\real.png', '.'):
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, 'image_path'):
+                self.record(domain='real', split='val', source_ids=['original:1'],
+                            image_path=path, seed=None, offsets=None)
     def test_reconstruct_and_png(self):
         # Controlled source pixels, not MNIST: exercise actual notebook placement functions.
         for labels in ([3], [3,3], [3,8]):
