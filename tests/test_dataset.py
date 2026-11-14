@@ -103,6 +103,36 @@ class DatasetTests(unittest.TestCase):
             self.assertTrue(resolved.is_file())
             self.assertEqual(resolved, (output / "manifests" / "configs" / "mnist_generator_v1.json").resolve())
 
+
+    def test_export_refuses_to_overwrite_immutable_config(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            config = {"config_version":"1","dataset_version":"p02-mnist-v1","canvas_size":36,
+                "source_image_size":28,"offset_min":0,"offset_max":8,"pixel_min":0.0,
+                "pixel_max":1.0,"mask_threshold":0.1,"blend_mode":"sum_clip",
+                "config_id":"configs/mnist_generator_v1.json"}
+            source = root / "source.json"
+            source.write_text(json.dumps(config), encoding="utf-8")
+            output = root / "bundle"
+            write_dataset_artifacts([self.train], output, source)
+            bundled = output / config["config_id"]
+            bundled.write_text("changed", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "immutable dataset config"):
+                write_dataset_artifacts([self.train], output, source)
+
+    def test_export_rejects_manifest_path_traversal(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            config = {"config_version":"1","dataset_version":"p02-mnist-v1","canvas_size":36,
+                "source_image_size":28,"offset_min":0,"offset_max":8,"pixel_min":0.0,
+                "pixel_max":1.0,"mask_threshold":0.1,"blend_mode":"sum_clip",
+                "config_id":"configs/mnist_generator_v1.json"}
+            source = root / "source.json"
+            source.write_text(json.dumps(config), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "manifest_name"):
+                write_dataset_artifacts([self.train], root / "bundle", source,
+                                        manifest_name="../outside.jsonl")
+
     def test_manifest_write_is_atomic_on_invalid_row(self):
         with tempfile.TemporaryDirectory() as td:
             from overlap_digits.data.manifest import write_manifest_jsonl
