@@ -2,7 +2,7 @@
 
 Kiến trúc CapsNet 65 lớp cải biên cho ảnh chữ số viết tay đơn và đôi.
 
-Đầu vào pilot: ảnh xám 36×36. Chỉ khóa kích thước sau khi kiểm tra dữ liệu và benchmark Colab ngày 1–3; xem [quy trình dữ liệu](DATA.md).
+Đầu vào theo [quyết định P01](P01_ACCEPTANCE.md): ảnh xám 36×36, một kênh, tensor PyTorch `N×1×36×36`. Kích thước batch thay đổi theo cấu hình.
 
 ## 1. Mục tiêu và ranh giới
 

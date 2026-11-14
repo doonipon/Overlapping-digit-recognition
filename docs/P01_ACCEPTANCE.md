@@ -51,7 +51,7 @@ Join by sample ID within the dataset pinned by the run. The run ID links CSV to 
 
 ## Input specification and Colab benchmark
 
-Proposed input lock for P01: 36×36 grayscale, one channel, with PyTorch batch shape `N×1×36×36` and per-sample shape `1×36×36`. Batch size 32 is the benchmark setting. The model batch dimension is variable. The pilot dataset and preprocessing pipeline already use this image shape.
+Owner decision for P01: 36×36 grayscale, one channel, with PyTorch batch shape `N×1×36×36` and per-sample shape `1×36×36`. Batch size 32 is the benchmark setting. The model batch dimension is variable. The pilot dataset and preprocessing pipeline already use this image shape.
 
 The owner supplied these values from the hosted Colab `report.json`. The benchmark used a small CNN proxy with one warmup step and one epoch on 130 pilot samples. CapsNet runtime and memory remain separate measurements.
 
@@ -79,7 +79,7 @@ RSS values are transcribed as reported. The reported current RSS exceeds the rep
 | Human QA | PASS. Owner `doonipon` inspected the Colab montage and accepted samples 75 [3,7] and 113 [1,1] in the QA record |
 | Benchmark | PASS for the 36×36 CNN proxy. See the reported Colab measurements above |
 | Three interfaces | Ratified by owner for this acceptance |
-| Real-image samples and input lock | BLOCKED on the real-image sample review required by PLAN.md. The benchmark and proposed input specification are recorded above |
+| Real-image samples and input lock | Owner locked the input specification above. The separate PLAN.md check of real single- and double-digit samples remains unverified |
 
 Runner commit: `e42a3e6240629078bab8123291ac7923e06f2c21`.
 Pilot provenance: `be179e1fa7ea17202c220030278c46b599c1880f`.
