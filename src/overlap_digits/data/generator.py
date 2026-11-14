@@ -217,10 +217,19 @@ def reconstruct_synthetic_sample(
     record: Mapping,
     *,
     config: GeneratorConfig | None = None,
+    split_registry: Mapping[str, Sequence[str]] | None = None,
 ):
-    """Rebuild an image from its manifest source IDs, seed and offsets."""
+    """Rebuild only a valid synthetic record whose sources belong to its declared split."""
+    from .manifest import validate_manifest_record
+
+    record = validate_manifest_record(record)
     if record.get("domain") != "synthetic":
         raise ValueError("only synthetic records can be reconstructed")
+    if split_registry is not None:
+        allowed = set(split_registry.get(record["split"], ()))
+        missing = set(record["source_ids"]) - allowed
+        if missing:
+            raise ValueError(f"source IDs are not members of split {record['split']}: {sorted(missing)}")
     image, rebuilt = generate_synthetic_sample(
         source_lookup,
         record["source_ids"],
