@@ -55,8 +55,15 @@ class GeneratorTests(unittest.TestCase):
         np.testing.assert_array_equal(image1,reconstruct_synthetic_sample(self.sources,record1))
 
     def test_zero_overlap_bin(self):
-        _,record=generate_synthetic_sample(self.sources,["mnist_train:100","mnist_train:102"],
-            sample_id="zero-overlap",split="val",seed=1,offsets=[[0,0],[8,0]])
+        left=np.zeros((28,28),dtype=np.float32)
+        right=np.zeros((28,28),dtype=np.float32)
+        left[5:10,1:4]=1.0
+        right[5:10,22:25]=1.0
+        sources=dict(self.sources)
+        sources["mnist_train:103"]=(left,1)
+        sources["mnist_train:104"]=(right,2)
+        _,record=generate_synthetic_sample(sources,["mnist_train:103","mnist_train:104"],
+            sample_id="zero-overlap",split="val",seed=1,offsets=[[0,0],[0,0]])
         self.assertEqual(record["overlap_ratio"],0.0)
         self.assertEqual(record["overlap_bin"],"none")
 
