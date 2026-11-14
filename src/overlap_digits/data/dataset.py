@@ -153,6 +153,10 @@ def audit_dataset(records: Iterable[Mapping]) -> dict:
         "source_reuse_count":sum(1 for n in source_uses.values() if n>1),
         "source_reuse_max":max(source_uses.values(),default=0),
         "source_group_count":len(groups),"source_leakage_count":0,"source_group_leakage_count":0,
+        "split_manifest_sha256": {
+            split: _manifest_fingerprint([r for r in rows if r["split"] == split])
+            for split in SPLITS
+        },
     }
 
 def write_dataset_artifacts(records: Iterable[Mapping], output_dir: str | Path, config_path: str | Path,
@@ -177,7 +181,7 @@ def write_dataset_artifacts(records: Iterable[Mapping], output_dir: str | Path, 
     dst=(manifest_dir/config_id).resolve()
     if not dst.is_relative_to(manifest_dir): raise ValueError("config_id escapes manifest directory")
     dst.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(src,dst)
-    fd,tmp=tempfile.mkstemp(prefix=manifest.name+".",suffix=".tmp",dir=out); os.close(fd)
+    fd,tmp=tempfile.mkstemp(prefix=manifest.name+".",suffix=".tmp",dir=manifest.parent); os.close(fd)
     try:
         write_manifest_jsonl(rows,tmp)
         with open(tmp,"r+b") as handle:
