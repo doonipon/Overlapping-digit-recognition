@@ -2,7 +2,7 @@
 
 Kiến trúc CapsNet 65 lớp cải biên cho ảnh chữ số viết tay đơn và đôi.
 
-Đầu vào pilot: ảnh xám 36×36. Chỉ khóa kích thước sau khi kiểm tra dữ liệu và benchmark Colab ngày 1–3; xem [quy trình dữ liệu](DATA.md).
+Đầu vào theo [quyết định P01](P01_ACCEPTANCE.md): ảnh xám 36×36, một kênh, tensor PyTorch `N×1×36×36`. Kích thước batch thay đổi theo cấu hình.
 
 ## 1. Mục tiêu và ranh giới
 
@@ -72,7 +72,9 @@ Chỉ triển khai CapsNet 65 lớp với Softmax routing. CNN, ICA/PCA, Max-Min
 
 Định dạng CSV đánh giá tối thiểu: `run_id,sample_id,true_class_id,pred_class_id,inference_ms,status`, với `status=ok` hoặc `status=error`. Khi lỗi chạy, `pred_class_id=null`, `inference_ms` có thể null; vẫn ghi một dòng cho mẫu đó và tính là sai ở các metric, không loại khỏi mẫu số. `true_class_id` chỉ có trong dữ liệu đánh giá, không truyền vào `predict` khi suy luận ảnh mới. `status=error` chỉ phản ánh lỗi xử lý, không phải chức năng phát hiện ảnh ngoài phạm vi. Điểm số 65 lớp lưu file riêng nếu cần; không ép độ dài capsule thành logits cho cross-entropy.
 
-Checkpoint tối thiểu: `model_state`, `optimizer_state`, `epoch`, `best_val_all_label_accuracy`, `seed`, `config`, `manifest_hash`, `class_mapping_version`, `input_size`, cấu hình preprocessing và mã phiên bản/commit. Lưu best và last; khi tải để demo phải dùng cùng mapping, kích thước đầu vào và preprocessing đã lưu. Cấu trúc tệp cụ thể chốt trong P01 trước khi huấn luyện.
+[Hợp đồng giao diện P01](P01_ACCEPTANCE.md) ghi các kiểu trường và quy tắc liên kết giữa Manifest, checkpoint và prediction CSV.
+
+Checkpoint tối thiểu: `model_state`, `optimizer_state`, `epoch`, `best_val_all_label_accuracy`, `seed`, `config`, `manifest_hash`, `class_mapping_version`, `input_size`, cấu hình preprocessing và mã phiên bản/commit. Lưu best và last; khi tải để demo phải dùng cùng mapping, kích thước đầu vào và preprocessing đã lưu. Cấu trúc tệp đã được owner chốt trong biên bản P01.
 
 ## 5. Cấu trúc repo dự kiến
 
