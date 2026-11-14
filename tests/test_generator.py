@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 import numpy as np
-from overlap_digits.data.generator import generate_synthetic_sample, reconstruct_synthetic_sample
+from overlap_digits.data.generator import generate_synthetic_sample, reconstruct_synthetic_sample, _overlap
 from overlap_digits.data.manifest import validate_manifest_record, write_manifest_jsonl
 
 def make_source(value, label):
@@ -74,6 +74,41 @@ class GeneratorTests(unittest.TestCase):
             generate_synthetic_sample(invalid,["mnist_train:200"],sample_id="bad",split="train",seed=1)
         with self.assertRaises(ValueError):
             generate_synthetic_sample(self.sources,["mnist_train:100"],sample_id="bad",split="train",seed=1,offsets=[[9,0]])
+
+
+    def test_split_must_match_original_mnist_partition(self):
+        with self.assertRaises(ValueError):
+            generate_synthetic_sample(self.sources,["mnist_train:100"],
+                sample_id="wrong-source-split",split="test",seed=1)
+
+    def test_overlap_threshold_edges_and_empty_mask(self):
+        first=np.ones((10,10),dtype=bool)
+        second=np.zeros((10,10),dtype=bool)
+        second.flat[:15]=True
+        ratio,_,bin_name=_overlap(first,second)
+        self.assertEqual(ratio,0.15)
+        self.assertEqual(bin_name,"low")
+        second.flat[:]=False
+        second.flat[:35]=True
+        ratio,_,bin_name=_overlap(first,second)
+        self.assertEqual(ratio,0.35)
+        self.assertEqual(bin_name,"medium")
+        second.flat[:]=False
+        second.flat[:36]=True
+        ratio,_,bin_name=_overlap(first,second)
+        self.assertGreater(ratio,0.35)
+        self.assertEqual(bin_name,"high")
+        with self.assertRaises(ValueError):
+            _overlap(np.zeros((10,10),dtype=bool),first)
+
+    def test_excluded_manifest_requires_reason(self):
+        _,record=generate_synthetic_sample(self.sources,["mnist_train:100"],
+            sample_id="excluded",split="train",seed=5)
+        record["label_status"]="excluded"
+        with self.assertRaises(ValueError):
+            validate_manifest_record(record)
+        record["exclusion_reason"]="unreadable source"
+        validate_manifest_record(record)
 
     def test_jsonl_utf8_and_duplicate_sample_id(self):
         _,record=generate_synthetic_sample(self.sources,["mnist_train:100"],
