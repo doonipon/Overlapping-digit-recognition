@@ -12,7 +12,7 @@ import numpy as np
 from overlap_digits.labels import encode_labels, normalize_labels
 from .image_ops import convert_to_numpy, place_digit, place_mask, calculate_overlap, get_overlap_bin
 
-_SOURCE_ID = re.compile(r"^mnist-(train|test)-(\\d{6,})$")
+_SOURCE_ID = re.compile(r"^mnist-(train|test)-(\d{6,})$")
 
 
 def _overlap(mask1, mask2):
