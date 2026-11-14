@@ -175,12 +175,29 @@ def write_dataset_artifacts(records: Iterable[Mapping], output_dir: str | Path, 
         raise ValueError("config dataset_version does not match manifest records")
     if record_configs and record_configs != {config_id}:
         raise ValueError("all manifest records must reference the bundled config_id")
-    manifest=out/manifest_name
+    relative_manifest = Path(manifest_name)
+    if relative_manifest.is_absolute() or ".." in relative_manifest.parts or "\\" in manifest_name:
+        raise ValueError("manifest_name must be a safe relative path under output_dir")
+    manifest=out/relative_manifest
     manifest.parent.mkdir(parents=True, exist_ok=True)
     manifest_dir=manifest.parent.resolve()
     dst=(manifest_dir/config_id).resolve()
     if not dst.is_relative_to(manifest_dir): raise ValueError("config_id escapes manifest directory")
-    dst.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(src,dst)
+    dst.parent.mkdir(parents=True,exist_ok=True)
+    source_bytes = src.read_bytes()
+    if dst.exists():
+        if dst.read_bytes() != source_bytes:
+            raise ValueError("refusing to overwrite immutable dataset config with different contents")
+    else:
+        fd_config, tmp_config = tempfile.mkstemp(prefix=dst.name+".", suffix=".tmp", dir=dst.parent)
+        try:
+            with os.fdopen(fd_config, "wb") as handle:
+                handle.write(source_bytes); handle.flush(); os.fsync(handle.fileno())
+            os.replace(tmp_config, dst)
+        except Exception:
+            try: os.unlink(tmp_config)
+            except FileNotFoundError: pass
+            raise
     fd,tmp=tempfile.mkstemp(prefix=manifest.name+".",suffix=".tmp",dir=manifest.parent); os.close(fd)
     try:
         write_manifest_jsonl(rows,tmp)
