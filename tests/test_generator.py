@@ -76,6 +76,16 @@ class GeneratorTests(unittest.TestCase):
             generate_synthetic_sample(self.sources,["mnist_train:100"],sample_id="bad",split="train",seed=1,offsets=[[9,0]])
 
 
+    def test_locked_config_can_be_loaded(self):
+        from overlap_digits.data.generator import GeneratorConfig
+        config_path=Path(__file__).resolve().parents[1]/"configs"/"mnist_generator_v1.json"
+        config=GeneratorConfig.from_json(str(config_path))
+        self.assertEqual(config.canvas_size,36)
+        self.assertEqual(config.offset_min,0)
+        self.assertEqual(config.offset_max,8)
+        self.assertEqual(config.blend_mode,"sum_clip")
+        self.assertEqual(config.config_id,"configs/mnist_generator_v1.json")
+
     def test_split_must_match_original_mnist_partition(self):
         with self.assertRaises(ValueError):
             generate_synthetic_sample(self.sources,["mnist_train:100"],
