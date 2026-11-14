@@ -1,6 +1,7 @@
 """Deterministic MNIST single/pair image generation for P02."""
 from __future__ import annotations
 from dataclasses import dataclass
+import json
 import random
 import re
 from typing import Mapping, Sequence
@@ -15,11 +16,34 @@ class GeneratorConfig:
     source_image_size: int = 28
     offset_min: int = 0
     offset_max: int = 8
+    pixel_min: float = 0.0
+    pixel_max: float = 1.0
     mask_threshold: float = 0.1
     blend_mode: str = "sum_clip"
     schema_version: str = "1"
     dataset_version: str = "p02-mnist-v1"
     config_id: str = "configs/mnist_generator_v1.json"
+
+    @classmethod
+    def from_json(cls, path: str) -> "GeneratorConfig":
+        """Load the immutable P02 config JSON referenced by Manifest config_id."""
+        with open(path, "r", encoding="utf-8") as handle:
+            data = json.load(handle)
+        if data.get("config_version") != "1":
+            raise ValueError("unsupported generator config_version")
+        return cls(
+            canvas_size=data["canvas_size"],
+            source_image_size=data["source_image_size"],
+            offset_min=data["offset_min"],
+            offset_max=data["offset_max"],
+            pixel_min=data["pixel_min"],
+            pixel_max=data["pixel_max"],
+            mask_threshold=data["mask_threshold"],
+            blend_mode=data["blend_mode"],
+            schema_version=data.get("schema_version", "1"),
+            dataset_version=data["dataset_version"],
+            config_id=data["config_id"],
+        )
 
     def __post_init__(self):
         if type(self.canvas_size) is not int or type(self.source_image_size) is not int:
@@ -32,6 +56,8 @@ class GeneratorConfig:
             raise ValueError("invalid offset range")
         if self.offset_max + self.source_image_size > self.canvas_size:
             raise ValueError("offset range exceeds canvas")
+        if self.pixel_min != 0.0 or self.pixel_max != 1.0:
+            raise ValueError("P02 v1 requires pixel range [0,1]")
         if not 0 <= self.mask_threshold <= 1:
             raise ValueError("mask_threshold must be in [0,1]")
         if self.blend_mode != "sum_clip":
@@ -49,7 +75,7 @@ def _image_array(image, config):
     if arr.shape != expected:
         raise ValueError(f"source image must have shape {expected}")
     arr = arr.astype(np.float32, copy=False)
-    if not np.isfinite(arr).all() or np.any(arr < 0) or np.any(arr > 1):
+    if not np.isfinite(arr).all() or np.any(arr < config.pixel_min) or np.any(arr > config.pixel_max):
         raise ValueError("source image pixels must be finite and in [0,1]")
     return arr
 
@@ -155,7 +181,7 @@ def reconstruct_synthetic_sample(source_lookup: Mapping, record: Mapping, *,
         source_lookup, record["source_ids"], sample_id=record["sample_id"],
         split=record["split"], seed=record["seed"], config=config,
         offsets=record["offsets"])
-    for key in ("labels", "class_id", "digit_count", "blend_mode",
+    for key in ("schema_version", "dataset_version", "config_id", "labels", "class_id", "digit_count", "blend_mode",
                 "overlap_ratio", "overlap_bin", "overlap_pixels"):
         if record.get(key) != rebuilt[key]:
             raise ValueError(f"Manifest {key} disagrees with reconstructed sample")
