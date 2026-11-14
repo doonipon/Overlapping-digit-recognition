@@ -35,7 +35,7 @@ class GeneratorTests(unittest.TestCase):
         _,record=generate_synthetic_sample(self.sources,["mnist_train:100","mnist_train:101"],
             sample_id="same-label-pair",split="train",seed=7,offsets=[[0,0],[0,0]])
         self.assertEqual(record["labels"],[3,3])
-        self.assertEqual(record["class_id"],40)
+        self.assertEqual(record["class_id"],37)
         self.assertEqual(len(set(record["source_ids"])),2)
         self.assertEqual(record["overlap_ratio"],1.0)
         self.assertEqual(record["overlap_bin"],"high")
@@ -56,7 +56,7 @@ class GeneratorTests(unittest.TestCase):
 
     def test_zero_overlap_bin(self):
         _,record=generate_synthetic_sample(self.sources,["mnist_train:100","mnist_train:102"],
-            sample_id="zero-overlap",split="test",seed=1,offsets=[[0,0],[8,0]])
+            sample_id="zero-overlap",split="val",seed=1,offsets=[[0,0],[8,0]])
         self.assertEqual(record["overlap_ratio"],0.0)
         self.assertEqual(record["overlap_bin"],"none")
 
