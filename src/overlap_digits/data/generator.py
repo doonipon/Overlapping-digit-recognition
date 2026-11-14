@@ -83,6 +83,9 @@ def generate_synthetic_sample(source_lookup: Mapping, source_ids: Sequence[str],
     for sid in ids:
         if not isinstance(sid, str) or not _SOURCE_ID.fullmatch(sid):
             raise ValueError(f"invalid canonical MNIST source ID: {sid!r}")
+        expected_partition = "test" if split == "test" else "train"
+        if not sid.startswith(f"mnist_{expected_partition}:"):
+            raise ValueError(f"{split} samples must use mnist_{expected_partition} source IDs")
         if sid not in source_lookup:
             raise KeyError(f"missing source image: {sid}")
     if len(ids) == 2 and ids[0] == ids[1]:
