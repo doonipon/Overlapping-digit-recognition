@@ -31,7 +31,7 @@ Save trusted PyTorch dictionaries as `best.pt` and `last.pt` outside Git.
 | `dataset_version`, `manifest_hash` | Dataset version string and SHA-256 hex of the exact Manifest bytes. For multiple split manifests, config records each path and hash |
 | `class_mapping_version` | Full Git SHA of the mapping. The pilot pins `62a73751767c026b6b163226072d9e9fa7381a13` |
 
-Select best using validation all-label accuracy. Resume from last at the epoch boundary. Verify checkpoint version, mapping, input size and preprocessing before inference, and verify the manifest/config on resume. Read input dimensions from the checkpoint. The benchmarked 36×36 size is the pilot configuration.
+Select best using validation all-label accuracy. Resume from last at the epoch boundary. Verify checkpoint version, mapping, input size and preprocessing before inference, and verify the manifest/config on resume. Read input dimensions from the checkpoint.
 
 ## Prediction CSV v1
 
@@ -49,6 +49,26 @@ Emit one row per evaluation sample. Count errors as incorrect. Decode the predic
 
 Join by sample ID within the dataset pinned by the run. The run ID links CSV to checkpoint/config and therefore to dataset version, Manifest hash, mapping and preprocessing.
 
+## Input specification and Colab benchmark
+
+Proposed input lock for P01: 36×36 grayscale, one channel, with PyTorch batch shape `N×1×36×36` and per-sample shape `1×36×36`. Batch size 32 is the benchmark setting. The model batch dimension is variable. The pilot dataset and preprocessing pipeline already use this image shape.
+
+The owner supplied these values from the hosted Colab `report.json`. The benchmark used a small CNN proxy with one warmup step and one epoch on 130 pilot samples. CapsNet runtime and memory remain separate measurements.
+
+| Metric | Reported value |
+| --- | --- |
+| Runtime | 72.976635323 seconds |
+| Peak RSS | 702.890625 MiB |
+| Current RSS | 703.08984375 MiB |
+| Batch size | 32 |
+| Median batch | 0.031763061 seconds |
+| One epoch | 0.149775043 seconds |
+| Device | CPU |
+| PyTorch | 2.14.1+cpu |
+| GPU | None |
+
+RSS values are transcribed as reported. The reported current RSS exceeds the reported peak RSS, so the peak should not be treated as a memory bound.
+
 ## Acceptance record
 
 | Item | Result |
@@ -57,9 +77,9 @@ Join by sample ID within the dataset pinned by the run. The run ID links CSV to 
 | Hosted Colab pilot | PASS per owner evidence summary, 130 images across 65 classes |
 | Drive and checksums | PASS per owner evidence summary, two separate sessions with 132 matching SHA-256 checksums each |
 | Human QA | PASS. Owner `doonipon` inspected the Colab montage and accepted samples 75 [3,7] and 113 [1,1] in the QA record |
-| Benchmark | Owner confirmed a Colab report.json exists. The file contents are not available in the workspace, so numerical results are unverified |
+| Benchmark | PASS for the 36×36 CNN proxy. See the reported Colab measurements above |
 | Three interfaces | Ratified by owner for this acceptance |
-| Real-image samples and input lock | No evidence of real-image inspection or a benchmark-based decision locking input shape is available |
+| Real-image samples and input lock | BLOCKED on the real-image sample review required by PLAN.md. The benchmark and proposed input specification are recorded above |
 
 Runner commit: `e42a3e6240629078bab8123291ac7923e06f2c21`.
 Pilot provenance: `be179e1fa7ea17202c220030278c46b599c1880f`.
