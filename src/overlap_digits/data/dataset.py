@@ -95,7 +95,9 @@ def write_dataset_artifacts(records: Iterable[Mapping], output_dir: str | Path, 
     fd,tmp=tempfile.mkstemp(prefix=manifest.name+".",suffix=".tmp",dir=out); os.close(fd)
     try:
         write_manifest_jsonl(rows,tmp)
-        with open(tmp,"rb") as handle: os.fsync(handle.fileno())
+        with open(tmp,"r+b") as handle:
+            handle.flush()
+            os.fsync(handle.fileno())
         os.replace(tmp,manifest)
     except Exception:
         try: os.unlink(tmp)
