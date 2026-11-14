@@ -1,0 +1,84 @@
+"""P02 MNIST generator and Manifest regression tests."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+import numpy as np
+from overlap_digits.data.generator import generate_synthetic_sample, reconstruct_synthetic_sample
+from overlap_digits.data.manifest import validate_manifest_record, write_manifest_jsonl
+
+def make_source(value, label):
+    image=np.zeros((28,28),dtype=np.float32)
+    image[5:23,8:19]=value
+    return image,label
+
+class GeneratorTests(unittest.TestCase):
+    def setUp(self):
+        self.sources={
+            "mnist_train:100":make_source(1.0,3),
+            "mnist_train:101":make_source(.8,3),
+            "mnist_train:102":make_source(1.0,8),
+        }
+
+    def test_single_image_and_manifest(self):
+        image,record=generate_synthetic_sample(self.sources,["mnist_train:100"],
+            sample_id="single-1",split="train",seed=42)
+        self.assertEqual(image.shape,(1,36,36))
+        self.assertEqual(image.dtype,np.float32)
+        self.assertGreaterEqual(float(image.min()),0)
+        self.assertLessEqual(float(image.max()),1)
+        self.assertEqual(record["labels"],[3])
+        self.assertIsNone(record["overlap_ratio"])
+        validate_manifest_record(record)
+
+    def test_same_label_pair_uses_distinct_sources(self):
+        _,record=generate_synthetic_sample(self.sources,["mnist_train:100","mnist_train:101"],
+            sample_id="same-label-pair",split="train",seed=7,offsets=[[0,0],[0,0]])
+        self.assertEqual(record["labels"],[3,3])
+        self.assertEqual(record["class_id"],37)
+        self.assertEqual(len(set(record["source_ids"])),2)
+        self.assertEqual(record["overlap_ratio"],1.0)
+        self.assertEqual(record["overlap_bin"],"high")
+        validate_manifest_record(record)
+
+    def test_pair_rejects_same_source(self):
+        with self.assertRaises(ValueError):
+            generate_synthetic_sample(self.sources,["mnist_train:100"]*2,
+                sample_id="bad",split="train",seed=1)
+
+    def test_seed_is_deterministic_and_manifest_reconstructs(self):
+        args=(self.sources,["mnist_train:100","mnist_train:102"])
+        image1,record1=generate_synthetic_sample(*args,sample_id="replay",split="val",seed=2026)
+        image2,record2=generate_synthetic_sample(*args,sample_id="replay",split="val",seed=2026)
+        np.testing.assert_array_equal(image1,image2)
+        self.assertEqual(record1,record2)
+        np.testing.assert_array_equal(image1,reconstruct_synthetic_sample(self.sources,record1))
+
+    def test_zero_overlap_bin(self):
+        _,record=generate_synthetic_sample(self.sources,["mnist_train:100","mnist_train:102"],
+            sample_id="zero-overlap",split="test",seed=1,offsets=[[0,0],[8,0]])
+        self.assertEqual(record["overlap_ratio"],0.0)
+        self.assertEqual(record["overlap_bin"],"none")
+
+    def test_invalid_source_shape_and_offset(self):
+        invalid=dict(self.sources)
+        invalid["mnist_train:200"]=(np.zeros((27,28),dtype=np.float32),2)
+        with self.assertRaises(ValueError):
+            generate_synthetic_sample(invalid,["mnist_train:200"],sample_id="bad",split="train",seed=1)
+        with self.assertRaises(ValueError):
+            generate_synthetic_sample(self.sources,["mnist_train:100"],sample_id="bad",split="train",seed=1,offsets=[[9,0]])
+
+    def test_jsonl_utf8_and_duplicate_sample_id(self):
+        _,record=generate_synthetic_sample(self.sources,["mnist_train:100"],
+            sample_id="ảnh-đơn-001",split="train",seed=4)
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"manifest.jsonl"
+            self.assertEqual(write_manifest_jsonl([record],str(path)),1)
+            raw=path.read_text(encoding="utf-8")
+            self.assertIn("ảnh-đơn-001",raw)
+            self.assertEqual(validate_manifest_record(json.loads(raw)),record)
+            with self.assertRaises(ValueError):
+                write_manifest_jsonl([record,record],str(path))
+
+if __name__=="__main__":
+    unittest.main()
