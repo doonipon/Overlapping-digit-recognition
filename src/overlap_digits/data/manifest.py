@@ -1,6 +1,6 @@
 """Manifest v1 validation and JSONL serialization."""
 from __future__ import annotations
-import json, math
+import json, math, re
 from pathlib import PurePosixPath
 from typing import Iterable, Mapping
 from overlap_digits.labels import encode_labels, normalize_labels
@@ -45,6 +45,12 @@ def validate_manifest_record(record: Mapping) -> dict:
     if record["label_status"] == "excluded": _nonempty(record["exclusion_reason"],"exclusion_reason")
     elif record["exclusion_reason"] is not None: raise ValueError("exclusion_reason must be null unless excluded")
     if record["domain"] == "synthetic":
+        expected_partition = "test" if record["split"] == "test" else "train"
+        for sid in ids:
+            if not re.fullmatch(r"mnist_(train|test):(0|[1-9][0-9]*)", sid):
+                raise ValueError("synthetic source_ids must use canonical MNIST IDs")
+            if not sid.startswith(f"mnist_{expected_partition}:"):
+                raise ValueError("synthetic source partition must match Manifest split")
         if len(ids) != len(labels): raise ValueError("synthetic source_ids count must equal digit_count")
         if len(ids)==2 and len(set(ids))!=2: raise ValueError("pair requires distinct source IDs")
         if record["source_group"] is not None: raise ValueError("synthetic source_group must be null")
