@@ -106,8 +106,8 @@ def write_dataset_artifacts(records: Iterable[Mapping], output_dir: str | Path, 
     report["manifest_sha256"]=hashlib.sha256(manifest.read_bytes()).hexdigest()
     report_path=out/"report.json"; fd,tmp_report=tempfile.mkstemp(prefix="report.",suffix=".tmp",dir=out)
     try:
-        with os.fdopen(fd,"w",encoding="utf-8",newline="\\n") as handle:
-            json.dump(report,handle,ensure_ascii=False,indent=2,sort_keys=True); handle.write("\\n"); handle.flush(); os.fsync(handle.fileno())
+        with os.fdopen(fd,"w",encoding="utf-8",newline="\n") as handle:
+            json.dump(report,handle,ensure_ascii=False,indent=2,sort_keys=True); handle.write("\n"); handle.flush(); os.fsync(handle.fileno())
         os.replace(tmp_report,report_path)
     except Exception:
         try: os.unlink(tmp_report)
