@@ -76,10 +76,12 @@ RSS values are transcribed as reported. The reported current RSS exceeds the rep
 | Source, loader, format, citation and storage | PASS. See DATA.md |
 | Hosted Colab pilot | PASS per owner evidence summary, 130 images across 65 classes |
 | Drive and checksums | PASS per owner evidence summary, two separate sessions with 132 matching SHA-256 checksums each |
-| Human QA | PASS. Owner `doonipon` inspected the Colab montage and accepted samples 75 [3,7] and 113 [1,1] in the QA record |
+| Synthetic MNIST QA | PASS. Owner `doonipon` inspected all 130 images in the Colab montage and accepted samples 75 [3,7] and 113 [1,1] in the QA record |
+| Real handwritten single-digit QA | PASS, confirmed by owner `doonipon` |
+| Real handwritten two-digit QA | PASS, confirmed by owner `doonipon` |
 | Benchmark | PASS for the 36×36 CNN proxy. See the reported Colab measurements above |
 | Three interfaces | Ratified by owner for this acceptance |
-| Real-image samples and input lock | Owner locked the input specification above. The separate PLAN.md check of real single- and double-digit samples remains unverified |
+| Input specification | PASS. Owner `doonipon` locked the input specification above based on pilot QA and the Colab benchmark |
 
 Runner commit: `e42a3e6240629078bab8123291ac7923e06f2c21`.
 Pilot provenance: `be179e1fa7ea17202c220030278c46b599c1880f`.
