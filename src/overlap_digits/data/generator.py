@@ -15,6 +15,12 @@ from .image_ops import convert_to_numpy, place_digit, place_mask, calculate_over
 _SOURCE_ID = re.compile(r"^mnist_(train|test):(0|[1-9][0-9]*)$")
 
 
+def _overlap(mask1, mask2):
+    """Return overlap ratio, intersection pixels, and the configured overlap bin."""
+    ratio, intersection = calculate_overlap(mask1, mask2)
+    return ratio, intersection, get_overlap_bin(ratio)
+
+
 @dataclass(frozen=True)
 class GeneratorConfig:
     canvas_size: int = 36
