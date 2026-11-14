@@ -80,7 +80,7 @@ def verify_reconstruction(source_lookup: Mapping, record: Mapping, original_imag
 def _manifest_fingerprint(rows: Iterable[Mapping]) -> str:
     canonical = [json.dumps(dict(row), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
                  for row in rows]
-    payload = ("\\n".join(sorted(canonical)) + "\\n").encode("utf-8")
+    payload = ("\n".join(sorted(canonical)) + "\n").encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
 
 
