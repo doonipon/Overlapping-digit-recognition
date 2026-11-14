@@ -47,7 +47,7 @@ def validate_manifest_record(record: Mapping) -> dict:
     if record["domain"] == "synthetic":
         expected_partition = "test" if record["split"] == "test" else "train"
         for sid in ids:
-            if not re.fullmatch(r"mnist-(train|test)-(\\d{6,})", sid):
+            if not re.fullmatch(r"mnist-(train|test)-(\d{6,})", sid):
                 raise ValueError("synthetic source_ids must use canonical MNIST IDs")
             if not sid.startswith(f"mnist-{expected_partition}-"):
                 raise ValueError("synthetic source partition must match Manifest split")
@@ -95,9 +95,9 @@ def write_manifest_jsonl(records: Iterable[Mapping], path: str) -> int:
     os.makedirs(parent, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix=os.path.basename(target) + ".", suffix=".tmp", dir=parent)
     try:
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\\n") as handle:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
             for record in rows:
-                handle.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\\n")
+                handle.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
             handle.flush()
             os.fsync(handle.fileno())
         os.replace(temporary, target)
