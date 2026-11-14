@@ -82,24 +82,28 @@ class GeneratorTests(unittest.TestCase):
                 sample_id="wrong-source-split",split="test",seed=1)
 
     def test_overlap_threshold_edges_and_empty_mask(self):
-        first=np.ones((10,10),dtype=bool)
-        second=np.zeros((10,10),dtype=bool)
+        first=np.zeros((10,20),dtype=bool)
+        first.flat[:100]=True
+        second=np.zeros((10,20),dtype=bool)
         second.flat[:15]=True
+        second.flat[100:185]=True
         ratio,_,bin_name=_overlap(first,second)
         self.assertEqual(ratio,0.15)
         self.assertEqual(bin_name,"low")
         second.flat[:]=False
         second.flat[:35]=True
+        second.flat[100:165]=True
         ratio,_,bin_name=_overlap(first,second)
         self.assertEqual(ratio,0.35)
         self.assertEqual(bin_name,"medium")
         second.flat[:]=False
         second.flat[:36]=True
+        second.flat[100:164]=True
         ratio,_,bin_name=_overlap(first,second)
         self.assertGreater(ratio,0.35)
         self.assertEqual(bin_name,"high")
         with self.assertRaises(ValueError):
-            _overlap(np.zeros((10,10),dtype=bool),first)
+            _overlap(np.zeros((10,20),dtype=bool),first)
 
     def test_excluded_manifest_requires_reason(self):
         _,record=generate_synthetic_sample(self.sources,["mnist_train:100"],
