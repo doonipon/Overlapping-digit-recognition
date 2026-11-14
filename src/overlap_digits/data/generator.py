@@ -74,6 +74,11 @@ def _image_array(image, config):
         raise ValueError(f"source image must have shape {expected}")
     return arr
 
+def _overlap(mask_a, mask_b):
+    """Compatibility wrapper for existing P02 tests."""
+    ratio, pixels = calculate_overlap(mask_a, mask_b)
+    return ratio, pixels, get_overlap_bin(ratio)
+
 def generate_synthetic_sample(source_lookup: Mapping, source_ids: Sequence[str], *,
         sample_id: str, split: str, seed: int, config: GeneratorConfig | None = None,
         offsets: Sequence[Sequence[int]] | None = None):
