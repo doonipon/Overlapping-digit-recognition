@@ -1,6 +1,6 @@
 """Manifest v1 validation and JSONL serialization."""
 from __future__ import annotations
-import json, math, re
+import json, math, os, re, tempfile
 from pathlib import PurePosixPath
 from typing import Iterable, Mapping
 from overlap_digits.labels import encode_labels, normalize_labels
@@ -47,9 +47,9 @@ def validate_manifest_record(record: Mapping) -> dict:
     if record["domain"] == "synthetic":
         expected_partition = "test" if record["split"] == "test" else "train"
         for sid in ids:
-            if not re.fullmatch(r"mnist_(train|test):(0|[1-9][0-9]*)", sid):
+            if not re.fullmatch(r"mnist-(train|test)-(\\d{6,})", sid):
                 raise ValueError("synthetic source_ids must use canonical MNIST IDs")
-            if not sid.startswith(f"mnist_{expected_partition}:"):
+            if not sid.startswith(f"mnist-{expected_partition}-"):
                 raise ValueError("synthetic source partition must match Manifest split")
         if len(ids) != len(labels): raise ValueError("synthetic source_ids count must equal digit_count")
         if len(ids)==2 and len(set(ids))!=2: raise ValueError("pair requires distinct source IDs")
@@ -82,13 +82,29 @@ def validate_manifest_record(record: Mapping) -> dict:
     return dict(record)
 
 def write_manifest_jsonl(records: Iterable[Mapping], path: str) -> int:
-    seen,count=set(),0
-    with open(path,"w",encoding="utf-8",newline="\n") as handle:
-        for raw in records:
-            record=validate_manifest_record(raw)
-            key=(record["dataset_version"],record["sample_id"])
-            if key in seen: raise ValueError(f"duplicate sample_id: {key}")
-            seen.add(key)
-            handle.write(json.dumps(record,ensure_ascii=False,allow_nan=False)+"\n")
-            count+=1
-    return count
+    """Validate all records first, then atomically replace the JSONL file."""
+    rows = [validate_manifest_record(raw) for raw in records]
+    seen = set()
+    for record in rows:
+        key = (record["dataset_version"], record["sample_id"])
+        if key in seen:
+            raise ValueError(f"duplicate sample_id: {key}")
+        seen.add(key)
+    target = os.path.abspath(path)
+    parent = os.path.dirname(target) or "."
+    os.makedirs(parent, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix=os.path.basename(target) + ".", suffix=".tmp", dir=parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\\n") as handle:
+            for record in rows:
+                handle.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, target)
+    except Exception:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
+    return len(rows)

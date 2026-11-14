@@ -12,7 +12,7 @@ import numpy as np
 from overlap_digits.labels import encode_labels, normalize_labels
 from .image_ops import convert_to_numpy, place_digit, place_mask, calculate_overlap, get_overlap_bin
 
-_SOURCE_ID = re.compile(r"^mnist_(train|test):(0|[1-9][0-9]*)$")
+_SOURCE_ID = re.compile(r"^mnist-(train|test)-(\\d{6,})$")
 
 
 def _overlap(mask1, mask2):
@@ -138,7 +138,7 @@ def generate_synthetic_sample(
         if not isinstance(source_id, str) or not _SOURCE_ID.fullmatch(source_id):
             raise ValueError(f"invalid canonical MNIST source ID: {source_id!r}")
         partition = "test" if split == "test" else "train"
-        if not source_id.startswith(f"mnist_{partition}:"):
+        if not source_id.startswith(f"mnist-{partition}-"):
             raise ValueError(f"{split} samples must use mnist_{partition} source IDs")
         if source_id not in source_lookup:
             raise KeyError(f"missing source image: {source_id}")
