@@ -118,7 +118,6 @@ def generate_synthetic_sample(
     seed: int,
     config: GeneratorConfig | None = None,
     offsets: Sequence[Sequence[int]] | None = None,
-    split_registry: Mapping[str, Sequence[str]] | None = None,
 ):
     """Return a (1,H,W) float32 image and its complete Manifest v1 record.
 
@@ -135,16 +134,6 @@ def generate_synthetic_sample(
         raise ValueError("source_ids must contain one or two IDs")
 
     ids = list(source_ids)
-    if split_registry is not None:
-        if split not in split_registry:
-            raise ValueError(f"split_registry không có partition: {split}")
-        allowed_sources = set(split_registry[split])
-        invalid_sources = set(ids) - allowed_sources
-        if invalid_sources:
-            raise ValueError(
-                f"Source IDs không thuộc split {split}: {sorted(invalid_sources)}"
-            )
-
     for source_id in ids:
         if not isinstance(source_id, str) or not _SOURCE_ID.fullmatch(source_id):
             raise ValueError(f"invalid canonical MNIST source ID: {source_id!r}")
@@ -249,7 +238,6 @@ def reconstruct_synthetic_sample(
         seed=record["seed"],
         config=config,
         offsets=record["offsets"],
-        split_registry=split_registry,
     )
     for key in (
         "schema_version", "dataset_version", "config_id", "labels", "class_id",

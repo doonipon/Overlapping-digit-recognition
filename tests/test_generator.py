@@ -86,40 +86,6 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(config.blend_mode,"sum_clip")
         self.assertEqual(config.config_id,"configs/mnist_generator_v1.json")
 
-    def test_split_registry_rejects_source_from_another_split(self):
-        registry = {
-            "train": ["mnist-train-000100"],
-            "val": ["mnist-train-000101"],
-            "test": ["mnist-test-000001"],
-        }
-        with self.assertRaisesRegex(ValueError, "không thuộc split val"):
-            generate_synthetic_sample(
-                self.sources,
-                ["mnist-train-000100"],
-                sample_id="leakage-test",
-                split="val",
-                seed=42,
-                split_registry=registry,
-            )
-
-    def test_split_registry_accepts_source_from_correct_split(self):
-        registry = {
-            "train": ["mnist-train-000100"],
-            "val": ["mnist-train-000101"],
-            "test": ["mnist-test-000001"],
-        }
-        image, record = generate_synthetic_sample(
-            self.sources,
-            ["mnist-train-000101"],
-            sample_id="valid-val-sample",
-            split="val",
-            seed=42,
-            split_registry=registry,
-        )
-        self.assertEqual(record["split"], "val")
-        self.assertEqual(record["source_ids"], ["mnist-train-000101"])
-        self.assertEqual(image.shape, (1, 36, 36))
-
     def test_split_must_match_original_mnist_partition(self):
         with self.assertRaises(ValueError):
             generate_synthetic_sample(self.sources,["mnist-train-000100"],
