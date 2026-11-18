@@ -1,5 +1,7 @@
 """Offline contract tests for the P02 pilot notebook and package integration."""
 import ast
+import contextlib
+import io
 import os
 import json
 from pathlib import Path
@@ -140,7 +142,8 @@ class PilotNotebookContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             try:
                 os.chdir(tmp)
-                exec(compile(tree, "<notebook-storage-cell>", "exec"), namespace)
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                    exec(compile(tree, "<notebook-storage-cell>", "exec"), namespace)
                 output = namespace["OUTPUT_DIR"]
                 self.assertEqual(len(list(namespace["IMAGE_DIR"].glob("*.png"))), 130)
                 self.assertEqual(len((output / "manifest_pilot.jsonl").read_text(encoding="utf-8").splitlines()), 130)
