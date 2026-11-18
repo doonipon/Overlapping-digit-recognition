@@ -1,0 +1,19 @@
+{
+  "schema_version": "1",
+  "source_intersection_counts": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "registry_source_leakage_count": 0,
+  "pilot_source_membership": "PASS",
+  "pilot_source_leakage_count": 0,
+  "pilot_source_group_leakage_count": 0,
+  "pilot_sample_count": 130,
+  "pilot_split_counts": {
+    "train": 130,
+    "val": 0,
+    "test": 0
+  },
+  "note": "Registry audit covers original MNIST train/val/test sources. Synthetic pilot contains train samples only; it is not a synthetic manifest for all three splits."
+}

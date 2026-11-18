@@ -1,0 +1,62 @@
+{
+  "schema_version": "1",
+  "source_dataset": "MNIST",
+  "split_seed": 42,
+  "source_counts": {
+    "train": 54000,
+    "val": 6000,
+    "test": 10000
+  },
+  "source_split_fingerprint_sha256": "4531e70f9f72b26a3414070ae8160f2304d54d7ea83e1186ba22066041e0f709",
+  "source_intersection_counts": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "source_coverage": {
+    "train_val_union": 60000,
+    "expected_mnist_train": 60000,
+    "test": 10000,
+    "expected_mnist_test": 10000
+  },
+  "label_counts": {
+    "train": {
+      "0": 5331,
+      "1": 6068,
+      "2": 5362,
+      "3": 5518,
+      "4": 5258,
+      "5": 4879,
+      "6": 5326,
+      "7": 5638,
+      "8": 5266,
+      "9": 5354
+    },
+    "val": {
+      "0": 592,
+      "1": 674,
+      "2": 596,
+      "3": 613,
+      "4": 584,
+      "5": 542,
+      "6": 592,
+      "7": 627,
+      "8": 585,
+      "9": 595
+    },
+    "test": {
+      "0": 980,
+      "1": 1135,
+      "2": 1032,
+      "3": 1010,
+      "4": 982,
+      "5": 892,
+      "6": 958,
+      "7": 1028,
+      "8": 974,
+      "9": 1009
+    }
+  },
+  "algorithm": "build_mnist_source_split_registry",
+  "note": "Source split covers all original MNIST images. The 130 synthetic pilot samples below are generated from train sources only."
+}
