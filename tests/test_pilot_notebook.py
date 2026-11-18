@@ -57,6 +57,23 @@ class PilotNotebookContractTests(unittest.TestCase):
         self.assertIn('assert all(item["matches"] for item in reconstruction_evidence)', reconstruction_cell)
         self.assertIn("dirs_exist_ok=True", reconstruction_cell)
 
+    def test_notebook_exports_split_leakage_dataset_and_stability_reports(self):
+        reconstruction_cell = cell_source(15)
+        for artifact in (
+            "split_report.json",
+            "leakage_report.json",
+            "dataset_report.json",
+            "stability_report.json",
+            "deterministic_replay_evidence.jsonl",
+        ):
+            with self.subTest(artifact=artifact):
+                self.assertIn(artifact, reconstruction_cell)
+        self.assertIn("build_mnist_source_split_registry", reconstruction_cell)
+        self.assertIn("audit_dataset", reconstruction_cell)
+        self.assertIn("generate_synthetic_sample(", reconstruction_cell)
+        self.assertIn("deterministic_replay_matches", reconstruction_cell)
+        self.assertIn("NOT_EVALUATED", reconstruction_cell)
+
     def test_generator_records_validate_against_manifest_contract(self):
         config = GeneratorConfig.from_json(str(ROOT / "configs" / "mnist_generator_v1.json"))
         source_a = np.zeros((28, 28), dtype=np.float32)
