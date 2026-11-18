@@ -41,7 +41,8 @@ class MappingCheckoutTests(unittest.TestCase):
             with patch.dict(sys.modules,{'google.colab':colab}),patch('subprocess.run',side_effect=run):
                 ns={}
                 try:
-                    exec(compile(code,'cell_6','exec'),ns)
+                    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                        exec(compile(code,'cell_6','exec'),ns)
                 finally:
                     self.observed_path=sys.path[:]
                     self.observed_modules={k:v for k,v in sys.modules.items() if k=='overlap_digits' or k.startswith('overlap_digits.')}
