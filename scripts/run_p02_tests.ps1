@@ -21,7 +21,8 @@ $command = "python -m unittest discover -s tests -v"
 "Command: $command" | Tee-Object -FilePath $logPath -Append
 "" | Tee-Object -FilePath $logPath -Append
 
-python -m unittest discover -s tests -v 2>&1 | Tee-Object -FilePath $logPath -Append
+# PowerShell 5.1 treats native stderr lines as errors. Redirect stderr inside cmd.exe first.
+& $env:ComSpec /d /c "python -m unittest discover -s tests -v 2>&1" | Tee-Object -FilePath $logPath -Append
 $testExitCode = $LASTEXITCODE
 
 $summary = [ordered]@{
