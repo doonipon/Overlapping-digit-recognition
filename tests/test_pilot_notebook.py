@@ -32,7 +32,7 @@ class PilotNotebookContractTests(unittest.TestCase):
 
     def test_colab_badge_targets_p02_branch(self):
         badge = "".join(NOTEBOOK["cells"][0]["source"])
-        self.assertIn("blob/feat%2Fp02-mnist-generator/notebooks/explore_data.ipynb", badge)
+        self.assertIn("blob/feat%2Fp02-integrated-registry/notebooks/explore_data.ipynb", badge)
         self.assertNotIn("blob/feat%2Fp01-data-pilot/notebooks/explore_data.ipynb", badge)
 
     def test_notebook_imports_official_generator_and_manifest(self):
