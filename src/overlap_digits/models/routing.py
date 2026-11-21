@@ -27,11 +27,15 @@ def squash(vectors: Tensor, eps: float = 1e-8) -> Tensor:
     """Co vector theo chiều cuối: ||s||²/(1+||s||²) × s/sqrt(||s||²+eps).
 
     Epsilon bảo vệ mẫu số; vector không cho đầu ra không và gradient hữu hạn.
+    FP16 tính trung gian bằng FP32 để epsilon không bị làm tròn về không.
+    Đầu ra giữ nguyên dtype và thiết bị của đầu vào.
     """
     _check_float(vectors)
     _check_epsilon(eps)
-    squared_norm = vectors.square().sum(dim=-1, keepdim=True)
-    return squared_norm / (1 + squared_norm) * vectors / torch.sqrt(squared_norm + eps)
+    work_vectors = vectors.float() if vectors.dtype == torch.float16 else vectors
+    squared_norm = work_vectors.square().sum(dim=-1, keepdim=True)
+    output = squared_norm / (1 + squared_norm) * work_vectors / torch.sqrt(squared_norm + eps)
+    return output.to(dtype=vectors.dtype)
 
 
 def dynamic_routing(
