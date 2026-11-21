@@ -1,0 +1,40 @@
+{
+  "schema_version": "1",
+  "dataset_version": "p02-mnist-v1",
+  "source_dataset": "MNIST",
+  "generator_seed": 42,
+  "sample_seed_rule": "SEED + int(sample_id)",
+  "split_seed": 42,
+  "source_split_algorithm": "build_mnist_source_split_registry",
+  "source_split_fingerprint_sha256": "4531e70f9f72b26a3414070ae8160f2304d54d7ea83e1186ba22066041e0f709",
+  "generator": {
+    "config_file": "configs/mnist_generator_v1.json",
+    "canvas_size": 36,
+    "source_image_size": 28,
+    "offset_range": [
+      0,
+      8
+    ],
+    "mask_threshold": 0.1,
+    "blend_mode": "sum_clip"
+  },
+  "mapping": {
+    "class_count": 65,
+    "source": "overlap_digits.labels",
+    "commit": "4a5845481b5ccbaf02d6a2735fec9e09b1633b52"
+  },
+  "pilot": {
+    "total_samples": 130,
+    "samples_per_class": 2,
+    "single_samples": 20,
+    "double_different_label_samples": 90,
+    "double_same_label_samples": 20,
+    "generated_split": "train"
+  },
+  "overlap": {
+    "definition": "intersection_pixels / min(area_digit_1, area_digit_2)",
+    "mask_pixel_threshold": 0.1,
+    "low_upper_bound": 0.15,
+    "medium_upper_bound": 0.35
+  }
+}

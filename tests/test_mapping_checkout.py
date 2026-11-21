@@ -15,8 +15,21 @@ import unittest
 from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
-COMMIT='62a73751767c026b6b163226072d9e9fa7381a13'
-CELL=''.join(json.loads((ROOT/'notebooks/explore_data.ipynb').read_text(encoding='utf-8'))['cells'][6]['source'])
+NOTEBOOK=json.loads((ROOT/'notebooks/explore_data.ipynb').read_text(encoding='utf-8'))
+MAPPING_CELLS=[
+    ''.join(cell.get('source', []))
+    for cell in NOTEBOOK['cells']
+    if cell.get('cell_type') == 'code'
+    and 'MAPPING_COMMIT =' in ''.join(cell.get('source', []))
+    and 'REPO_DIR = Path(' in ''.join(cell.get('source', []))
+]
+if len(MAPPING_CELLS) != 1:
+    raise RuntimeError(f"Expected exactly one mapping checkout cell, found {len(MAPPING_CELLS)}")
+CELL=MAPPING_CELLS[0]
+COMMIT_MATCH=__import__('re').search(r"""MAPPING_COMMIT\s*=\s*["']([0-9a-f]{40})["']""", CELL)
+if COMMIT_MATCH is None:
+    raise RuntimeError("Mapping checkout cell does not pin a full Git commit.")
+COMMIT=COMMIT_MATCH.group(1)
 
 class MappingCheckoutTests(unittest.TestCase):
     def run_cell(self,destination,run):
@@ -28,7 +41,8 @@ class MappingCheckoutTests(unittest.TestCase):
             with patch.dict(sys.modules,{'google.colab':colab}),patch('subprocess.run',side_effect=run):
                 ns={}
                 try:
-                    exec(compile(code,'cell_6','exec'),ns)
+                    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                        exec(compile(code,'cell_6','exec'),ns)
                 finally:
                     self.observed_path=sys.path[:]
                     self.observed_modules={k:v for k,v in sys.modules.items() if k=='overlap_digits' or k.startswith('overlap_digits.')}

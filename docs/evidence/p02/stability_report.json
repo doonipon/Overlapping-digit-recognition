@@ -1,0 +1,12 @@
+{
+  "schema_version": "1",
+  "source_split_fingerprint_original": "4531e70f9f72b26a3414070ae8160f2304d54d7ea83e1186ba22066041e0f709",
+  "source_split_fingerprint_rebuilt": "4531e70f9f72b26a3414070ae8160f2304d54d7ea83e1186ba22066041e0f709",
+  "source_split_stable": true,
+  "reconstruction_matches": 130,
+  "deterministic_replay_samples": 130,
+  "deterministic_replay_matches": 130,
+  "deterministic_replay_stable": true,
+  "train_val_test_source_membership_stable": true,
+  "val_test_synthetic_manifest_stability": "NOT_EVALUATED: pilot synthetic Manifest contains train samples only"
+}
