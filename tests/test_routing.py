@@ -54,6 +54,75 @@ class RoutingTests(unittest.TestCase):
         torch.testing.assert_close(coefficients.sum(-1), torch.ones(2, 4, dtype=torch.float64))
         self.assertGreater((coefficients - 1 / 65).abs().max().item(), 1e-6)
 
+    def test_squash_fp16_zero_and_nonzero(self):
+        """FP16 giữ dtype/device, không NaN tại không và khớp tham chiếu FP32."""
+        for values in ([[0., 0.]], [[3., 4.]], [[.0001, -.0002]]):
+            with self.subTest(values=values):
+                x = torch.tensor(values, dtype=torch.float16, requires_grad=True)
+                reference = x.detach().float().requires_grad_()
+                squared = reference.square().sum(-1, keepdim=True)
+                expected = squared / (1 + squared) * reference / (squared + 1e-8).sqrt()
+                actual = squash(x)
+                self.assertEqual(actual.dtype, x.dtype)
+                self.assertEqual(actual.device, x.device)
+                torch.testing.assert_close(actual, expected.half(), rtol=0, atol=0)
+                actual.sum().backward()
+                expected.sum().backward()
+                self.assertTrue(torch.isfinite(x.grad).all())
+                torch.testing.assert_close(x.grad, reference.grad.half())
+
+    def test_squash_fp32_fp64_unchanged(self):
+        """FP32/FP64 giữ nguyên công thức, dtype, device và gradient."""
+        for dtype in (torch.float32, torch.float64):
+            with self.subTest(dtype=dtype):
+                x = torch.randn(3, 8, dtype=dtype, requires_grad=True)
+                reference = x.detach().clone().requires_grad_()
+                squared = reference.square().sum(-1, keepdim=True)
+                expected = squared / (1 + squared) * reference / (squared + 1e-8).sqrt()
+                actual = squash(x)
+                self.assertEqual(actual.dtype, dtype)
+                self.assertEqual(actual.device, x.device)
+                torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+                actual.sum().backward()
+                expected.sum().backward()
+                torch.testing.assert_close(x.grad, reference.grad, rtol=0, atol=0)
+
+    def test_routing_fp16_forward_backward(self):
+        """Ba vòng routing FP16 cho đầu vào không và khác không có gradient hữu hạn."""
+        for scale in (0., .2):
+            with self.subTest(scale=scale):
+                votes = (torch.randn(1, 4, 65, 16).half() * scale).requires_grad_()
+                output, coupling = dynamic_routing(votes, return_couplings=True)
+                self.assertEqual(output.dtype, votes.dtype)
+                self.assertEqual(output.device, votes.device)
+                self.assertTrue(torch.isfinite(output).all())
+                torch.testing.assert_close(coupling.sum(-1), torch.ones(1, 4).half())
+                output.float().sum().backward()
+                self.assertTrue(torch.isfinite(votes.grad).all())
+                if scale == 0:
+                    torch.testing.assert_close(output, torch.zeros_like(output))
+                else:
+                    self.assertGreater(votes.grad.abs().sum().item(), 0)
+
+    def test_digitcaps_fp16_and_cpu_autocast(self):
+        """DigitCaps chạy half và CPU autocast; gradient tới đầu vào và trọng số."""
+        for autocast in (False, True):
+            for scale in (0., .2):
+                with self.subTest(autocast=autocast, scale=scale):
+                    model = DigitCaps() if autocast else DigitCaps().half()
+                    x = (torch.randn(1, 800, 8, dtype=model.weight.dtype) * scale).requires_grad_()
+                    with torch.autocast("cpu", dtype=torch.float16, enabled=autocast):
+                        output = model(x)
+                    self.assertEqual(output.shape, (1, 65, 16))
+                    self.assertEqual(output.dtype, torch.float16)
+                    self.assertEqual(output.device, x.device)
+                    self.assertTrue(torch.isfinite(output).all())
+                    output.float().sum().backward()
+                    for gradient in (x.grad, model.weight.grad):
+                        self.assertTrue(torch.isfinite(gradient).all())
+                        if scale:
+                            self.assertGreater(gradient.abs().sum().item(), 0)
+
     def test_routing_autograd_and_one_iteration(self):
         """Kiểm tra công thức một vòng và gradient bằng sai phân số."""
         votes = (torch.randn(1, 2, 65, 16, dtype=torch.float64) * .1).requires_grad_()
