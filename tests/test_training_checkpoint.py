@@ -10,8 +10,10 @@ from torch import nn
 from overlap_digits.training.checkpoint import (
     create_checkpoint,
     load_checkpoint,
+    load_model_for_inference,
     save_epoch_checkpoints,
     validate_checkpoint,
+    validate_inference_metadata,
 )
 
 
@@ -90,6 +92,61 @@ class CheckpointTests(unittest.TestCase):
                 self.assertTrue(torch.equal(value, restored_model.state_dict()[key]))
             self.assertEqual(loaded["epoch"] + 1, 3)
             self.assertEqual(restored_optimizer.param_groups[0]["lr"], 0.001)
+
+
+    def test_inference_metadata_accepts_matching_mapping_size_and_preprocessing(self):
+        checkpoint = self._make_checkpoint()
+        checked = validate_inference_metadata(
+            checkpoint,
+            class_mapping_version=self.metadata["class_mapping_version"],
+            input_size=[1, 36, 36],
+            preprocessing=self.metadata["preprocessing"],
+        )
+        self.assertEqual(checked["dataset_version"], "pilot-v1")
+
+    def test_inference_metadata_rejects_wrong_mapping_size_or_preprocessing(self):
+        checkpoint = self._make_checkpoint()
+        with self.assertRaisesRegex(ValueError, "class_mapping_version"):
+            validate_inference_metadata(
+                checkpoint,
+                class_mapping_version="d" * 40,
+                input_size=[1, 36, 36],
+                preprocessing=self.metadata["preprocessing"],
+            )
+        with self.assertRaisesRegex(ValueError, "input_size"):
+            validate_inference_metadata(
+                checkpoint,
+                class_mapping_version=self.metadata["class_mapping_version"],
+                input_size=[1, 28, 28],
+                preprocessing=self.metadata["preprocessing"],
+            )
+        with self.assertRaisesRegex(ValueError, "preprocessing"):
+            validate_inference_metadata(
+                checkpoint,
+                class_mapping_version=self.metadata["class_mapping_version"],
+                input_size=[1, 36, 36],
+                preprocessing={"normalization": "different"},
+            )
+
+    def test_inference_loader_restores_weights_and_sets_eval_mode(self):
+        checkpoint = self._make_checkpoint()
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            path = save_epoch_checkpoints(
+                checkpoint, temporary_dir, is_best=True
+            )["best"]
+            inference_model = nn.Linear(3, 2)
+            loaded = load_model_for_inference(
+                path,
+                model=inference_model,
+                device="cpu",
+                class_mapping_version=self.metadata["class_mapping_version"],
+                input_size=[1, 36, 36],
+                preprocessing=self.metadata["preprocessing"],
+            )
+            self.assertEqual(loaded["epoch"], 2)
+            self.assertFalse(inference_model.training)
+            for key, value in self.model.state_dict().items():
+                self.assertTrue(torch.equal(value, inference_model.state_dict()[key]))
 
     def test_resume_rejects_manifest_or_config_mismatch(self):
         checkpoint = self._make_checkpoint()
