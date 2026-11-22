@@ -1,5 +1,6 @@
 """Kiểm thử Margin Loss bằng scores trực tiếp, không cần model hoặc MNIST."""
 
+import importlib
 import json
 from pathlib import Path
 import unittest
@@ -148,9 +149,19 @@ class MarginLossTests(unittest.TestCase):
         self.assertEqual(config["input_spec"]["class_count"], CLASS_COUNT)
         self.assertEqual(config["input_spec"]["image_shape"], [1, 36, 36])
         self.assertEqual(config["loss"]["reduction"], "sum_classes_mean_batch")
-        configured = MarginLoss(**config["loss"]["parameters"])
-        torch.testing.assert_close(configured(torch.zeros(1, 65), torch.tensor([0])),
-                                   self.loss(torch.zeros(1, 65), torch.tensor([0])))
+        self.assertEqual(config["loss"]["parameters"],
+                         {"m_plus": .9, "m_minus": .1, "lambda_": .5})
+        module_name, class_name = config["loss"]["import_path"].rsplit(".", 1)
+        loss_class = getattr(importlib.import_module(module_name), class_name)
+        self.assertIs(loss_class, MarginLoss)
+        configured = loss_class(**config["loss"]["parameters"])
+        # Score 0.5 kích hoạt cả penalty lớp thật và 64 lớp còn lại.
+        scores = torch.full((2, 65), .5, dtype=torch.float64, requires_grad=True)
+        actual = configured(scores, torch.tensor([3, 64]))
+        expected = (.9 - .5) ** 2 + 64 * .5 * (.5 - .1) ** 2
+        self.assertAlmostEqual(actual.item(), expected, places=12)
+        actual.backward()
+        self.assertTrue(scores.grad.isfinite().all())
         self.assertEqual(config["training_pilot"]["status"], "proposed_requires_owner_decision")
         self.assertEqual(config["selection"]["split"], "val")
         self.assertTrue((root / config["data"]["generator_config_id"]).is_file())

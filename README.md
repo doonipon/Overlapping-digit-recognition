@@ -33,6 +33,17 @@ docs/
     └── INITIAL_RESEARCH.md
 ```
 
+## Chạy unit tests
+
+Từ thư mục gốc repository, dùng môi trường Python đã cài các phụ thuộc. Với PowerShell và `.venv` hiện có:
+
+```powershell
+$env:PYTHONPATH = 'src'
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Đặt `PYTHONPATH=src` để Python tìm được package `overlap_digits`. Chỉ chạy tests Margin Loss/config bằng cách thêm `-p test_losses.py` vào lệnh trên.
+
 ## Trạng thái repo
 
 Repo hiện có tài liệu, module mapping nhãn `src/overlap_digits/labels.py` và kiểm tra nhỏ, `.gitignore` cùng `data/raw/`, `data/processed/` với `.gitkeep`. Chưa có mã mô hình, checkpoint hoặc kết quả huấn luyện. Cấu trúc code dự kiến nằm trong [ARCHITECTURE.md](docs/ARCHITECTURE.md); dữ liệu và checkpoint sẽ lưu ngoài Git.
