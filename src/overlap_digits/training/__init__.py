@@ -4,6 +4,8 @@ from .checkpoint import (
     CHECKPOINT_VERSION,
     create_checkpoint,
     load_checkpoint,
+    load_model_for_inference,
+    validate_inference_metadata,
     save_epoch_checkpoints,
     validate_checkpoint,
 )
@@ -15,7 +17,9 @@ __all__ = [
     "create_checkpoint",
     "fit",
     "load_checkpoint",
+    "load_model_for_inference",
     "save_epoch_checkpoints",
+    "validate_inference_metadata",
     "train_one_epoch",
     "validate_checkpoint",
     "validate_one_epoch",
