@@ -55,7 +55,7 @@ Chạy từ thư mục gốc repository:
 
 ```powershell
 $env:PYTHONPATH = "$PWD\src"
-python -m unittest tests.test_preprocessing -v
+python -m unittest discover -s tests -p "test_preprocessing.py" -v
 ```
 
 Các test bao phủ ảnh grayscale/RGB/RGBA, PIL, NumPy, Tensor, đường dẫn, nền sáng/tối, kích thước đầu ra, cấu hình, pixel lỗi và ảnh trống.
