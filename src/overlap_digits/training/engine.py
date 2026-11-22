@@ -96,6 +96,7 @@ def _run_epoch(
 ) -> dict[str, float | int]:
     """Chạy một epoch; optimizer=None tương ứng validation không cập nhật trọng số."""
     target_device = torch.device(device)
+    model.to(target_device)
     is_training = optimizer is not None
     model.train(is_training)
 
