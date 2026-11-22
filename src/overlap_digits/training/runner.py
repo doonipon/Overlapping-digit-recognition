@@ -52,6 +52,9 @@ def fit(
     if missing:
         raise ValueError(f"checkpoint_metadata thiếu trường: {sorted(missing)}")
 
+    target_device = torch.device(device)
+    model.to(target_device)
+
     metadata = dict(checkpoint_metadata)
     seed = metadata.pop("seed")
     run_id = metadata.pop("run_id")
