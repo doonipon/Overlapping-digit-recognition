@@ -164,6 +164,56 @@ def save_epoch_checkpoints(
     return saved
 
 
+
+def validate_inference_metadata(
+    checkpoint: Mapping[str, Any],
+    *,
+    class_mapping_version: str,
+    input_size: list[int] | tuple[int, int, int],
+    preprocessing: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Xác thực checkpoint và metadata bắt buộc trước khi suy luận ảnh mới.
+
+    Không tự đoán mapping, kích thước ảnh hoặc preprocessing: bên gọi phải
+    cung cấp các giá trị mong đợi từ môi trường suy luận đã được cấu hình.
+    """
+    checked = validate_checkpoint(checkpoint)
+    expected = {
+        "class_mapping_version": class_mapping_version,
+        "input_size": list(input_size),
+        "preprocessing": dict(preprocessing),
+    }
+    for field, value in expected.items():
+        if checked[field] != value:
+            raise ValueError(
+                f"Checkpoint không khớp {field}; từ chối inference để tránh sai mapping/đầu vào"
+            )
+    return checked
+
+
+def load_model_for_inference(
+    path: str | Path,
+    *,
+    model: nn.Module,
+    device: str | torch.device = "cpu",
+    class_mapping_version: str,
+    input_size: list[int] | tuple[int, int, int],
+    preprocessing: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Nạp trọng số model sau khi kiểm tra version, mapping, size và preprocessing."""
+    checkpoint = torch.load(path, map_location=device)
+    checked = validate_inference_metadata(
+        checkpoint,
+        class_mapping_version=class_mapping_version,
+        input_size=input_size,
+        preprocessing=preprocessing,
+    )
+    model.to(torch.device(device))
+    model.load_state_dict(checked["model_state"])
+    model.eval()
+    return checked
+
+
 def _compare_expected_metadata(
     checkpoint: Mapping[str, Any],
     expected_metadata: Mapping[str, Any],
