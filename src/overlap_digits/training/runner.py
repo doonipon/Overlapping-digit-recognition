@@ -62,6 +62,7 @@ def fit(
 
     first_epoch = 1
     best_accuracy = -1.0
+    best_checkpoint: Path | None = None
     if resume_from is not None:
         expected = dict(metadata)
         expected["seed"] = seed
@@ -74,11 +75,18 @@ def fit(
         )
         first_epoch = restored["epoch"] + 1
         best_accuracy = float(restored["best_val_all_label_accuracy"])
+        # Khi resume, giữ lại đường dẫn best đã tạo ở epoch trước.
+        existing_best = Path(checkpoint_dir) / "best.pt"
+        if existing_best.is_file():
+            best_checkpoint = existing_best
+        else:
+            raise FileNotFoundError(
+                "Không tìm thấy best.pt khi resume; không thể bảo đảm checkpoint tốt nhất"
+            )
 
     history: list[dict[str, Any]] = []
     last_checkpoint: Path | None = None
-    best_checkpoint: Path | None = None
-
+    
     for epoch_number in range(first_epoch, epochs + 1):
         train_metrics = train_one_epoch(
             model, train_loader, optimizer, loss_fn, device, capsule_lengths_fn
