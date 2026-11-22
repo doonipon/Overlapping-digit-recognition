@@ -87,6 +87,12 @@ class TrainingRunnerTests(unittest.TestCase):
             )
             self.assertEqual(resumed["last_completed_epoch"], 2)
             self.assertEqual([row["epoch"] for row in resumed["history"]], [2])
+            # Best checkpoint cũ vẫn phải được trả về nếu epoch mới không tốt hơn.
+            self.assertEqual(
+                Path(resumed["best_checkpoint"]),
+                Path(temporary_dir) / "best.pt",
+            )
+            self.assertTrue(Path(resumed["best_checkpoint"]).is_file())
             self.assertEqual(resumed_optimizer.param_groups[0]["lr"], 0.001)
 
     def test_fit_requires_complete_checkpoint_metadata(self):
