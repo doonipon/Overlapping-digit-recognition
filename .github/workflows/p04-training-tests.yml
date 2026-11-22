@@ -9,6 +9,7 @@ on:
       - "src/overlap_digits/training/**"
       - "tests/test_training_*.py"
       - ".github/workflows/p04-training-tests.yml"
+      - ".github/workflows/p04-training-tests.yml"
 
 jobs:
   p04-unit-tests:
