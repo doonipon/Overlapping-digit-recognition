@@ -5,32 +5,10 @@ Module chỉ thực hiện hai convolution, nhóm vector và squash; không phâ
 chưa cam kết mixed precision hoặc ổn định với giá trị cực lớn.
 """
 
-import math
-
 import torch
 from torch import Tensor, nn
 
-
-def _squash(vectors: Tensor, eps: float = 1e-8) -> Tensor:
-    """Co độ dài vector theo chiều cuối, giữ shape và hướng vector khác không.
-
-    Nhận tensor số thực [...,D] và epsilon dương, hữu hạn. Công thức là
-    ||s||²/(1+||s||²) × s/sqrt(||s||²+eps). Epsilon bảo vệ mẫu số tại zero,
-    nhờ đó vector zero vẫn cho output zero và gradient hữu hạn ở float32.
-    Báo TypeError nếu sai kiểu tensor/epsilon; ValueError nếu epsilon sai miền.
-
-    Đây là implementation nội bộ tạm thời để kiểm thử độc lập khi PR #21
-    chưa merge. Khi tích hợp, nhóm cần thống nhất một squash chung với
-    Routing/DigitCaps, không duy trì lâu dài hai implementation trùng nhau.
-    """
-    if not isinstance(vectors, Tensor) or not vectors.is_floating_point():
-        raise TypeError("vectors must be a floating point torch.Tensor")
-    if isinstance(eps, bool) or not isinstance(eps, (int, float)):
-        raise TypeError("eps must be a real number")
-    if not math.isfinite(eps) or eps <= 0:
-        raise ValueError("eps must be positive and finite")
-    squared_norm = vectors.square().sum(dim=-1, keepdim=True)
-    return squared_norm / (1 + squared_norm) * vectors / torch.sqrt(squared_norm + eps)
+from .routing import squash
 
 
 def _group_capsules(feature_map: Tensor) -> Tensor:
@@ -83,4 +61,5 @@ class ConvPrimaryCaps(nn.Module):
         # Conv2 giữ cả thành phần âm để vector capsule biểu diễn được hướng.
         # [N,64,28,28] -> [N,64,10,10] -> [N,800,8].
         features = self.conv2(features)
-        return _squash(_group_capsules(features))
+        # Dùng cùng squash với DigitCaps để thống nhất công thức và epsilon.
+        return squash(_group_capsules(features))

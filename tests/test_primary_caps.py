@@ -5,7 +5,8 @@ import unittest
 
 import torch
 
-from overlap_digits.models.primary_caps import ConvPrimaryCaps, _group_capsules, _squash
+from overlap_digits.models.primary_caps import ConvPrimaryCaps, _group_capsules
+from overlap_digits.models.routing import squash
 
 
 class PrimaryCapsTests(unittest.TestCase):
@@ -40,7 +41,7 @@ class PrimaryCapsTests(unittest.TestCase):
         self.assertEqual(captured['conv2'].shape, (2, 64, 10, 10))
         torch.testing.assert_close(captured['conv2_input'], captured['conv1'].clamp_min(0))
         # So sánh từ Conv2 thô để phát hiện activation hoặc tầng dư sau Conv2.
-        torch.testing.assert_close(actual, _squash(_group_capsules(captured['conv2'])))
+        torch.testing.assert_close(actual, squash(_group_capsules(captured['conv2'])))
         self.assertEqual(list(self.model.children()), [self.model.conv1, self.model.conv2])
 
     def test_negative_conv2_values_are_not_relu_clipped(self):
@@ -78,7 +79,7 @@ class PrimaryCapsTests(unittest.TestCase):
     def test_squash_zero_and_finite_zero_gradient(self):
         """Vector zero phải ra zero, không gây NaN ở forward hoặc backward."""
         vectors = torch.zeros(2, 3, 8, requires_grad=True)
-        output = _squash(vectors)
+        output = squash(vectors)
         torch.testing.assert_close(output, torch.zeros_like(vectors), rtol=0, atol=0)
         output.sum().backward()
         self.assertIsNotNone(vectors.grad)
@@ -97,25 +98,25 @@ class PrimaryCapsTests(unittest.TestCase):
                         squared_norm = sum(value * value for value in values)
                         scale = squared_norm / (1 + squared_norm) / math.sqrt(squared_norm + eps)
                         expected[n, i] = torch.tensor([scale * value for value in values])
-                output = _squash(vectors, eps)
+                output = squash(vectors, eps)
                 self.assertEqual(output.shape, vectors.shape)
                 torch.testing.assert_close(output, expected, rtol=1e-6, atol=1e-20)
                 torch.testing.assert_close(output / output.norm(dim=-1, keepdim=True),
                                            vectors / vectors.norm(dim=-1, keepdim=True), rtol=1e-6, atol=1e-7)
                 self.assertTrue((output.norm(dim=-1) < 1).all())
-        torch.testing.assert_close(_squash(vectors), _squash(vectors, 1e-8), rtol=0, atol=0)
+        torch.testing.assert_close(squash(vectors), squash(vectors, 1e-8), rtol=0, atol=0)
 
     def test_squash_rejects_invalid_arguments(self):
         """Từ chối tensor không thực và epsilon không dương/hữu hạn."""
         for value in (None, [1.], torch.ones(2, dtype=torch.int64), torch.ones(2, dtype=torch.complex64)):
             with self.subTest(value=type(value)), self.assertRaises(TypeError):
-                _squash(value)
-        for eps in (0, -1, float('nan'), float('inf'), -float('inf')):
+                squash(value)
+        for eps in (True, 0, -1, float('nan'), float('inf'), -float('inf')):
             with self.subTest(eps=eps), self.assertRaises(ValueError):
-                _squash(torch.ones(2, 8), eps)
-        for eps in (True, None, 'small'):
+                squash(torch.ones(2, 8), eps)
+        for eps in (None, 'small'):
             with self.subTest(eps=eps), self.assertRaises(TypeError):
-                _squash(torch.ones(2, 8), eps)
+                squash(torch.ones(2, 8), eps)
 
     def test_backward_has_finite_nonzero_gradients(self):
         """Loss giả kiểm tra input và hai Conv đều nhận gradient hữu hạn, khác zero."""
