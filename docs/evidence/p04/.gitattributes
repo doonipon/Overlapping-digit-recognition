@@ -1,0 +1,12 @@
+# Preserve reviewed bytes; allow CRLF at end of line for diff checks.
+/P04_FINAL_REPORT.md -text whitespace=cr-at-eol
+/P04_PILOT_AUDIT.md -text whitespace=cr-at-eol
+/README.md -text whitespace=cr-at-eol
+/final-verification/unittest-full.log -text whitespace=cr-at-eol
+/final-verification/verification.json -text whitespace=cr-at-eol
+/pilot/audit-summary.json -text whitespace=cr-at-eol
+/pilot/data-lock/dataloader-check.json -text whitespace=cr-at-eol
+/pilot/data-lock/lock-metadata.json -text whitespace=cr-at-eol
+/pilot/data-lock/overfit-selection.json -text whitespace=cr-at-eol
+/pilot/epoch-1/training_history.csv -text whitespace=cr-at-eol
+/pilot/resume-epoch-2-5/training_history.csv -text whitespace=cr-at-eol

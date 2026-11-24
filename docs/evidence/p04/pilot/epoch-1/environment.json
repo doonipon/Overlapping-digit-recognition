@@ -1,0 +1,12 @@
+{
+  "python": "3.13.18",
+  "pytorch": "2.14.1+cpu",
+  "numpy": "2.4.6",
+  "pillow": "11.3.0",
+  "matplotlib": "3.10.0",
+  "device": "cpu",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cuda": null,
+  "cpu_count": 2,
+  "gpu": null
+}

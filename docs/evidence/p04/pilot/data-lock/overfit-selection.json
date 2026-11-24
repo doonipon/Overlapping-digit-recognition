@@ -1,0 +1,77 @@
+{
+  "seed": 42,
+  "train_manifest_sha256": "a691335aadc333d5fd54a99f4bcb816c8794cddaeba27eecc54c11bffc21e0b9",
+  "batch_order": [
+    {
+      "sample_id": "train-01-08",
+      "class_id": 1,
+      "labels": [
+        1
+      ],
+      "group": "single"
+    },
+    {
+      "sample_id": "train-00-07",
+      "class_id": 0,
+      "labels": [
+        0
+      ],
+      "group": "single"
+    },
+    {
+      "sample_id": "train-26-17",
+      "class_id": 26,
+      "labels": [
+        1,
+        7
+      ],
+      "group": "different"
+    },
+    {
+      "sample_id": "train-19-02",
+      "class_id": 19,
+      "labels": [
+        0,
+        9
+      ],
+      "group": "different"
+    },
+    {
+      "sample_id": "train-17-18",
+      "class_id": 17,
+      "labels": [
+        0,
+        7
+      ],
+      "group": "different"
+    },
+    {
+      "sample_id": "train-61-13",
+      "class_id": 61,
+      "labels": [
+        7,
+        9
+      ],
+      "group": "different"
+    },
+    {
+      "sample_id": "train-10-02",
+      "class_id": 10,
+      "labels": [
+        0,
+        0
+      ],
+      "group": "repeated"
+    },
+    {
+      "sample_id": "train-64-06",
+      "class_id": 64,
+      "labels": [
+        9,
+        9
+      ],
+      "group": "repeated"
+    }
+  ],
+  "selection_sha256": "49a4a3dbe91761c8197c01de234daeee9a5f62d1ede25b35ab33acfce6ecc0f6"
+}

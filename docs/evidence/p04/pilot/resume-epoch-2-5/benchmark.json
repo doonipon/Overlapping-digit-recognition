@@ -1,0 +1,22 @@
+{
+  "seconds": 185.94677950199997,
+  "process_peak_rss_bytes": 946393088,
+  "peak_cuda_allocated_bytes": null,
+  "peak_cuda_reserved_bytes": null,
+  "environment": {
+    "python": "3.13.18",
+    "pytorch": "2.14.1+cpu",
+    "numpy": "2.4.6",
+    "pillow": "11.3.0",
+    "matplotlib": "3.10.0",
+    "device": "cpu",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cuda": null,
+    "cpu_count": 2,
+    "gpu": null
+  },
+  "epoch_count_this_session": 4,
+  "batch_size": 8,
+  "train_samples": 1300,
+  "val_samples": 325
+}

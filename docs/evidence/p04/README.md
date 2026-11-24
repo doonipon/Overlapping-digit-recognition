@@ -1,5 +1,15 @@
 # P04 · Evidence và hướng dẫn reviewer
 
+## Pilot chính thức · bàn giao reviewer
+
+Xem [audit pilot](P04_PILOT_AUDIT.md), [notebook kết quả đã làm sạch](pilot/notebooks/P04_pilot_results_sanitized.ipynb), [regression mới](final-verification/verification.json) và [manifest xuất bản](PUBLISH_MANIFEST.json). Các log và báo cáo bên dưới mô tả những giai đoạn trước pilot.
+
+1. Checkout sạch source `832bdb0c6e29f13576785b2aececb5a56be081de`. Dùng notebook gốc `notebooks/p04_training_colab.ipynb`. Nhận bundle và quyền truy cập checkpoint cần thiết từ người dùng qua kênh riêng.
+2. Đối chiếu SHA-256 ZIP `4bacd70975ecf84165f5f8e7450d93123e57dae2ce2968d1f4bbdf129b714928`, giải nén ngoài checkout rồi chạy `sha256sum -c integrity/SHA256SUMS`. So manifest, registry và config với [metadata khóa](pilot/data-lock/lock-metadata.json).
+3. Chọn Colab CPU. Đặt `SOURCE_DIR` trỏ checkout, `EXPECTED_HEAD` đúng SHA, `USE_TEMPORARY_DEPENDENCIES=False`. Điền `MANIFESTS` bằng train/val, `REGISTRY`, `CONFIG` từ bundle và `OUTPUT_ROOT` trên Drive của reviewer. Chọn `RUN_ID` mới. Overfit dùng `OVERFIT_STEPS=150`, `OVERFIT_MAX_LOSS=0.15`, `OVERFIT_MIN_ACCURACY=1.0`. Khi được phép chạy, dùng `CONFIRMED_PILOT=True`, `RESUME=False`, `STAGE_END_EPOCH=1` và lưu evidence epoch 1.
+4. Mở runtime mới. Giữ SHA/config/bundle/RUN_ID của chính lần chạy độc lập, đặt `RESUME=True`, `STAGE_END_EPOCH=None`. Kiểm weights, Adam, epoch, metadata, history, SHA best cũ và best cuối. Resume có thể khác số học do runtime và thứ tự shuffle.
+5. Đối chiếu learning curves và quy tắc best theo validation. Ghi riêng kết quả thật, môi trường và sai khác. Báo cáo với Issue #19 để Phương quyết định nghiệm thu.
+
 ## Kết quả local
 
 - `logs/unittest-local.log` ghi toàn bộ regression trên checkout P04.

@@ -1,5 +1,9 @@
 # P04 · Báo cáo triển khai PR #27
 
+## Cập nhật sau pilot chính thức
+
+**IMPLEMENTATION AND PILOT COMPLETE – PENDING INDEPENDENT REVIEW / ACCEPTANCE.** Hai runtime Colab CPU hoàn thành smoke, overfit, epoch 1 và resume epoch 2–5 trên source `832bdb0`. Best validation all-label accuracy **20,92% ở epoch 5**. Full regression local mới **137/137 PASS**; CI push và PR **26/26 PASS** mỗi lượt. Chi tiết thực nghiệm, nguồn, dữ liệu, checkpoint, giới hạn và checklist ở [audit pilot](P04_PILOT_AUDIT.md). Phần dưới được giữ làm lịch sử trước pilot.
+
 ## Repository và phụ thuộc
 
 | Mục | Giá trị |
