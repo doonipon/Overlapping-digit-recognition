@@ -1,0 +1,154 @@
+{
+  "input_zip_sha256": "07308619b4f1b2eebb962af6e6920593ce53d52cc167d2f6e930c33709214b3f",
+  "input_manifests_verified": 19,
+  "transformations": [
+    "Local repository/evidence/temp/stdlib paths and private pilot Drive path replaced with placeholders; result values unchanged.",
+    "Historical report retained; current status is in B3_FINAL_REPORT.md.",
+    "Published files renamed as documented; original evidence unchanged.",
+    "Published text line endings normalized to LF; trailing whitespace removed from three lines in initial regression log. Original evidence unchanged."
+  ],
+  "files": [
+    {
+      "published_path": "notebooks/B3_1_Forward_EXECUTED.ipynb",
+      "source_zip_path": "B3/review_addendum/B3_1_P03_Independent_Forward_Colab_EXECUTED.ipynb",
+      "source_bytes": 39887,
+      "source_sha256": "6ffabb036a907abee62df84db92062552417c6443fb26bb357a7060154147fa9",
+      "published_bytes": 39819,
+      "published_sha256": "9ffe2a2273b4726e290d68b4d4494c6b1b9ee1b8886ccb47a621a317735025e3",
+      "privacy_paths_redacted": true,
+      "published_bytes_differ_from_source": true
+    },
+    {
+      "published_path": "results/B3_1_Colab_Evidence.json",
+      "source_zip_path": "B3/review_addendum/B3_1_P03_Colab_Evidence_from_notebook.json",
+      "source_bytes": 5057,
+      "source_sha256": "209a6ec7d7f984dbbeb72517d698786b8d2ac81ee2c2c67331758d4c4ea002da",
+      "published_bytes": 5057,
+      "published_sha256": "209a6ec7d7f984dbbeb72517d698786b8d2ac81ee2c2c67331758d4c4ea002da",
+      "privacy_paths_redacted": false,
+      "published_bytes_differ_from_source": false
+    },
+    {
+      "published_path": "results/B3_2_Integration_Smoke.json",
+      "source_zip_path": "B3/logs/B3_2_Integration_Smoke.json",
+      "source_bytes": 4983,
+      "source_sha256": "23d11cd9e7af98963c955265fea786b7171436f811fb72905d0e13587b3b796f",
+      "published_bytes": 4725,
+      "published_sha256": "c8b7d69bb3158dec5e66ea0ca3f102be544f4e74009632509b8fb5a8a1bf7abb",
+      "privacy_paths_redacted": true,
+      "published_bytes_differ_from_source": true
+    },
+    {
+      "published_path": "results/B3_2_Integration_Smoke.log",
+      "source_zip_path": "B3/logs/B3_2_Integration_Smoke.log",
+      "source_bytes": 4985,
+      "source_sha256": "8b020dd1c648ce2f22737f2053d3fd06a3ca9eaf3a60c8c7846cb2aa02f953bd",
+      "published_bytes": 4725,
+      "published_sha256": "c8b7d69bb3158dec5e66ea0ca3f102be544f4e74009632509b8fb5a8a1bf7abb",
+      "privacy_paths_redacted": true,
+      "published_bytes_differ_from_source": true
+    },
+    {
+      "published_path": "results/B3_Regression_WithGit.json",
+      "source_zip_path": "B3/logs/B3_Regression_WithGit.json",
+      "source_bytes": 763,
+      "source_sha256": "1cad5359d29095e1e36ad3a77e6e50b3091d4280bfff808dc630bb8488ba33a0",
+      "published_bytes": 647,
+      "published_sha256": "7ddba3d79725f02e10e75e700919c90fbbd3d416c557ded8e9f0bcb08954b95c",
+      "privacy_paths_redacted": true,
+      "published_bytes_differ_from_source": true
+    },
+    {
+      "published_path": "results/B3_Regression_WithGit.log",
+      "source_zip_path": "B3/logs/B3_Regression_WithGit.log",
+      "source_bytes": 18922,
+      "source_sha256": "7cc33795615c121016daf831b0405b0ff865a84466a60da369de538cf68e0e62",
+      "published_bytes": 18758,
+      "published_sha256": "a6321f3f23af1f047fc15203b6643ffcb99e54a72035cf912dffe6473741b009",
+      "privacy_paths_redacted": false,
+      "published_bytes_differ_from_source": true
+    },
+    {
+      "published_path": "results/B3_Regression_Initial.json",
+      "source_zip_path": "B3/logs/B3_Regression.json",
+      "source_bytes": 710,
+      "source_sha256": "6a17db09f69a5dec352776cc419c49f4eecf3e9ac1f71ee9448b42020e9733a9",
+      "published_bytes": 600,
+      "published_sha256": "d667fc612655937edbf6f0f7c3ab242cc0e4467146ba6a3da992a55c1084493b",
+      "privacy_paths_redacted": true,
+      "published_bytes_differ_from_source": true
+    },
+    {
+      "published_path": "results/B3_Regression_Initial.log",
+      "source_zip_path": "B3/logs/B3_Regression.log",
+      "source_bytes": 28442,
+      "source_sha256": "5bd40ed1d6db7c56c3fb9ab3ed9a6c827ad99d7942787134188742c3e7e7dd86",
+      "published_bytes": 27591,
+      "published_sha256": "8f371fdaa2a188e0af51df0610feb312ac6b4d0fc0281409c989649419c4f2dd",
+      "privacy_paths_redacted": true,
+      "published_bytes_differ_from_source": true
+    },
+    {
+      "published_path": "results/source_provenance.json",
+      "source_zip_path": "B3/reports/source_provenance.json",
+      "source_bytes": 4726,
+      "source_sha256": "d9a6e43611de5bbd3f2dd5f5ccc471946e2a570d69114ffef220013704411e55",
+      "published_bytes": 4628,
+      "published_sha256": "da2f09733d54a5fea673b4da4633f3e77a1803f6e5227405c245b59c3c08d310",
+      "privacy_paths_redacted": false,
+      "published_bytes_differ_from_source": true
+    },
+    {
+      "published_path": "scripts/B3_2_Integration_Smoke.py",
+      "source_zip_path": "B3/scripts/B3_2_P03_P04_Integration_Smoke.py",
+      "source_bytes": 8528,
+      "source_sha256": "062b4ee8f1e817f3682d5aa3cc382400c12d366ec892d745baa55e18809576ab",
+      "published_bytes": 8528,
+      "published_sha256": "062b4ee8f1e817f3682d5aa3cc382400c12d366ec892d745baa55e18809576ab",
+      "privacy_paths_redacted": false,
+      "published_bytes_differ_from_source": false
+    },
+    {
+      "published_path": "scripts/Prepare_B3_Workspace.py",
+      "source_zip_path": "B3/scripts/Prepare_B3_Workspace.py",
+      "source_bytes": 2067,
+      "source_sha256": "eb88eb9bf3ceabe89fc790cc7f695a7fd665735e085a4924a03f297324a31206",
+      "published_bytes": 2067,
+      "published_sha256": "eb88eb9bf3ceabe89fc790cc7f695a7fd665735e085a4924a03f297324a31206",
+      "privacy_paths_redacted": false,
+      "published_bytes_differ_from_source": false
+    },
+    {
+      "published_path": "reports/B3_Review_Addendum.md",
+      "source_zip_path": "B3/review_addendum/B3_Review_Addendum.md",
+      "source_bytes": 2676,
+      "source_sha256": "8786ed408af834dee8d9b88cb1b4b45c2eca207d3b6e6a646684f2663e3d6297",
+      "published_bytes": 2676,
+      "published_sha256": "8786ed408af834dee8d9b88cb1b4b45c2eca207d3b6e6a646684f2663e3d6297",
+      "privacy_paths_redacted": false,
+      "published_bytes_differ_from_source": false
+    },
+    {
+      "published_path": "reports/B3_P03_INTEGRATION_REVIEW.md",
+      "source_zip_path": "B3/reports/B3_P03_INTEGRATION_REVIEW.md",
+      "source_bytes": 9142,
+      "source_sha256": "b26ccf45cc08ca973d9783fb2439f6ba1a8fbd132a142fda6c4339ff182b789f",
+      "published_bytes": 9142,
+      "published_sha256": "b26ccf45cc08ca973d9783fb2439f6ba1a8fbd132a142fda6c4339ff182b789f",
+      "privacy_paths_redacted": false,
+      "published_bytes_differ_from_source": false
+    },
+    {
+      "published_path": "README.md",
+      "generated_summary": true,
+      "published_bytes": 5541,
+      "published_sha256": "1132212a2cd62511d131bc5f302ffb464ab613753a6a9aaf70d203211047fad4"
+    },
+    {
+      "published_path": "B3_FINAL_REPORT.md",
+      "generated_summary": true,
+      "published_bytes": 4988,
+      "published_sha256": "6cf32f36c175318b6c12cbae070bc3001350bb67466c7a99e62f944e7f63e2b1"
+    }
+  ]
+}

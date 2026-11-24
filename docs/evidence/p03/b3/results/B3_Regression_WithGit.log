@@ -1,0 +1,164 @@
+test_controlled_decode_preserves_repetitions (test_capsnet.CapsNetTests.test_controlled_decode_preserves_repetitions)
+Capsule nhân tạo kiểm tra decode, không đòi model ngẫu nhiên dự đoán đúng. ... ok
+test_end_to_end_backward (test_capsnet.CapsNetTests.test_end_to_end_backward)
+Loss chuẩn L2 kiểm tra gradient thật tới ảnh, Conv1, Conv2 và DigitCaps. ... ok
+test_forward_batches_scores_and_finite_values (test_capsnet.CapsNetTests.test_forward_batches_scores_and_finite_values)
+Batch 1/2 trả Tensor capsule duy nhất; scores là chuẩn L2 không âm. ... ok
+test_invalid_inputs_use_primary_contract (test_capsnet.CapsNetTests.test_invalid_inputs_use_primary_contract)
+Từ chối input sai bằng validation của PrimaryCaps, không tự sửa ảnh. ... ok
+test_optimizer_updates_all_three_weights (test_capsnet.CapsNetTests.test_optimizer_updates_all_three_weights)
+Một bước SGD cập nhật cả ba trọng số; không lưu model/checkpoint. ... ok
+test_package_exports_and_parameter_registration (test_capsnet.CapsNetTests.test_package_exports_and_parameter_registration)
+Hai khối được đăng ký đầy đủ, không thêm tầng và không nhân đôi squash. ... ok
+test_pipeline_shapes_votes_and_couplings (test_capsnet.CapsNetTests.test_pipeline_shapes_votes_and_couplings)
+Hook ghi shape các tầng; API routing kiểm tra coupling trên 65 lớp. ... ok
+test_reset_and_batch_independence (test_capsnet.CapsNetTests.test_reset_and_batch_independence)
+Forward xen kẽ không lưu routing state; từng ảnh khớp xử lý riêng. ... ok
+test_diagnostic_preserves_type_and_redacts (test_colab_acceptance.ColabAcceptanceTests.test_diagnostic_preserves_type_and_redacts) ... ok
+test_mount_requires_mounted_filesystem (test_colab_acceptance.ColabAcceptanceTests.test_mount_requires_mounted_filesystem) ... ok
+test_pinned_bytes_and_single_mount (test_colab_acceptance.ColabAcceptanceTests.test_pinned_bytes_and_single_mount) ... ok
+test_preflight_rejects_missing_secret_and_wrong_account (test_colab_acceptance.ColabAcceptanceTests.test_preflight_rejects_missing_secret_and_wrong_account) ... ok
+test_two_sessions_and_first_session_mutation (test_colab_acceptance.ColabAcceptanceTests.test_two_sessions_and_first_session_mutation) ... ok
+test_audit_counts_all_splits_and_65_classes (test_dataset.DatasetTests.test_audit_counts_all_splits_and_65_classes) ... ok
+test_audit_detects_source_group_leakage (test_dataset.DatasetTests.test_audit_detects_source_group_leakage) ... ok
+test_audit_detects_source_leakage (test_dataset.DatasetTests.test_audit_detects_source_leakage) ... ok
+test_audit_multiple_manifests_detects_cross_manifest_leakage (test_dataset.DatasetTests.test_audit_multiple_manifests_detects_cross_manifest_leakage) ... ok
+test_audit_rejects_mixed_dataset_versions_and_duplicate_ids (test_dataset.DatasetTests.test_audit_rejects_mixed_dataset_versions_and_duplicate_ids) ... ok
+test_config_is_bundled_and_resolved_after_move (test_dataset.DatasetTests.test_config_is_bundled_and_resolved_after_move) ... ok
+test_config_path_is_relative_to_manifest_directory (test_dataset.DatasetTests.test_config_path_is_relative_to_manifest_directory) ... ok
+test_export_refuses_to_overwrite_immutable_config (test_dataset.DatasetTests.test_export_refuses_to_overwrite_immutable_config) ... ok
+test_export_rejects_manifest_path_traversal (test_dataset.DatasetTests.test_export_rejects_manifest_path_traversal) ... ok
+test_manifest_write_is_atomic_on_invalid_row (test_dataset.DatasetTests.test_manifest_write_is_atomic_on_invalid_row) ... ok
+test_reconstruction_rejects_source_outside_split_registry (test_dataset.DatasetTests.test_reconstruction_rejects_source_outside_split_registry) ... ok
+test_val_test_split_fingerprints_detect_changes (test_dataset.DatasetTests.test_val_test_split_fingerprints_detect_changes) ... ok
+test_excluded_manifest_requires_reason (test_generator.GeneratorTests.test_excluded_manifest_requires_reason) ... ok
+test_invalid_source_shape_and_offset (test_generator.GeneratorTests.test_invalid_source_shape_and_offset) ... ok
+test_jsonl_utf8_and_duplicate_sample_id (test_generator.GeneratorTests.test_jsonl_utf8_and_duplicate_sample_id) ... ok
+test_locked_config_can_be_loaded (test_generator.GeneratorTests.test_locked_config_can_be_loaded) ... ok
+test_overlap_threshold_edges_and_empty_mask (test_generator.GeneratorTests.test_overlap_threshold_edges_and_empty_mask) ... ok
+test_pair_rejects_same_source (test_generator.GeneratorTests.test_pair_rejects_same_source) ... ok
+test_same_label_pair_uses_distinct_sources (test_generator.GeneratorTests.test_same_label_pair_uses_distinct_sources) ... ok
+test_seed_is_deterministic_and_manifest_reconstructs (test_generator.GeneratorTests.test_seed_is_deterministic_and_manifest_reconstructs) ... ok
+test_single_image_and_manifest (test_generator.GeneratorTests.test_single_image_and_manifest) ... ok
+test_split_must_match_original_mnist_partition (test_generator.GeneratorTests.test_split_must_match_original_mnist_partition) ... ok
+test_split_registry_accepts_source_from_correct_split (test_generator.GeneratorTests.test_split_registry_accepts_source_from_correct_split) ... ok
+test_split_registry_rejects_source_from_another_split (test_generator.GeneratorTests.test_split_registry_rejects_source_from_another_split) ... ok
+test_zero_overlap_bin (test_generator.GeneratorTests.test_zero_overlap_bin) ... ok
+test_all_classes_are_unique_and_round_trip (test_labels.LabelMappingTests.test_all_classes_are_unique_and_round_trip) ... ok
+test_invalid_class_ids_are_rejected (test_labels.LabelMappingTests.test_invalid_class_ids_are_rejected) ... ok
+test_invalid_labels_are_rejected (test_labels.LabelMappingTests.test_invalid_labels_are_rejected) ... ok
+test_order_duplicates_and_count_are_preserved (test_labels.LabelMappingTests.test_order_duplicates_and_count_are_preserved) ... ok
+test_required_ids_and_order (test_labels.LabelMappingTests.test_required_ids_and_order) ... ok
+test_backward_matches_derivative_and_gradcheck (test_losses.MarginLossTests.test_backward_matches_derivative_and_gradcheck)
+Gradient không detach; đạo hàm đúng cả lớp thật và 64 lớp còn lại. ... ok
+test_boundaries (test_losses.MarginLossTests.test_boundaries)
+Các biên margin 0/0.1/0.9/1 có loss đúng và gradient hữu hạn. ... ok
+test_config_instantiates_loss_and_marks_proposals (test_losses.MarginLossTests.test_config_instantiates_loss_and_marks_proposals) ... ok
+test_custom_parameters_and_validation (test_losses.MarginLossTests.test_custom_parameters_and_validation) ... ok
+test_float_dtypes_and_cpu_autocast (test_losses.MarginLossTests.test_float_dtypes_and_cpu_autocast)
+FP16/BF16 tích lũy bằng FP32; FP32/64 giữ dtype và có backward. ... ok
+test_integer_label_dtypes_and_edges (test_losses.MarginLossTests.test_integer_label_dtypes_and_edges) ... ok
+test_invalid_class_ids (test_losses.MarginLossTests.test_invalid_class_ids) ... ok
+test_invalid_scores (test_losses.MarginLossTests.test_invalid_scores) ... ok
+test_manual_formula_and_mapping (test_losses.MarginLossTests.test_manual_formula_and_mapping)
+Nhãn đơn/đôi/lặp dùng cùng một class ID, đối chiếu tính tay từng lớp. ... ok
+test_perfect_scores_have_zero_loss (test_losses.MarginLossTests.test_perfect_scores_have_zero_loss) ... ok
+test_reduction_sum_classes_mean_batch (test_losses.MarginLossTests.test_reduction_sum_classes_mean_batch)
+Không chia cho 65; nhân đôi batch không làm thay đổi mean loss. ... ok
+test_authentication_failures (test_mapping_checkout.MappingCheckoutTests.test_authentication_failures) ... ok
+test_dirty_tracked_and_staged (test_mapping_checkout.MappingCheckoutTests.test_dirty_tracked_and_staged) ... ok
+test_fresh_clone_fetch_cache_and_repeat (test_mapping_checkout.MappingCheckoutTests.test_fresh_clone_fetch_cache_and_repeat) ... ok
+test_git_config_preserved (test_mapping_checkout.MappingCheckoutTests.test_git_config_preserved) ... ok
+test_import_failure_restores_state (test_mapping_checkout.MappingCheckoutTests.test_import_failure_restores_state) ... ok
+test_network_failures (test_mapping_checkout.MappingCheckoutTests.test_network_failures) ... ok
+test_wrong_module_path_rejected (test_mapping_checkout.MappingCheckoutTests.test_wrong_module_path_rejected) ... ok
+test_all_code_cells_are_valid_python (test_pilot_notebook.PilotNotebookContractTests.test_all_code_cells_are_valid_python) ... ok
+test_colab_badge_targets_p02_branch (test_pilot_notebook.PilotNotebookContractTests.test_colab_badge_targets_p02_branch) ... ok
+test_generator_records_validate_against_manifest_contract (test_pilot_notebook.PilotNotebookContractTests.test_generator_records_validate_against_manifest_contract) ... ok
+test_notebook_exports_split_leakage_dataset_and_stability_reports (test_pilot_notebook.PilotNotebookContractTests.test_notebook_exports_split_leakage_dataset_and_stability_reports) ... ok
+test_notebook_imports_official_generator_and_manifest (test_pilot_notebook.PilotNotebookContractTests.test_notebook_imports_official_generator_and_manifest) ... ok
+test_notebook_records_independent_reconstruction_hashes (test_pilot_notebook.PilotNotebookContractTests.test_notebook_records_independent_reconstruction_hashes) ... ok
+test_notebook_uses_source_first_registry (test_pilot_notebook.PilotNotebookContractTests.test_notebook_uses_source_first_registry) ... ok
+test_storage_cell_saves_images_manifest_and_config (test_pilot_notebook.PilotNotebookContractTests.test_storage_cell_saves_images_manifest_and_config) ... ok
+test_architecture_and_intermediate_shapes (test_primary_caps.PrimaryCapsTests.test_architecture_and_intermediate_shapes)
+Conv đúng hợp đồng; hook xác minh ReLU chỉ nằm giữa hai Conv. ... ok
+test_backward_has_finite_nonzero_gradients (test_primary_caps.PrimaryCapsTests.test_backward_has_finite_nonzero_gradients)
+Loss giả kiểm tra input và hai Conv đều nhận gradient hữu hạn, khác zero. ... ok
+test_forward_batches_finite_norm_dtype_device (test_primary_caps.PrimaryCapsTests.test_forward_batches_finite_norm_dtype_device)
+Batch 1/2/4 đều có 800 vector hữu hạn, norm<1 và giữ dtype/device. ... ok
+test_grouping_all_capsules_against_index_reference (test_primary_caps.PrimaryCapsTests.test_grouping_all_capsules_against_index_reference)
+Đối chiếu toàn bộ n/h/w/g/d bằng chỉ số, độc lập reshape/permute. ... ok
+test_invalid_inputs_are_rejected (test_primary_caps.PrimaryCapsTests.test_invalid_inputs_are_rejected)
+Input sai phải báo lỗi rõ, không tự resize, đổi dtype hoặc số kênh. ... ok
+test_negative_conv2_values_are_not_relu_clipped (test_primary_caps.PrimaryCapsTests.test_negative_conv2_values_are_not_relu_clipped)
+Conv2 âm xác định phải còn âm sau squash; ReLU dư sẽ làm test lỗi. ... ok
+test_optimizer_step_updates_both_convolutions (test_primary_caps.PrimaryCapsTests.test_optimizer_step_updates_both_convolutions)
+Một bước SGD phải đổi trọng số cả hai Conv; không phải training thật. ... ok
+test_squash_formula_direction_and_last_axis (test_primary_caps.PrimaryCapsTests.test_squash_formula_direction_and_last_axis)
+Tham chiếu Python scalar kiểm tra công thức, hướng và đúng trục cuối. ... ok
+test_squash_rejects_invalid_arguments (test_primary_caps.PrimaryCapsTests.test_squash_rejects_invalid_arguments)
+Từ chối tensor không thực và epsilon không dương/hữu hạn. ... ok
+test_squash_zero_and_finite_zero_gradient (test_primary_caps.PrimaryCapsTests.test_squash_zero_and_finite_zero_gradient)
+Vector zero phải ra zero, không gây NaN ở forward hoặc backward. ... ok
+test_backward_and_optimizer_step (test_routing.RoutingTests.test_backward_and_optimizer_step)
+Gradient hữu hạn, khác không; optimizer cập nhật được trọng số. ... ok
+test_decode_single_pair_and_repetition (test_routing.RoutingTests.test_decode_single_pair_and_repetition)
+Argmax và mapping giải mã đúng nhãn đơn, đôi khác nhau và nhãn lặp. ... ok
+test_digitcaps_fp16_and_cpu_autocast (test_routing.RoutingTests.test_digitcaps_fp16_and_cpu_autocast)
+DigitCaps chạy half và CPU autocast; gradient tới đầu vào và trọng số. ... ok
+test_invalid_contracts (test_routing.RoutingTests.test_invalid_contracts)
+Từ chối shape, kiểu đầu vào, số vòng và epsilon không hợp lệ. ... ok
+test_reset_and_batch_independence (test_routing.RoutingTests.test_reset_and_batch_independence)
+Các lần forward và các mẫu trong batch không rò rỉ trạng thái routing. ... ok
+test_routing_autograd_and_one_iteration (test_routing.RoutingTests.test_routing_autograd_and_one_iteration)
+Kiểm tra công thức một vòng và gradient bằng sai phân số. ... ok
+test_routing_fp16_forward_backward (test_routing.RoutingTests.test_routing_fp16_forward_backward)
+Ba vòng routing FP16 cho đầu vào không và khác không có gradient hữu hạn. ... ok
+test_routing_matches_independent_reference (test_routing.RoutingTests.test_routing_matches_independent_reference)
+Đối chiếu ba vòng với phép tính tham chiếu, tổng coupling theo lớp bằng 1. ... ok
+test_shapes_votes_and_multiple_batches (test_routing.RoutingTests.test_shapes_votes_and_multiple_batches)
+Kiểm tra số tham số, phép biến đổi vote và shape với nhiều batch size. ... ok
+test_squash_fp16_zero_and_nonzero (test_routing.RoutingTests.test_squash_fp16_zero_and_nonzero)
+FP16 giữ dtype/device, không NaN tại không và khớp tham chiếu FP32. ... ok
+test_squash_fp32_fp64_unchanged (test_routing.RoutingTests.test_squash_fp32_fp64_unchanged)
+FP32/FP64 giữ nguyên công thức, dtype, device và gradient. ... ok
+test_squash_zero_gradient_and_norm (test_routing.RoutingTests.test_squash_zero_gradient_and_norm)
+Kiểm tra vector không, công thức squash và độ dài đầu ra nhỏ hơn 1. ... ok
+test_different_seeds_preserve_contract_and_stratification (test_splits.SourceSplitTests.test_different_seeds_preserve_contract_and_stratification) ... ok
+test_duplicate_leakage_missing_and_extra_sources (test_splits.SourceSplitTests.test_duplicate_leakage_missing_and_extra_sources) ... ok
+test_equal_remainders_award_places_to_lower_digits (test_splits.SourceSplitTests.test_equal_remainders_award_places_to_lower_digits) ... ok
+test_existing_manifest_validator_rejects_repeated_pair_source (test_splits.SourceSplitTests.test_existing_manifest_validator_rejects_repeated_pair_source) ... ok
+test_fingerprint_is_order_independent_and_detects_membership_change (test_splits.SourceSplitTests.test_fingerprint_is_order_independent_and_detects_membership_change) ... ok
+test_invalid_label_containers_and_counts (test_splits.SourceSplitTests.test_invalid_label_containers_and_counts) ... ok
+test_invalid_label_values_in_both_partitions (test_splits.SourceSplitTests.test_invalid_label_values_in_both_partitions) ... ok
+test_invalid_registry_keys_and_containers (test_splits.SourceSplitTests.test_invalid_registry_keys_and_containers) ... ok
+test_invalid_source_formats_ranges_and_partitions (test_splits.SourceSplitTests.test_invalid_source_formats_ranges_and_partitions) ... ok
+test_iterable_registry_interface_and_valid_single_pair_membership (test_splits.SourceSplitTests.test_iterable_registry_interface_and_valid_single_pair_membership) ... ok
+test_membership_rejects_bad_records_and_invalid_registry (test_splits.SourceSplitTests.test_membership_rejects_bad_records_and_invalid_registry) ... ok
+test_reproducibility_and_no_input_or_global_rng_mutation (test_splits.SourceSplitTests.test_reproducibility_and_no_input_or_global_rng_mutation) ... ok
+test_seed_is_explicit_strict_and_nonnegative (test_splits.SourceSplitTests.test_seed_is_explicit_strict_and_nonnegative) ... ok
+test_sizes_isolation_coverage_and_original_indices (test_splits.SourceSplitTests.test_sizes_isolation_coverage_and_original_indices) ... ok
+test_stratification_largest_remainder_and_ties (test_splits.SourceSplitTests.test_stratification_largest_remainder_and_ties) ... ok
+test_train_source_hidden_in_validation_pair (test_splits.SourceSplitTests.test_train_source_hidden_in_validation_pair) ... ok
+test_wrong_split_single_without_other_manifest (test_splits.SourceSplitTests.test_wrong_split_single_without_other_manifest) ... ok
+test_checkpoint_contains_required_p01_v1_fields (test_training_checkpoint.CheckpointTests.test_checkpoint_contains_required_p01_v1_fields) ... ok
+test_inference_loader_restores_weights_and_sets_eval_mode (test_training_checkpoint.CheckpointTests.test_inference_loader_restores_weights_and_sets_eval_mode) ... ok
+test_inference_metadata_accepts_matching_mapping_size_and_preprocessing (test_training_checkpoint.CheckpointTests.test_inference_metadata_accepts_matching_mapping_size_and_preprocessing) ... ok
+test_inference_metadata_rejects_wrong_mapping_size_or_preprocessing (test_training_checkpoint.CheckpointTests.test_inference_metadata_rejects_wrong_mapping_size_or_preprocessing) ... ok
+test_invalid_checkpoint_metadata_is_rejected (test_training_checkpoint.CheckpointTests.test_invalid_checkpoint_metadata_is_rejected) ... ok
+test_resume_rejects_manifest_or_config_mismatch (test_training_checkpoint.CheckpointTests.test_resume_rejects_manifest_or_config_mismatch) ... ok
+test_resume_restores_model_optimizer_and_epoch_metadata (test_training_checkpoint.CheckpointTests.test_resume_restores_model_optimizer_and_epoch_metadata) ... ok
+test_save_last_and_best_checkpoint (test_training_checkpoint.CheckpointTests.test_save_last_and_best_checkpoint) ... ok
+test_empty_dataloader_is_rejected (test_training_engine.TrainingEngineTests.test_empty_dataloader_is_rejected) ... ok
+test_invalid_class_id_is_rejected (test_training_engine.TrainingEngineTests.test_invalid_class_id_is_rejected) ... ok
+test_model_must_return_capsule_vectors_not_scores (test_training_engine.TrainingEngineTests.test_model_must_return_capsule_vectors_not_scores) ... ok
+test_train_one_epoch_updates_parameters_and_returns_metrics (test_training_engine.TrainingEngineTests.test_train_one_epoch_updates_parameters_and_returns_metrics) ... ok
+test_validation_does_not_update_parameters (test_training_engine.TrainingEngineTests.test_validation_does_not_update_parameters) ... ok
+test_fit_requires_complete_checkpoint_metadata (test_training_runner.TrainingRunnerTests.test_fit_requires_complete_checkpoint_metadata) ... ok
+test_fit_saves_best_and_last_and_resume_continues_next_epoch (test_training_runner.TrainingRunnerTests.test_fit_saves_best_and_last_and_resume_continues_next_epoch) ... ok
+
+----------------------------------------------------------------------
+Ran 123 tests in 34.671s
+
+OK
+B3_COUNTS 123 0 0 0
