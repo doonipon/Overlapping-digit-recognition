@@ -3,10 +3,12 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import torch
 from torch import nn
 
+from overlap_digits.training.checkpoint import _atomic_torch_save
 from overlap_digits.training.runner import fit
 
 
@@ -109,6 +111,80 @@ class TrainingRunnerTests(unittest.TestCase):
                 checkpoint_dir="unused",
                 checkpoint_metadata={"seed": 42},
             )
+
+
+    def test_resume_recovers_best_after_interrupted_write(self):
+        """Last phải đủ để tái tạo best nếu ghi best bị ngắt ở epoch đầu."""
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            directory = Path(temporary_dir)
+            options = {
+                "model": self.model, "optimizer": self.optimizer,
+                "train_loader": self.loader, "validation_loader": self.loader,
+                "loss_fn": fake_margin_loss, "capsule_lengths_fn": fake_capsule_lengths,
+                "device": "cpu", "epochs": 1, "checkpoint_dir": directory,
+                "checkpoint_metadata": self.metadata,
+            }
+
+            def interrupt_best(checkpoint, path):
+                if path.name == "best.pt":
+                    raise OSError("Interrupted best write")
+                return _atomic_torch_save(checkpoint, path)
+
+            with patch("overlap_digits.training.checkpoint._atomic_torch_save", side_effect=interrupt_best):
+                with self.assertRaisesRegex(OSError, "Interrupted best write"):
+                    fit(**options)
+            self.assertFalse((directory / "best.pt").exists())
+
+            result = fit(resume_from=directory / "last.pt", **options)
+            self.assertEqual(result["last_completed_epoch"], 1)
+            self.assertEqual(result["history"], [])
+            recovered = torch.load(result["best_checkpoint"], weights_only=True)
+            self.assertEqual(recovered["epoch"], 1)
+            self.assertEqual(recovered["best_val_all_label_accuracy"], result["best_val_all_label_accuracy"])
+
+
+    def test_failed_last_write_keeps_both_previous_checkpoints(self):
+        """Lỗi khi ghi last phải giữ nguyên cặp checkpoint trước đó."""
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)
+            options = {
+                "model": self.model, "optimizer": self.optimizer,
+                "train_loader": self.loader, "validation_loader": self.loader,
+                "loss_fn": fake_margin_loss, "capsule_lengths_fn": fake_capsule_lengths,
+                "device": "cpu", "checkpoint_dir": directory, "checkpoint_metadata": self.metadata,
+            }
+            fit(epochs=1, **options)
+            last, best = directory / "last.pt", directory / "best.pt"
+            previous = last.read_bytes(), best.read_bytes()
+            with patch("overlap_digits.training.checkpoint.torch.save", side_effect=OSError("Disk full")):
+                with self.assertRaisesRegex(OSError, "Disk full"):
+                    fit(epochs=2, resume_from=last, **options)
+            self.assertEqual(previous, (last.read_bytes(), best.read_bytes()))
+            self.assertEqual(sorted(item.name for item in directory.iterdir()), ["best.pt", "last.pt"])
+
+    def test_resume_rejects_mismatched_best_without_modifying_files(self):
+        """Best thuộc run khác phải bị từ chối ngay cả khi cùng accuracy."""
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)
+            options = {
+                "model": self.model, "optimizer": self.optimizer,
+                "train_loader": self.loader, "validation_loader": self.loader,
+                "loss_fn": fake_margin_loss, "capsule_lengths_fn": fake_capsule_lengths,
+                "device": "cpu", "checkpoint_dir": directory, "checkpoint_metadata": self.metadata,
+            }
+            fit(epochs=1, **options)
+            last, best = directory / "last.pt", directory / "best.pt"
+            payload = torch.load(best, weights_only=True)
+            payload["run_id"] = "another-run"
+            torch.save(payload, best)
+            previous = last.read_bytes(), best.read_bytes()
+            with self.assertRaisesRegex(ValueError, "run_id"):
+                fit(epochs=2, resume_from=last, **options)
+            self.assertEqual(previous, (last.read_bytes(), best.read_bytes()))
+            best.write_bytes(b"broken checkpoint")
+            with self.assertRaisesRegex(ValueError, "Cannot read checkpoint best"):
+                fit(epochs=2, resume_from=last, **options)
+
 
 
 if __name__ == "__main__":

@@ -1,0 +1,18 @@
+{
+  "platform": "Windows-11-10.0.22631-SP0",
+  "python": "3.13.15",
+  "pytorch": "2.14.1+cpu",
+  "device": "cpu",
+  "cuda_available": false,
+  "local": {
+    "log": "logs/unittest-local.log",
+    "exit_code": 0,
+    "wall_seconds": 16.429400600027293
+  },
+  "isolated": {
+    "log": "logs/unittest-isolated.log",
+    "exit_code": 0,
+    "wall_seconds": 6.909068300010404
+  },
+  "git_diff_check_exit_code": 0
+}

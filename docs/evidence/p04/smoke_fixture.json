@@ -1,0 +1,67 @@
+{
+  "input": "synthetic tensor fixture, seed 42; same batch for validation state check only",
+  "shapes": [
+    [
+      [
+        2,
+        65,
+        16
+      ],
+      [
+        2,
+        65
+      ]
+    ],
+    [
+      [
+        2,
+        65,
+        16
+      ],
+      [
+        2,
+        65
+      ]
+    ]
+  ],
+  "train": {
+    "loss": 0.809988260269165,
+    "all_label_accuracy": 0.0,
+    "sample_count": 2
+  },
+  "validation": {
+    "loss": 0.7994604110717773,
+    "all_label_accuracy": 0.5,
+    "sample_count": 2
+  },
+  "parameters": {
+    "primary_caps.conv1.weight": {
+      "finite": true,
+      "nonzero": true,
+      "updated": true
+    },
+    "primary_caps.conv1.bias": {
+      "finite": true,
+      "nonzero": true,
+      "updated": true
+    },
+    "primary_caps.conv2.weight": {
+      "finite": true,
+      "nonzero": true,
+      "updated": true
+    },
+    "primary_caps.conv2.bias": {
+      "finite": true,
+      "nonzero": true,
+      "updated": true
+    },
+    "digit_caps.weight": {
+      "finite": true,
+      "nonzero": true,
+      "updated": true
+    }
+  },
+  "validation_unchanged": true,
+  "seconds": 0.23220950001268648,
+  "torch": "2.14.1+cpu"
+}

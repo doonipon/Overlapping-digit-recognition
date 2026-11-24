@@ -88,6 +88,11 @@ def validate_checkpoint(checkpoint: Mapping[str, Any]) -> dict[str, Any]:
     ):
         raise ValueError("input_size phải gồm ba số nguyên dương [channels,height,width]")
 
+    if "best_epoch" in checkpoint:
+        best_epoch = checkpoint["best_epoch"]
+        if type(best_epoch) is not int or not 1 <= best_epoch <= checkpoint["epoch"]:
+            raise ValueError("best_epoch must refer to a completed epoch")
+
     return dict(checkpoint)
 
 
@@ -108,6 +113,8 @@ def create_checkpoint(
     class_mapping_version: str,
 ) -> dict[str, Any]:
     """Đóng gói đủ metadata v1; epoch là số epoch đã hoàn thành."""
+    # Model state_dict giữ trọng số và buffers. Optimizer state_dict giữ
+    # cả moment của Adam, cần thiết để bước cập nhật tiếp tục sau resume.
     checkpoint = {
         "checkpoint_version": CHECKPOINT_VERSION,
         "model_state": model.state_dict(),
@@ -201,7 +208,7 @@ def load_model_for_inference(
     preprocessing: Mapping[str, Any],
 ) -> dict[str, Any]:
     """Nạp trọng số model sau khi kiểm tra version, mapping, size và preprocessing."""
-    checkpoint = torch.load(path, map_location=device)
+    checkpoint = torch.load(path, map_location=device, weights_only=True)
     checked = validate_inference_metadata(
         checkpoint,
         class_mapping_version=class_mapping_version,
@@ -251,7 +258,7 @@ def load_checkpoint(
     Giá trị epoch trong checkpoint là số epoch đã hoàn tất; epoch kế tiếp là
     checkpoint['epoch'] + 1.
     """
-    checkpoint = torch.load(path, map_location=device)
+    checkpoint = torch.load(path, map_location=device, weights_only=True)
     checked = validate_checkpoint(checkpoint)
     if expected_metadata is not None:
         _compare_expected_metadata(checked, expected_metadata)

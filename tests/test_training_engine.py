@@ -86,5 +86,34 @@ class TrainingEngineTests(unittest.TestCase):
             )
 
 
+    def test_uneven_validation_batches_use_sample_weighting(self):
+        """Batch 3+1 phải cùng loss và accuracy với batch 4."""
+        uneven = [
+            (self.images[:3], self.class_ids[:3]),
+            (self.images[3:], self.class_ids[3:]),
+        ]
+        expected = validate_one_epoch(
+            self.model, self.loader, fake_margin_loss, "cpu", fake_capsule_lengths
+        )
+        actual = validate_one_epoch(
+            self.model, uneven, fake_margin_loss, "cpu", fake_capsule_lengths
+        )
+        self.assertAlmostEqual(actual["loss"], expected["loss"], places=6)
+        self.assertEqual(actual["all_label_accuracy"], expected["all_label_accuracy"])
+
+    def test_rejects_empty_batch_and_nonfinite_loss(self):
+        """Lỗi ở batch hoặc loss phải được phát hiện ngay trong epoch."""
+        with self.assertRaises(ValueError):
+            validate_one_epoch(
+                self.model, [(self.images[:0], self.class_ids[:0])],
+                fake_margin_loss, "cpu", fake_capsule_lengths,
+            )
+        with self.assertRaises(FloatingPointError):
+            validate_one_epoch(
+                self.model, self.loader, lambda scores, ids: scores.sum() * float("nan"),
+                "cpu", fake_capsule_lengths,
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

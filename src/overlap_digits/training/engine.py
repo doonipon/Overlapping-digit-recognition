@@ -43,6 +43,8 @@ def _prepare_batch(batch: Any, device: torch.device) -> tuple[Tensor, Tensor]:
     if class_ids.dtype == torch.bool or class_ids.is_floating_point() or class_ids.is_complex():
         raise TypeError("class_ids phải là tensor số nguyên")
     images = images.to(device=device, dtype=torch.float32)
+    if not torch.isfinite(images).all() or ((images < 0) | (images > 1)).any():
+        raise ValueError("images must be finite and in [0,1]")
     class_ids = class_ids.to(device=device, dtype=torch.long)
     if class_ids.numel() == 0:
         raise ValueError("Batch không được rỗng")
@@ -98,30 +100,37 @@ def _run_epoch(
     target_device = torch.device(device)
     model.to(target_device)
     is_training = optimizer is not None
+    # Chế độ train/eval quyết định hành vi của các lớp có trạng thái.
     model.train(is_training)
 
     total_loss = 0.0
     total_correct = 0
     total_samples = 0
 
+    # Validation chỉ đo dự đoán nên không cần lưu đồ thị gradient.
     context = torch.enable_grad() if is_training else torch.no_grad()
     with context:
         for batch in dataloader:
             images, class_ids = _prepare_batch(batch, target_device)
             if is_training:
+                # Mỗi bước dùng gradient của batch hiện tại.
                 optimizer.zero_grad(set_to_none=True)
 
+            # Forward tạo [N,65,16]; độ dài capsule cho [N,65] để tính loss.
             scores = _get_scores(model, images, capsule_lengths_fn)
             loss = loss_fn(scores, class_ids)
             _validate_loss(loss)
 
             if is_training:
+                # Backward tính đạo hàm của loss theo từng trọng số.
                 loss.backward()
                 for parameter in model.parameters():
                     if parameter.grad is not None and not torch.isfinite(parameter.grad).all().item():
                         raise FloatingPointError("Gradient chứa NaN hoặc vô cực")
+                # Optimizer áp dụng gradient đã kiểm tra để cập nhật trọng số.
                 optimizer.step()
 
+            # Đổi mean batch thành tổng trước khi cộng để batch cuối có trọng số đúng.
             batch_size = int(class_ids.shape[0])
             total_loss += float(loss.detach().item()) * batch_size
             total_correct += int((scores.detach().argmax(dim=1) == class_ids).sum().item())
