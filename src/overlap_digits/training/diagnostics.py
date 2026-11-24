@@ -1,9 +1,13 @@
 """Kiểm tra một batch qua cùng engine dùng cho pilot."""
 
+from collections.abc import Sequence
+from random import Random
 from time import perf_counter
 
 import torch
 from torch import Tensor, nn
+
+from overlap_digits.labels import encode_labels, normalize_labels
 
 from .engine import train_one_epoch, validate_one_epoch
 
@@ -59,3 +63,41 @@ def smoke_test(
         "parameters": parameters, "validation_unchanged": unchanged,
         "seconds": perf_counter() - started,
     }
+
+def select_overfit_samples(records: Sequence[dict], *, seed: int = 42) -> list[dict]:
+    """Chọn tám mẫu train đã duyệt theo tỷ lệ 2/4/2, mỗi ảnh một lớp.
+
+    Kết quả theo thứ tự batch, có index gốc để tạo Subset. Nếu một nhóm
+    không đủ lớp riêng biệt, dừng trước khi chạy optimizer.
+    """
+    groups = {"single": {}, "different": {}, "repeated": {}}
+    seen_ids = set()
+    ordered = sorted(
+        ((index, row) for index, row in enumerate(records)
+         if row["split"] == "train" and row["label_status"] == "verified"),
+        key=lambda item: item[1]["sample_id"],
+    )
+    for index, row in ordered:
+        sample_id, class_id = row["sample_id"], row["class_id"]
+        if sample_id in seen_ids:
+            raise ValueError(f"Duplicate train sample ID: {sample_id}")
+        seen_ids.add(sample_id)
+        labels = normalize_labels(row["labels"])
+        if row["digit_count"] != len(labels) or encode_labels(labels) != class_id:
+            raise ValueError(f"Invalid label mapping for {sample_id}")
+        group = "single" if len(labels) == 1 else "repeated" if labels[0] == labels[1] else "different"
+        groups[group].setdefault(class_id, []).append({
+            "index": index, "sample_id": sample_id, "class_id": class_id,
+            "labels": labels, "group": group,
+        })
+
+    # Dùng RNG riêng để hoán vị lớp và chọn ảnh mà không đổi seed train.
+    rng = Random(seed)
+    selection = []
+    for group, quota in (("single", 2), ("different", 4), ("repeated", 2)):
+        by_class = groups[group]
+        if len(by_class) < quota:
+            raise ValueError(f"Overfit group '{group}' requires {quota} distinct verified train classes; got {len(by_class)}")
+        for class_id in rng.sample(sorted(by_class), quota):
+            selection.append(rng.choice(by_class[class_id]))
+    return selection
