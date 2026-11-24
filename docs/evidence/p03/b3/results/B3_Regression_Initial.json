@@ -1,0 +1,14 @@
+{
+  "exit_code": 1,
+  "runtime_seconds": 30.992255499993917,
+  "command": [
+    "<REPOSITORY_ROOT>\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "import sys, unittest, torch; torch.set_num_threads(2); suite=unittest.defaultTestLoader.discover('tests', pattern='test_*.py'); result=unittest.TextTestRunner(verbosity=2).run(suite); print('B3_COUNTS', result.testsRun, len(result.failures), len(result.errors), len(result.skipped)); sys.exit(not result.wasSuccessful())"
+  ],
+  "cwd": "<B3_EVIDENCE_ROOT>\\workspace",
+  "PYTHONPATH": "<B3_EVIDENCE_ROOT>\\workspace\\src"
+}

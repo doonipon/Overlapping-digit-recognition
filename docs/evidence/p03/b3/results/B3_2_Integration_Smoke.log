@@ -1,0 +1,192 @@
+{
+  "status": "PASS",
+  "timestamp_utc": "2026-11-23T16:55:57.444538+00:00",
+  "timestamp_local": "2026-11-23T23:55:57.445006+07:00",
+  "environment": {
+    "python": "3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.13.0+cpu",
+    "os": "Windows-11-10.0.26200-SP0",
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 2
+  },
+  "versions": {
+    "p03": "797a8dea8f78f5242350d2ca6d0922ad5f6580f5",
+    "loss": "ac8508bb4ea26e367577677cc67c0b82f63d8aa2",
+    "engine": "11ad54ac0435b707d8beca2b5bb61271abbaee12"
+  },
+  "input_source": "synthetic torch.rand, seed=42; NOT real P02 or independent Colab",
+  "batch_size": 1,
+  "manual": {
+    "status": "PASS",
+    "input_shape": [
+      1,
+      1,
+      36,
+      36
+    ],
+    "capsule_shape": [
+      1,
+      65,
+      16
+    ],
+    "scores_shape": [
+      1,
+      65
+    ],
+    "dtype": "torch.float32",
+    "finite": true,
+    "loss": 0.8099759221076965,
+    "input_gradient_norm": 1.674383383942768e-05,
+    "gradients": {
+      "parameters": [
+        {
+          "name": "primary_caps.conv1.weight",
+          "present": true,
+          "finite": true,
+          "norm": 0.00019500768394209445,
+          "nonzero": true
+        },
+        {
+          "name": "primary_caps.conv1.bias",
+          "present": true,
+          "finite": true,
+          "norm": 4.103568790014833e-05,
+          "nonzero": true
+        },
+        {
+          "name": "primary_caps.conv2.weight",
+          "present": true,
+          "finite": true,
+          "norm": 0.0014767695683985949,
+          "nonzero": true
+        },
+        {
+          "name": "primary_caps.conv2.bias",
+          "present": true,
+          "finite": true,
+          "norm": 7.769981311867014e-05,
+          "nonzero": true
+        },
+        {
+          "name": "digit_caps.weight",
+          "present": true,
+          "finite": true,
+          "norm": 0.0011506269220262766,
+          "nonzero": true
+        }
+      ],
+      "with_gradient": 5,
+      "finite_count": 5,
+      "nonzero_count": 5,
+      "total_l2_norm": 0.0018842876259415413,
+      "missing": []
+    },
+    "optimizer_updates": {
+      "primary_caps.conv1.weight": {
+        "max_abs_delta": 1.0281801223754883e-06,
+        "changed": true
+      },
+      "primary_caps.conv2.weight": {
+        "max_abs_delta": 1.8887221813201904e-06,
+        "changed": true
+      },
+      "digit_caps.weight": {
+        "max_abs_delta": 4.027038812637329e-06,
+        "changed": true
+      }
+    }
+  },
+  "engine": {
+    "status": "PASS",
+    "train": {
+      "loss": 0.8099901080131531,
+      "all_label_accuracy": 0.0,
+      "sample_count": 1
+    },
+    "validate": {
+      "loss": 0.8099899888038635,
+      "all_label_accuracy": 0.0,
+      "sample_count": 1
+    },
+    "gradients": {
+      "parameters": [
+        {
+          "name": "primary_caps.conv1.weight",
+          "present": true,
+          "finite": true,
+          "norm": 0.00010105043475050479,
+          "nonzero": true
+        },
+        {
+          "name": "primary_caps.conv1.bias",
+          "present": true,
+          "finite": true,
+          "norm": 1.989374140975997e-05,
+          "nonzero": true
+        },
+        {
+          "name": "primary_caps.conv2.weight",
+          "present": true,
+          "finite": true,
+          "norm": 0.0007606904255226254,
+          "nonzero": true
+        },
+        {
+          "name": "primary_caps.conv2.bias",
+          "present": true,
+          "finite": true,
+          "norm": 3.990747791249305e-05,
+          "nonzero": true
+        },
+        {
+          "name": "digit_caps.weight",
+          "present": true,
+          "finite": true,
+          "norm": 0.000579931540414691,
+          "nonzero": true
+        }
+      ],
+      "with_gradient": 5,
+      "finite_count": 5,
+      "nonzero_count": 5,
+      "total_l2_norm": 0.0009628967094935105,
+      "missing": []
+    },
+    "optimizer_updates": {
+      "primary_caps.conv1.weight": {
+        "max_abs_delta": 6.631016731262207e-07,
+        "changed": true
+      },
+      "primary_caps.conv2.weight": {
+        "max_abs_delta": 1.0807998478412628e-06,
+        "changed": true
+      },
+      "digit_caps.weight": {
+        "max_abs_delta": 1.903623342514038e-06,
+        "changed": true
+      }
+    },
+    "validation_state_unchanged": true,
+    "loss_input_shapes": [
+      [
+        1,
+        65
+      ],
+      [
+        1,
+        65
+      ]
+    ]
+  },
+  "checkpoint_created": false,
+  "source_edits": [],
+  "command": [
+    "<REPOSITORY_ROOT>\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "<B3_EVIDENCE_ROOT>\\scripts\\B3_2_P03_P04_Integration_Smoke.py"
+  ],
+  "runtime_seconds": 9.43327110001701
+}

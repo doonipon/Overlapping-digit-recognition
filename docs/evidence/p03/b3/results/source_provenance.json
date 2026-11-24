@@ -1,0 +1,99 @@
+{
+  "p03": "797a8dea8f78f5242350d2ca6d0922ad5f6580f5",
+  "loss": "ac8508bb4ea26e367577677cc67c0b82f63d8aa2",
+  "engine": "11ad54ac0435b707d8beca2b5bb61271abbaee12",
+  "python": "3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.13.0+cpu",
+  "os": "Windows-11-10.0.26200-SP0",
+  "overlaid_files": {
+    "src/overlap_digits/losses.py": {
+      "commit": "ac8508bb4ea26e367577677cc67c0b82f63d8aa2",
+      "sha256": "cc66646e897a8b7316323b12ffccd835c5ad12228babbf283f4b6155b716fbc4"
+    },
+    "tests/test_losses.py": {
+      "commit": "ac8508bb4ea26e367577677cc67c0b82f63d8aa2",
+      "sha256": "8eb6ff66fccf028531a7f7a1b81a5c2780c8b7d3eb4f4619f0a7a691a13b1f83"
+    },
+    "configs/p04_pilot_v1.json": {
+      "commit": "ac8508bb4ea26e367577677cc67c0b82f63d8aa2",
+      "sha256": "a9a6606e087f8a8c4479c488ca01e2e03b8ecce5727bc66240ce0cd87664f439"
+    },
+    "src/overlap_digits/training/__init__.py": {
+      "commit": "11ad54ac0435b707d8beca2b5bb61271abbaee12",
+      "sha256": "a8f099401ccc44c111b8b6df9da393b6a1947139d902dfccb33c9665b347d22b"
+    },
+    "src/overlap_digits/training/checkpoint.py": {
+      "commit": "11ad54ac0435b707d8beca2b5bb61271abbaee12",
+      "sha256": "a5b10a1214bac997229ebb946e695920d79b7e005d07a9c65b0503d2b5b7dfd5"
+    },
+    "src/overlap_digits/training/engine.py": {
+      "commit": "11ad54ac0435b707d8beca2b5bb61271abbaee12",
+      "sha256": "94ed8295ac37f6484a9ac4a7e752986fa30f3743ae35008466d6528cc91f8b4c"
+    },
+    "src/overlap_digits/training/runner.py": {
+      "commit": "11ad54ac0435b707d8beca2b5bb61271abbaee12",
+      "sha256": "b759503ec18d22e03053d25cec2503218de5f39a2e2b681b8bc2ebafda69a981"
+    },
+    "tests/test_training_engine.py": {
+      "commit": "11ad54ac0435b707d8beca2b5bb61271abbaee12",
+      "sha256": "9d1c2ae01245d56e8bb3c8676c3c12bbdf15b2d8a697329f668d89070546776f"
+    },
+    "tests/test_training_checkpoint.py": {
+      "commit": "11ad54ac0435b707d8beca2b5bb61271abbaee12",
+      "sha256": "fba10a61233bf593b8606732ec43de20a8ebb0eebbbfee2f946865d5d9a8e908"
+    },
+    "tests/test_training_runner.py": {
+      "commit": "11ad54ac0435b707d8beca2b5bb61271abbaee12",
+      "sha256": "90f565badccb9a8713ef6e16a7ee509a64aeed415b50b04d7755505686b69e8b"
+    },
+    "src/overlap_digits/__init__.py": {
+      "commit": "797a8dea8f78f5242350d2ca6d0922ad5f6580f5",
+      "sha256": "f3492ea9d51be5f2e70d0b27b339db1319e3f3ad3b40ca296062f616fef9d1aa"
+    },
+    "src/overlap_digits/data/__init__.py": {
+      "commit": "797a8dea8f78f5242350d2ca6d0922ad5f6580f5",
+      "sha256": "f04923c9d9c2d0837bd48181b6af152ace306bd7b1b83442ccee4746fd19e5a4"
+    },
+    "src/overlap_digits/data/dataset.py": {
+      "commit": "797a8dea8f78f5242350d2ca6d0922ad5f6580f5",
+      "sha256": "d381cfef18e00ba12992ed45ed310fc69cfef1b050169b6df5b6f264ae49bb6c"
+    },
+    "src/overlap_digits/data/generator.py": {
+      "commit": "797a8dea8f78f5242350d2ca6d0922ad5f6580f5",
+      "sha256": "9e9e24ebdc408a27a32d3c139ffca236a98869398ab618febb2f206883fccd29"
+    },
+    "src/overlap_digits/data/image_ops.py": {
+      "commit": "797a8dea8f78f5242350d2ca6d0922ad5f6580f5",
+      "sha256": "64d87356fdd368eb58dba3daa41bc6dd09cf64adcf3fbbe59028e2bca4e4a19f"
+    },
+    "src/overlap_digits/data/manifest.py": {
+      "commit": "797a8dea8f78f5242350d2ca6d0922ad5f6580f5",
+      "sha256": "91b0005fbc8937fa36bc1d007b10916bfc824d489769f8045f26a6d1c9e12fbc"
+    },
+    "src/overlap_digits/data/splits.py": {
+      "commit": "797a8dea8f78f5242350d2ca6d0922ad5f6580f5",
+      "sha256": "e272a54191a6ce84d221a3c56389a0e7e8334854376ad76d5fd2fe797cab2eb6"
+    },
+    "src/overlap_digits/labels.py": {
+      "commit": "797a8dea8f78f5242350d2ca6d0922ad5f6580f5",
+      "sha256": "b66444fd305c09f1eb3b605c429f9b442e6bca4f083ab7e0107399caeedd44c2"
+    },
+    "src/overlap_digits/models/__init__.py": {
+      "commit": "797a8dea8f78f5242350d2ca6d0922ad5f6580f5",
+      "sha256": "8545e46f45d7aa0364f21d5b3a4be090d5ebfd8a0ed052df38245633db0c45cf"
+    },
+    "src/overlap_digits/models/capsnet.py": {
+      "commit": "797a8dea8f78f5242350d2ca6d0922ad5f6580f5",
+      "sha256": "1dc4cd090d50ee4ed6efccd991cb10907886e65108a7f06d4159b836a1913034"
+    },
+    "src/overlap_digits/models/primary_caps.py": {
+      "commit": "797a8dea8f78f5242350d2ca6d0922ad5f6580f5",
+      "sha256": "3cc9aa56089e64b40c058e39d241686beb725ec5b25f7ffb1fb70f35ba4a1317"
+    },
+    "src/overlap_digits/models/routing.py": {
+      "commit": "797a8dea8f78f5242350d2ca6d0922ad5f6580f5",
+      "sha256": "9ab472a1a3eb8859b1c4bb88db576ee0e347c51246b0916b6caa7854109d26ce"
+    }
+  },
+  "source_edits": []
+}
