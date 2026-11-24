@@ -20,9 +20,10 @@ Rà khối lượng sau tuần 1; điều chỉnh gói việc nếu thời gian 
 | P04 | Loss, train/val và checkpoint/resume trên Colab | QuynhAnh17122006 làm vòng train/checkpoint; doonipon làm margin loss/config | Hai người chạy pilot và debug gradient | TahoPhuong chạy lại/resume | 18–22 |
 | P05 | Metric, predictions, ảnh lỗi và đánh giá cuối | TahoPhuong làm metric/report; doonipon làm kiểm tra predictions/benchmark | Hai người đối chiếu kết quả tính tay | QuynhAnh17122006 rà nhóm nguồn và test lock | 12–16 |
 | P06 | Ảnh thật, preprocessing và predict/demo | TahoPhuong làm predict/demo; QuynhAnh17122006 làm preprocessing | Cùng nối checkpoint với ảnh mới | doonipon chạy từ đầu theo hướng dẫn | 14–18 |
+| P06-C | Web Demo Gradio trong 3 ngày | TahoPhuong làm giao diện và tích hợp | QuynhAnh17122006 phối hợp preprocessing và kiểm tra đầu vào | doonipon review độc lập, kiểm thử end-to-end và nghiệm thu | 10–14 |
 | P07 | Báo cáo, sơ đồ, tái lập và bàn giao | Cả ba, chia phần và review chéo | doonipon tích hợp bản cuối | Mỗi người kiểm phần của người khác | 15–18 |
 
-Tổng dự kiến khoảng 101–126 giờ chủ động cả nhóm trong 4 tuần, chưa tính máy chạy không cần theo dõi. Phân bổ mục tiêu mỗi người khoảng 34–42 giờ, không yêu cầu một người theo dõi toàn bộ phiên train. Các ước lượng cần cập nhật sau pilot.
+Tổng dự kiến khoảng 111–140 giờ chủ động cả nhóm trong 4 tuần, gồm 10–14 giờ bổ sung cho P06-C, chưa tính máy chạy không cần theo dõi. Riêng P06-C dự kiến TahoPhuong 5–7 giờ, QuynhAnh17122006 2–3 giờ và doonipon 3–4 giờ. Bình quân toàn dự án khoảng 37–47 giờ/người; rà lại phân bổ thực tế khi chốt lịch P06-C. Các ước lượng P01–P07 hiện có giữ nguyên.
 
 ## 3. Các mốc tuần và đổi người chạy
 
@@ -34,6 +35,29 @@ Tổng dự kiến khoảng 101–126 giờ chủ động cả nhóm trong 4 tu�
 | 4 | Viết routing/loss và tổng hợp báo cáo; chạy demo của Taho | Viết dữ liệu/train; chạy evaluate từ đầu | Viết PrimaryCaps/evaluation/demo; tái tạo dữ liệu từ hướng dẫn | Dự phòng sửa lỗi tích hợp và Colab; mỗi người chạy được cả luồng bằng hướng dẫn, thuyết trình phần ngoài sở trường |
 
 Các run tuần 3 có cùng config và dataset hash, khác seed khi đã khóa cấu hình. Không chạy ba cấu hình tùy ý rồi chọn theo test. Nếu thiếu GPU, giảm số run và chia phiên; không coi mỗi người một GPU là tài nguyên được bảo đảm.
+
+### P06-C — Lịch web demo Gradio trong 3 ngày
+
+P06-C dùng lại preprocessing từ P06-A (#24), model P03 (#18),
+checkpoint/config P04 (#19) và giao diện inference CPU từ P06-B (#25).
+P06-A tiếp tục chịu trách nhiệm xử lý ảnh; P06-B tiếp tục chịu trách nhiệm
+nạp checkpoint, inference và giải mã. P06-C gọi lại các thành phần này.
+
+Có thể dựng giao diện bằng đầu ra giả được ghi rõ khi interface đã thống nhất.
+Mốc nghiệm thu 3 ngày cần model, preprocessing, checkpoint và inference CPU
+khả dụng để hoàn tất tích hợp vào ngày 2.
+
+Lịch mục tiêu là **01–03/12/2026**, phụ thuộc tiến độ P03/P04/P06-A/P06-B.
+Được phép điều chỉnh lịch nếu checkpoint hoặc inference chưa sẵn sàng.
+
+| Ngày | Công việc | Kết quả cần có |
+| --- | --- | --- |
+| 1 — 01/12/2026 | TahoPhuong dựng giao diện upload, xem ảnh và kết quả; thống nhất cách gọi inference với QuynhAnh17122006 | Giao diện chạy local, hợp đồng đầu vào/đầu ra rõ ràng |
+| 2 — 02/12/2026 | Tích hợp preprocessing/model/checkpoint qua P06-B; thử inference CPU | Dự đoán ảnh đơn, đôi khác nhãn và đôi cùng nhãn bằng checkpoint thật |
+| 3 — 03/12/2026 | Cả nhóm kiểm thử, sửa lỗi; hoàn thiện README; doonipon chạy end-to-end và nghiệm thu | Demo tái lập được trên máy cá nhân và có evidence |
+
+Ngày lịch cụ thể chốt theo tiến độ phụ thuộc. Nếu checkpoint chưa sẵn sàng,
+ghi rõ blocker và điều chỉnh lịch nghiệm thu.
 
 ## 4. Nghiệm thu từng gói
 
@@ -91,10 +115,30 @@ Bằng chứng: ví dụ metric tính tay, prediction CSV đủ mẫu, bảng N/
 
 Bằng chứng: ảnh đơn/đôi có nguồn và nhãn kiểm tra chéo, config preprocessing, lần chạy demo trên CPU.
 
+### P06-C — Web Demo Gradio, 3 ngày
+
+- [ ] Giao diện Gradio cho phép upload ảnh và hiển thị ảnh đầu vào cùng kết quả dự đoán.
+- [ ] Dùng lại preprocessing, CapsNet, checkpoint/config và inference CPU của dự án.
+- [ ] Kết quả là danh sách một hoặc hai nhãn, không xét thứ tự và giữ chữ số lặp.
+- [ ] Kiểm thử ảnh đơn, đôi khác nhãn và đôi cùng nhãn bằng checkpoint thật.
+- [ ] Ảnh thiếu/hỏng/không đọc được và checkpoint thiếu/không tương thích có thông báo rõ ràng; không hiển thị kết quả cũ như dự đoán mới khi lỗi.
+- [ ] Giao diện ghi rõ phạm vi một hoặc hai chữ số. Ảnh từ ba chữ số trở lên nằm ngoài phạm vi; không tuyên bố mô hình tự phát hiện và từ chối.
+- [ ] README hướng dẫn cài dependency, đặt checkpoint/config và chạy demo trên máy cá nhân.
+- [ ] doonipon chạy lại end-to-end từ README trên CPU mà không sửa code của tác giả.
+
+Phạm vi P06-C là web demo local bằng Gradio. Không triển khai đăng nhập,
+database, API server riêng, frontend React hoặc yêu cầu cloud deployment.
+P06-C không thay đổi tiêu chí ML, metric hoặc quy tắc chọn checkpoint.
+
+Bằng chứng: lệnh và môi trường chạy, phiên bản code/checkpoint/config,
+ảnh chụp giao diện, kết quả ba nhóm ảnh và các trường hợp lỗi.
+
 ### P07 — Bàn giao, ngày 22–28
 
 - [ ] Mỗi người viết phần mình và review phần người khác; không dồn báo cáo cho một người.
 - [ ] README tái tạo dữ liệu, train/resume, evaluate, predict; checkpoint ngoài Git truy cập được.
+- [ ] Bàn giao README chạy Gradio local, dependency, cách lấy checkpoint/config và các giới hạn đã biết.
+- [ ] Lưu evidence nghiệm thu P06-C và hướng dẫn tái chạy demo trên CPU.
 - [ ] Cả ba chạy toàn luồng nhỏ và dự đoán bằng checkpoint cuối; không bắt buộc train lại toàn bộ ba lần.
 - [ ] Mỗi người giải thích được: nhãn/split, capsule/routing/loss, checkpoint, metric và một ảnh dự đoán sai.
 - [ ] Cập nhật tiến độ và thống nhất các ví dụ với phạm vi một hoặc hai chữ số, không xét thứ tự khi có hai nhãn.
@@ -109,4 +153,4 @@ Bằng chứng: hướng dẫn tái lập, báo cáo và buổi bàn giao trong 
 - Mỗi người thực hiện ít nhất một thay đổi hoặc kiểm tra ở phần ngoài trách nhiệm chính.
 - Cuối tuần xem giờ thực tế, lỗi chặn và khối lượng còn lại. Nếu một người vượt tải, chuyển việc kèm hướng dẫn, không chỉ giao thêm review.
 
-Nếu chậm, giảm số seed/cấu hình trước; giữ dữ liệu đúng, CapsNet train thật, đánh giá, demo và báo cáo. Không thêm so sánh hay web app vào tuần cuối.
+Nếu chậm, giảm số seed/cấu hình trước; giữ dữ liệu đúng, CapsNet train thật, đánh giá, demo và báo cáo. P06-C là web demo Gradio đã được lập kế hoạch; không mở rộng web ngoài phạm vi P06-C hoặc thêm so sánh mới vào tuần cuối.
