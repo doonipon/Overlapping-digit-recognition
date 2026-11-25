@@ -1,0 +1,11 @@
+test_smoke_and_resume_with_capsnet (test_p04_integration.CapsNetIntegrationTests.test_smoke_and_resume_with_capsnet)
+Dùng tensor fixture để kiểm tra gradient, Adam, epoch và best khi accuracy hòa. ... ok
+test_p02_manifest_to_batch (test_p04_integration.DataPipelineTests.test_p02_manifest_to_batch)
+Đọc bundle do P02 xuất và phát hiện ảnh thiếu trước khi huấn luyện. ... ok
+test_notebook_cells_compile (test_p04_integration.NotebookTests.test_notebook_cells_compile)
+Kiểm tra định dạng notebook và cú pháp từng cell trên checkout local. ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.589s
+
+OK
