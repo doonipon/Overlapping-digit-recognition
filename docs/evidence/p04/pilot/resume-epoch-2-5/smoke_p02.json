@@ -1,0 +1,98 @@
+{
+  "inputs": {
+    "images": [
+      8,
+      1,
+      36,
+      36
+    ],
+    "class_ids": [
+      8
+    ],
+    "image_dtype": "torch.float32",
+    "class_dtype": "torch.int64"
+  },
+  "train": {
+    "loss": 0.8099915981292725,
+    "all_label_accuracy": 0.0,
+    "sample_count": 8
+  },
+  "validation_state_check": {
+    "loss": 0.8044520020484924,
+    "all_label_accuracy": 0.25,
+    "sample_count": 8
+  },
+  "shapes": [
+    {
+      "capsules": [
+        8,
+        65,
+        16
+      ],
+      "scores": [
+        8,
+        65
+      ]
+    },
+    {
+      "capsules": [
+        8,
+        65,
+        16
+      ],
+      "scores": [
+        8,
+        65
+      ]
+    }
+  ],
+  "parameters": {
+    "primary_caps.conv1.weight": {
+      "gradient_finite": true,
+      "gradient_nonzero": true,
+      "updated": true
+    },
+    "primary_caps.conv1.bias": {
+      "gradient_finite": true,
+      "gradient_nonzero": true,
+      "updated": true
+    },
+    "primary_caps.conv2.weight": {
+      "gradient_finite": true,
+      "gradient_nonzero": true,
+      "updated": true
+    },
+    "primary_caps.conv2.bias": {
+      "gradient_finite": true,
+      "gradient_nonzero": true,
+      "updated": true
+    },
+    "digit_caps.weight": {
+      "gradient_finite": true,
+      "gradient_nonzero": true,
+      "updated": true
+    }
+  },
+  "validation_unchanged": true,
+  "seconds": 0.7348140449999505,
+  "sample_ids": [
+    "train-01-08",
+    "train-00-07",
+    "train-26-17",
+    "train-19-02",
+    "train-17-18",
+    "train-61-13",
+    "train-10-02",
+    "train-64-06"
+  ],
+  "class_ids": [
+    1,
+    0,
+    26,
+    19,
+    17,
+    61,
+    10,
+    64
+  ]
+}

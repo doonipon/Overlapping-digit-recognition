@@ -1,0 +1,8 @@
+{
+  "weights_verified": true,
+  "adam_verified": true,
+  "metadata_verified": true,
+  "previous_epoch": 1,
+  "previous_best_epoch": 1,
+  "previous_best_sha256": "6f0b7b95e42634ab247971f4c8fd1728c24e76ae10596e772e801262e3d462ca"
+}

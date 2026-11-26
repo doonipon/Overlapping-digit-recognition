@@ -1,0 +1,15 @@
+{
+  "source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "python": "3.13.15",
+  "pytorch": "2.14.1+cpu",
+  "command": "PYTHONPATH=src python -B -m unittest discover -s tests -v",
+  "total": 137,
+  "pass": 137,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "exit_code": 0,
+  "git_diff_check": 0,
+  "wall_seconds": 25.854473500017775
+}

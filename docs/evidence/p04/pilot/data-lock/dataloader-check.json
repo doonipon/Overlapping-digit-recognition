@@ -1,0 +1,27 @@
+{
+  "splits": {
+    "train": {
+      "samples": 1300,
+      "batches": 163,
+      "last_batch": 4,
+      "classes": 65,
+      "per_class": 20
+    },
+    "val": {
+      "samples": 325,
+      "batches": 41,
+      "last_batch": 5,
+      "classes": 65,
+      "per_class": 5
+    }
+  },
+  "torch_version": "2.14.1+cpu",
+  "shape": "[N,1,36,36]",
+  "dtype": "float32",
+  "pixel_range": [
+    0,
+    1
+  ],
+  "source_leakage": 0,
+  "unique_png_pixels_from_bound_audit": 1625
+}

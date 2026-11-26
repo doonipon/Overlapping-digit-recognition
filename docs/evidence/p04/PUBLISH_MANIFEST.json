@@ -1,0 +1,420 @@
+{
+  "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+  "files": [
+    {
+      "path": "docs/evidence/p04/.gitattributes",
+      "sha256": "7df5f800f05113ae1c72439b4a284435365dc7e6d12627f5b185b8ce028e74d6",
+      "bytes": 717,
+      "source": "P04 exact-byte evidence attributes",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "derived_report",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/P04_FINAL_REPORT.md",
+      "sha256": "5fc15324af85298c30533cd6155ca9d3c476fde9c2f5d526b7fa238a5fa7f2b6",
+      "bytes": 6016,
+      "source": "pilot evidence audit",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "derived_report",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/P04_PILOT_AUDIT.md",
+      "sha256": "523f17a332798e89e28bbf245a93b82b282d6549335e9ee3c9289bc669c3e6ef",
+      "bytes": 8212,
+      "source": "pilot evidence audit",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "derived_report",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/P04_REVIEW_02.md",
+      "sha256": "86010198abad5bb7032b6ec9f5982981d740054c5652c19bd5b25c280336639f",
+      "bytes": 7913,
+      "source": "existing P04 repository evidence",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "historical",
+      "changed_in_proposal": false,
+      "working_tree_sha256_at_audit": "f65a2acc8a051dbf40d93d3e92b3dc69317df95455a27e7a339681ec6c7d4d0f",
+      "working_tree_bytes_at_audit": 7991
+    },
+    {
+      "path": "docs/evidence/p04/README.md",
+      "sha256": "ffe7774c0545fb0817c3277ce6ecdf2a5cadc70d1f078290330d08ac1d0c810a",
+      "bytes": 6865,
+      "source": "pilot evidence audit",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "derived_report",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/environment.json",
+      "sha256": "1c08840a79f276f6d61b45eb5e008f61d169dccfb4ef1ca5abe4a6dd92aded12",
+      "bytes": 410,
+      "source": "existing P04 repository evidence",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "historical",
+      "changed_in_proposal": false,
+      "working_tree_sha256_at_audit": "f83a707e54c8011064709ce57177a392e272097345ee85be773cec2eeeb691d6",
+      "working_tree_bytes_at_audit": 428
+    },
+    {
+      "path": "docs/evidence/p04/final-verification/unittest-full.log",
+      "sha256": "f0fd21d1d8ddb50d32ec4bcdcd4c01750e243b11c8dfa7c0817dd4e936015bd1",
+      "bytes": 21335,
+      "source": "local final regression",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "new_test",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/final-verification/verification.json",
+      "sha256": "533d43b2b48c46d315ced3dc3a07ea288aaf2d361599e3eab297cf4cf8d66505",
+      "bytes": 406,
+      "source": "local final regression",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "new_test",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/local-review-02/unittest-isolated.log",
+      "sha256": "5e245d36e1d172540fac92f47bc3ffb7cb3e5c06dea4997005097dbc11bd61d0",
+      "bytes": 683,
+      "source": "existing P04 repository evidence",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "historical",
+      "changed_in_proposal": false,
+      "working_tree_sha256_at_audit": "1669040ff32c7b6d950bcaea82e3a1580ad710d72b36daa9c165bdae201766f7",
+      "working_tree_bytes_at_audit": 694
+    },
+    {
+      "path": "docs/evidence/p04/local-review-02/unittest-local.log",
+      "sha256": "4198d0c455e182978fb0dd8f73c52c6025be5fd7232f2754159b3190fe6e85fa",
+      "bytes": 13015,
+      "source": "existing P04 repository evidence",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "historical",
+      "changed_in_proposal": false,
+      "working_tree_sha256_at_audit": "ba79abe833dd48ee33a1ec12ffde5410529bd03fdfaf41d2d31e7cb40348a68f",
+      "working_tree_bytes_at_audit": 13118
+    },
+    {
+      "path": "docs/evidence/p04/local-review-02/verification.json",
+      "sha256": "77a89547f97edd58e659421ae975525f6d478f624c56572da718f89d2f440b71",
+      "bytes": 2828,
+      "source": "existing P04 repository evidence",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "historical",
+      "changed_in_proposal": false,
+      "working_tree_sha256_at_audit": "47307e526d25780ad363f508c6e372bd1e0981b6e0d40be9ed97fc565a872e7b",
+      "working_tree_bytes_at_audit": 2893
+    },
+    {
+      "path": "docs/evidence/p04/logs/unittest-isolated.log",
+      "sha256": "4e720b21e956a9881fc0cd6e21b1184d32b89d07dbc76c053ddb6f9557155e5b",
+      "bytes": 683,
+      "source": "existing P04 repository evidence",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "historical",
+      "changed_in_proposal": false,
+      "working_tree_sha256_at_audit": "d02715867ca23416541c047a07d4428268040d41fb56bf1ae40aa2ab40c416cf",
+      "working_tree_bytes_at_audit": 694
+    },
+    {
+      "path": "docs/evidence/p04/logs/unittest-local.log",
+      "sha256": "17213731d663f1a68b14c731d6d285b22ca204c2900fde3be12598bfe7194d6e",
+      "bytes": 12536,
+      "source": "existing P04 repository evidence",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "historical",
+      "changed_in_proposal": false,
+      "working_tree_sha256_at_audit": "b169391a1b62e21232166650cf879ca628d8dd092e42f6e7e1f29969f84d6bdc",
+      "working_tree_bytes_at_audit": 12635
+    },
+    {
+      "path": "docs/evidence/p04/pilot/audit-summary.json",
+      "sha256": "54cdcb4f2ee341820a51b2a58a4ccdf3388f7c7465e9e5e3836c2c3622e76ff8",
+      "bytes": 5544,
+      "source": "pilot evidence audit",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "derived_report",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/data-lock/dataloader-check.json",
+      "sha256": "bc737010d4c117853045bca5e8fb35b171da0b1dff94c4aad77a2ba55466d85e",
+      "bytes": 496,
+      "source": "locked bundle metadata",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "historical",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/data-lock/lock-metadata.json",
+      "sha256": "29ec80726d203655bc4302eae08c9da13643364592edfff14901ef1156f4f97a",
+      "bytes": 3008,
+      "source": "locked bundle metadata",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "historical",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/data-lock/overfit-selection.json",
+      "sha256": "36f44854e6ea481e916d9dfdbc563e23f3fb4cf551943b8fc1e1317729607e25",
+      "bytes": 1422,
+      "source": "locked bundle metadata",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "historical",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/epoch-1/benchmark.json",
+      "sha256": "ff16bf300efda3ebe8887ede01b4a87bbae07ac2c0d270aea53b5b20a48b994c",
+      "bytes": 528,
+      "source": "colab-results/P04-pilot-evidence.zip:session-uc1ad_wo/benchmark.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/epoch-1/checkpoint_metadata.json",
+      "sha256": "5bc843d9c2dc7dabf10d58b494a5abff1a1b2bf44002924bb19f191ef4d1d715",
+      "bytes": 10408,
+      "source": "colab-results/P04-pilot-evidence.zip:session-uc1ad_wo/checkpoint_metadata.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/epoch-1/config.json",
+      "sha256": "ac15f60fbba02cb73a1b76426d61e26a74b50a03b418de150be304b25bf77274",
+      "bytes": 1270,
+      "source": "colab-results/P04-pilot-evidence.zip:session-uc1ad_wo/config.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/epoch-1/dataset.json",
+      "sha256": "27756ede1cf18cd406c525598a30bef2dff06405d2569fa70cb3fd80a9ddb873",
+      "bytes": 5586,
+      "source": "colab-results/P04-pilot-evidence.zip:session-uc1ad_wo/dataset.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/epoch-1/environment.json",
+      "sha256": "1bb1c4aeada6a7d31d509e4a350283beb60585dcc54f7976009139efe822d766",
+      "bytes": 242,
+      "source": "colab-results/P04-pilot-evidence.zip:session-uc1ad_wo/environment.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/epoch-1/learning_curves.png",
+      "sha256": "e9096056c82dcfb2940180646c9ec3e7c94e21dd948ab785a7ab0486db95ffc1",
+      "bytes": 39979,
+      "source": "colab-results/P04-pilot-evidence.zip:session-uc1ad_wo/learning_curves.png",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/epoch-1/overfit_batch.json",
+      "sha256": "30cf89368cfe5434b8fbbc25097862cba0ff114074adc9da795e4549a24e5166",
+      "bytes": 1422,
+      "source": "colab-results/P04-pilot-evidence.zip:session-uc1ad_wo/overfit_batch.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/epoch-1/small_batch_overfit.json",
+      "sha256": "1911859f4005329f10069dd069ca2bdd42c3a6d1e0fe8a82d658625bdb305e22",
+      "bytes": 19327,
+      "source": "colab-results/P04-pilot-evidence.zip:session-uc1ad_wo/small_batch_overfit.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/epoch-1/smoke_p02.json",
+      "sha256": "09aba6fa97daa5f0de6035393d8586d660b62816a0e6a1a981191ec6b2f79b06",
+      "bytes": 1640,
+      "source": "colab-results/P04-pilot-evidence.zip:session-uc1ad_wo/smoke_p02.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/epoch-1/source_provenance.json",
+      "sha256": "3a7fe7c34f6a257d929004ad9b3a8389f8e063259f98e6be84f97386997fa169",
+      "bytes": 2328,
+      "source": "colab-results/P04-pilot-evidence.zip:session-uc1ad_wo/source_provenance.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/epoch-1/training_history.csv",
+      "sha256": "4f6b98572b22fc4abb99eac93abc51fcfbb3f360b29ad4087dc362ed168b25bd",
+      "bytes": 177,
+      "source": "colab-results/P04-pilot-evidence.zip:session-uc1ad_wo/training_history.csv",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/notebooks/P04_pilot_results_sanitized.ipynb",
+      "sha256": "e7f1852343fe46b83939afc1cef3c9ee1911af5c738331637824a6f235abfdcd",
+      "bytes": 88700,
+      "source": "colab-results/P04_pilot_results_sanitized.ipynb",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/resume-epoch-2-5/benchmark.json",
+      "sha256": "44207501478d2f0a5cea389de807518aff5d71b367ffe0c491575dba774f3582",
+      "bytes": 529,
+      "source": "colab-results/P04-pilot-evidence.zip:session-cylo6ceq/benchmark.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/resume-epoch-2-5/checkpoint_metadata.json",
+      "sha256": "702d06c30afdcc0a5ecd101906f243d52708738c184d5634b0313a284cdc1c74",
+      "bytes": 10406,
+      "source": "colab-results/P04-pilot-evidence.zip:session-cylo6ceq/checkpoint_metadata.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/resume-epoch-2-5/config.json",
+      "sha256": "ac15f60fbba02cb73a1b76426d61e26a74b50a03b418de150be304b25bf77274",
+      "bytes": 1270,
+      "source": "colab-results/P04-pilot-evidence.zip:session-cylo6ceq/config.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/resume-epoch-2-5/dataset.json",
+      "sha256": "27756ede1cf18cd406c525598a30bef2dff06405d2569fa70cb3fd80a9ddb873",
+      "bytes": 5586,
+      "source": "colab-results/P04-pilot-evidence.zip:session-cylo6ceq/dataset.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/resume-epoch-2-5/environment.json",
+      "sha256": "1bb1c4aeada6a7d31d509e4a350283beb60585dcc54f7976009139efe822d766",
+      "bytes": 242,
+      "source": "colab-results/P04-pilot-evidence.zip:session-cylo6ceq/environment.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/resume-epoch-2-5/learning_curves.png",
+      "sha256": "2abe8504855fb915836b56247a161dd7e101c720c26f7e1ec6e961ebb9d9c510",
+      "bytes": 75613,
+      "source": "colab-results/P04-pilot-evidence.zip:session-cylo6ceq/learning_curves.png",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/resume-epoch-2-5/overfit_batch.json",
+      "sha256": "30cf89368cfe5434b8fbbc25097862cba0ff114074adc9da795e4549a24e5166",
+      "bytes": 1422,
+      "source": "colab-results/P04-pilot-evidence.zip:session-cylo6ceq/overfit_batch.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/resume-epoch-2-5/restore_preflight.json",
+      "sha256": "5121dbd9c5fdd6be3de426b4175a1089c2becc1113421df57eb65ed3fde46276",
+      "bytes": 229,
+      "source": "colab-results/P04-pilot-evidence.zip:session-cylo6ceq/restore_preflight.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/resume-epoch-2-5/resume_verification.json",
+      "sha256": "2bace94a461da3b2c0067da0ef55516a011771481d9fe52c99af7180141c2e6a",
+      "bytes": 419,
+      "source": "colab-results/P04-pilot-evidence.zip:session-cylo6ceq/resume_verification.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/resume-epoch-2-5/small_batch_overfit.json",
+      "sha256": "107d3b6f73ff6b0db9bd711651608082e838006a95e9abd93a8d5a459d05aa32",
+      "bytes": 19335,
+      "source": "colab-results/P04-pilot-evidence.zip:session-cylo6ceq/small_batch_overfit.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/resume-epoch-2-5/smoke_p02.json",
+      "sha256": "782cd24cd42f738eefad7c43eceba738488b38401c87102e4f4f994d153f047a",
+      "bytes": 1641,
+      "source": "colab-results/P04-pilot-evidence.zip:session-cylo6ceq/smoke_p02.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/resume-epoch-2-5/source_provenance.json",
+      "sha256": "3a7fe7c34f6a257d929004ad9b3a8389f8e063259f98e6be84f97386997fa169",
+      "bytes": 2328,
+      "source": "colab-results/P04-pilot-evidence.zip:session-cylo6ceq/source_provenance.json",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/pilot/resume-epoch-2-5/training_history.csv",
+      "sha256": "d1eecfcba721c1b9ba6b4449849f9384cb94e39c474aac1b2646677e9dcdefa7",
+      "bytes": 578,
+      "source": "colab-results/P04-pilot-evidence.zip:session-cylo6ceq/training_history.csv",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "experiment",
+      "changed_in_proposal": true
+    },
+    {
+      "path": "docs/evidence/p04/smoke_fixture.json",
+      "sha256": "2c6cc2e85abac578d59d3007e1c030d160455fe672009d567a7ccae825e46722",
+      "bytes": 1173,
+      "source": "existing P04 repository evidence",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "historical",
+      "changed_in_proposal": false,
+      "working_tree_sha256_at_audit": "66385ccac08e168fa81527303f66e3c7135ff9528bfc6e5cfffb8a0e8531e42f",
+      "working_tree_bytes_at_audit": 1240
+    },
+    {
+      "path": "docs/evidence/p04/source_provenance.json",
+      "sha256": "75208695d1a647f69d2f38e22f6140335884a029ae6c08681a1954a03bb6dc97",
+      "bytes": 3432,
+      "source": "existing P04 repository evidence",
+      "pilot_source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+      "classification": "historical",
+      "changed_in_proposal": false,
+      "working_tree_sha256_at_audit": "0cb68914aa5d596d86a4da47dc33d434cf57fa6d267719c836edc7914c8912ac",
+      "working_tree_bytes_at_audit": 3473
+    }
+  ],
+  "hash_basis": "Git index blob bytes; working_tree fields record prior checkout hashes for historical CRLF files."
+}

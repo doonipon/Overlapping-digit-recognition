@@ -1,0 +1,65 @@
+{
+  "head": "11ad54ac0435b707d8beca2b5bb61271abbaee12",
+  "branch": "feat/p04-training-checkpoint",
+  "working_tree_status": [
+    " M src/overlap_digits/training/checkpoint.py",
+    " M src/overlap_digits/training/engine.py",
+    " M src/overlap_digits/training/runner.py",
+    " M tests/test_training_engine.py",
+    " M tests/test_training_runner.py",
+    "?? docs/P04_CODE_GUIDE.md",
+    "?? docs/evidence/p04/",
+    "?? notebooks/p04_training_colab.ipynb",
+    "?? src/overlap_digits/training/data.py",
+    "?? src/overlap_digits/training/diagnostics.py",
+    "?? tests/test_p04_integration.py"
+  ],
+  "source_sha256": {
+    "src/overlap_digits/training/checkpoint.py": "205a6f02c6c2627b4ead4292e5d0d754478015fadff30729bc78ecd95cb2a57e",
+    "src/overlap_digits/training/data.py": "245f2987bce405d69f062e840d24ab09d7b2b2c0648821d0bb9788a4e7c73ab0",
+    "src/overlap_digits/training/diagnostics.py": "1f031adc758d18f9ec13f1648d9377d11721d18ac7d6ca63a62832ff5bce2f1d",
+    "src/overlap_digits/training/engine.py": "893c8c94e39a83aa3b8106cee65f8d988e3d1196061f066d2a4f52f0ab977995",
+    "src/overlap_digits/training/runner.py": "14e36c093f973697f2579f370ff3cce878a55a3a5ad2fe1e63cff9866f65e027",
+    "src/overlap_digits/training/__init__.py": "f88eb9e814d93be47eb51e3d2e71245a4021621850d1a382b5e87ea40bd726dd",
+    "tests/test_training_checkpoint.py": "5a1502d2ab768ead3101f6d661a549c9a6072399a0b0f88a33cd3d9a589720d3",
+    "tests/test_training_engine.py": "5850a69c4de4e5afb4b56c930934fd086c2249d2f71d122436bed406abc94d9a",
+    "tests/test_training_runner.py": "44dd2c3bc1db24264e19d67d899078772768bbe8caa20b7580a870c39d9c0b6c",
+    "tests/test_p04_integration.py": "b52e8649a32c011f0ad002df1d415e4f6ca3e822de12d5b2c9baa764bf4637ca",
+    "notebooks/p04_training_colab.ipynb": "edeb20f54f14f3b805e9cebb706dfb506f6cc29578360cc35574ca2c4193ace2"
+  },
+  "python": "3.13.15",
+  "pytorch": "2.14.1+cpu",
+  "numpy": "2.5.3",
+  "pillow": "13.0.0",
+  "device": "cpu",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "git_diff_check_exit_code": 0,
+  "isolated_model": "30366c3ccc8cb7bfc78af3e855d5b78836f8ff6a",
+  "isolated_loss": "ac8508bb4ea26e367577677cc67c0b82f63d8aa2",
+  "run_commands": {
+    "local": "PYTHONPATH=src python -B -m unittest discover -s tests -v",
+    "isolated": "python -B - < isolated-integration.py (test_p04_integration.py with pinned Git blobs)"
+  },
+  "results": {
+    "local": {
+      "command": "unittest-local",
+      "exit_code": 0,
+      "wall_seconds": 17.80164779999177,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "total": 90,
+      "passed": 89
+    },
+    "isolated": {
+      "command": "unittest-isolated",
+      "exit_code": 0,
+      "wall_seconds": 7.279883300012443,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "total": 3,
+      "passed": 3
+    }
+  }
+}

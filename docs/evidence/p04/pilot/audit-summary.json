@@ -1,0 +1,180 @@
+{
+  "source_commit": "832bdb0c6e29f13576785b2aececb5a56be081de",
+  "source_py_files_verified": 19,
+  "archive_sha256": "a554adf95a2f26eaed7a01ddcaf12224f9abcba103641d1320e177f5f7f68ed8",
+  "sessions": {
+    "resume-epoch-2-5": "session-cylo6ceq",
+    "epoch-1": "session-uc1ad_wo"
+  },
+  "overfits": {
+    "resume-epoch-2-5": {
+      "initial": {
+        "loss": 0.8099915981292725,
+        "all_label_accuracy": 0.0,
+        "sample_count": 8
+      },
+      "final": {
+        "loss": 6.845925781817641e-06,
+        "all_label_accuracy": 1.0,
+        "sample_count": 8
+      },
+      "seconds": 47.27184678699996
+    },
+    "epoch-1": {
+      "initial": {
+        "loss": 0.8099915981292725,
+        "all_label_accuracy": 0.0,
+        "sample_count": 8
+      },
+      "final": {
+        "loss": 6.846101314295083e-06,
+        "all_label_accuracy": 1.0,
+        "sample_count": 8
+      },
+      "seconds": 81.86876549800002
+    }
+  },
+  "benchmarks": {
+    "resume-epoch-2-5": {
+      "seconds": 185.94677950199997,
+      "process_peak_rss_bytes": 946393088,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "environment": {
+        "python": "3.13.18",
+        "pytorch": "2.14.1+cpu",
+        "numpy": "2.4.6",
+        "pillow": "11.3.0",
+        "matplotlib": "3.10.0",
+        "device": "cpu",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "cuda": null,
+        "cpu_count": 2,
+        "gpu": null
+      },
+      "epoch_count_this_session": 4,
+      "batch_size": 8,
+      "train_samples": 1300,
+      "val_samples": 325
+    },
+    "epoch-1": {
+      "seconds": 86.61321932200008,
+      "process_peak_rss_bytes": 704946176,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "environment": {
+        "python": "3.13.18",
+        "pytorch": "2.14.1+cpu",
+        "numpy": "2.4.6",
+        "pillow": "11.3.0",
+        "matplotlib": "3.10.0",
+        "device": "cpu",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "cuda": null,
+        "cpu_count": 2,
+        "gpu": null
+      },
+      "epoch_count_this_session": 1,
+      "batch_size": 8,
+      "train_samples": 1300,
+      "val_samples": 325
+    }
+  },
+  "history": [
+    {
+      "epoch": "1",
+      "train_loss": "0.6863899278640747",
+      "val_loss": "0.6574435028663048",
+      "train_accuracy": "0.013076923076923076",
+      "val_accuracy": "0.024615384615384615",
+      "seconds": "85.79813729599982",
+      "is_best": "True"
+    },
+    {
+      "epoch": "2",
+      "train_loss": "0.6348984212141771",
+      "val_loss": "0.6254251997287457",
+      "train_accuracy": "0.057692307692307696",
+      "val_accuracy": "0.07384615384615385",
+      "seconds": "39.25779499700002",
+      "is_best": "True"
+    },
+    {
+      "epoch": "3",
+      "train_loss": "0.6018675312629113",
+      "val_loss": "0.5911017194161048",
+      "train_accuracy": "0.10538461538461538",
+      "val_accuracy": "0.13230769230769232",
+      "seconds": "49.63955819299997",
+      "is_best": "True"
+    },
+    {
+      "epoch": "4",
+      "train_loss": "0.5448499453984774",
+      "val_loss": "0.5654299057446993",
+      "train_accuracy": "0.19692307692307692",
+      "val_accuracy": "0.1753846153846154",
+      "seconds": "45.72658102499997",
+      "is_best": "True"
+    },
+    {
+      "epoch": "5",
+      "train_loss": "0.4795509721682622",
+      "val_loss": "0.5597886299169981",
+      "train_accuracy": "0.34",
+      "val_accuracy": "0.20923076923076922",
+      "seconds": "46.52707214700001",
+      "is_best": "True"
+    }
+  ],
+  "checkpoint_metadata_sha256": {
+    "resume-epoch-2-5": {
+      "best.pt": "315b6f63305f2f98f2398ba9eeac6110613fa0720c55314e5ec6c3f136070013",
+      "last.pt": "477c0aac070f084aef25d945bc44228d32cb5e7988c31cda9294c908d62da224"
+    },
+    "epoch-1": {
+      "best.pt": "6f0b7b95e42634ab247971f4c8fd1728c24e76ae10596e772e801262e3d462ca",
+      "last.pt": "c4fe5d4e2691b5b16c8c1c17aaad22de9b09a21ca33d3c4b6f0ba1ed654f276f"
+    }
+  },
+  "dataset": {
+    "manifest_hash": "67370aafc09fd7a8da80d2a7ccd4b0a90789fed9d565bc4b19a5c3f21dd6223a",
+    "manifest_sha256": [
+      "a691335aadc333d5fd54a99f4bcb816c8794cddaeba27eecc54c11bffc21e0b9",
+      "dd58c761ef0e6c4f7a1605164d9afb6199d7c7005862a7b84d8abae4111bf3a5"
+    ],
+    "registry_fingerprint": "4531e70f9f72b26a3414070ae8160f2304d54d7ea83e1186ba22066041e0f709",
+    "generator_config_sha256": {
+      "0/configs/mnist_generator_v1.json": "c5ef3476700520604f1269f576b84efa7b0e7f59cbf9ef9de9fb430ca11461f7",
+      "1/configs/mnist_generator_v1.json": "c5ef3476700520604f1269f576b84efa7b0e7f59cbf9ef9de9fb430ca11461f7"
+    }
+  },
+  "bundle_sha256": "4bacd70975ecf84165f5f8e7450d93123e57dae2ce2968d1f4bbdf129b714928",
+  "locked_png_verified": 1625,
+  "verified_runtime_source_hashes": true,
+  "raw_files": 24,
+  "notebook_sha256": "e7f1852343fe46b83939afc1cef3c9ee1911af5c738331637824a6f235abfdcd",
+  "notebook_code_cells": 6,
+  "notebook_markdown_cells": 6,
+  "notebook_figures": [
+    {
+      "sha256": "ec28f49abe19989c704a3dd3621a9961b9843ad05bb32466522f8a36c099ce35",
+      "size": [
+        989,
+        390
+      ]
+    }
+  ],
+  "loader_check": {
+    "train": {
+      "samples": 1300,
+      "batch_count": 163,
+      "final_batch": 4
+    },
+    "val": {
+      "samples": 325,
+      "batch_count": 41,
+      "final_batch": 5
+    }
+  }
+}

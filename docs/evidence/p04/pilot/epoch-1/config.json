@@ -1,0 +1,54 @@
+{
+  "config_version": "1",
+  "config_id": "configs/p04_pilot_v1.json",
+  "scope": "P04 margin loss and proposed pilot defaults; no training acceptance claim",
+  "input_spec": {
+    "status": "agreed_p01_p03_p04",
+    "image_shape": [
+      1,
+      36,
+      36
+    ],
+    "class_count": 65,
+    "model_output_shape": [
+      65,
+      16
+    ],
+    "scores": "capsule_lengths(model(images))"
+  },
+  "loss": {
+    "status": "agreed_issue_19",
+    "import_path": "overlap_digits.losses.MarginLoss",
+    "parameters": {
+      "m_plus": 0.9,
+      "m_minus": 0.1,
+      "lambda_": 0.5
+    },
+    "reduction": "sum_classes_mean_batch"
+  },
+  "training_pilot": {
+    "status": "proposed_requires_owner_decision",
+    "batch_size": 8,
+    "epochs": 5,
+    "optimizer": {
+      "name": "Adam",
+      "lr": 0.001
+    },
+    "seed": 42,
+    "device": "cpu",
+    "precision": "float32",
+    "num_workers": 0
+  },
+  "selection": {
+    "status": "agreed_issue_19",
+    "split": "val",
+    "metric": "all_label_accuracy",
+    "mode": "max"
+  },
+  "data": {
+    "generator_config_id": "configs/mnist_generator_v1.json",
+    "train_manifest": "train.jsonl",
+    "val_manifest": "val.jsonl",
+    "status": "manifest_paths_must_be_supplied_before_training; no test-based selection"
+  }
+}

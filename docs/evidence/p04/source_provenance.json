@@ -1,0 +1,41 @@
+{
+  "branch": "feat/p04-training-checkpoint",
+  "head": "11ad54ac0435b707d8beca2b5bb61271abbaee12",
+  "base": "0e0b6cd231c99d2ab6ff3ea27c10118b41181289",
+  "remote_main": "e223883927bfaf3d3130d7121ae82617aad00705",
+  "working_tree_dirty": true,
+  "source_file_sha256": {
+    "notebooks/p04_training_colab.ipynb": "c6d103693e4ba9074059d61bc93e0b9121b8bd019306d464529daa16f3e2ad3b",
+    "src/overlap_digits/__init__.py": "f3492ea9d51be5f2e70d0b27b339db1319e3f3ad3b40ca296062f616fef9d1aa",
+    "src/overlap_digits/data/__init__.py": "f04923c9d9c2d0837bd48181b6af152ace306bd7b1b83442ccee4746fd19e5a4",
+    "src/overlap_digits/data/dataset.py": "d381cfef18e00ba12992ed45ed310fc69cfef1b050169b6df5b6f264ae49bb6c",
+    "src/overlap_digits/data/generator.py": "9e9e24ebdc408a27a32d3c139ffca236a98869398ab618febb2f206883fccd29",
+    "src/overlap_digits/data/image_ops.py": "64d87356fdd368eb58dba3daa41bc6dd09cf64adcf3fbbe59028e2bca4e4a19f",
+    "src/overlap_digits/data/manifest.py": "91b0005fbc8937fa36bc1d007b10916bfc824d489769f8045f26a6d1c9e12fbc",
+    "src/overlap_digits/data/splits.py": "e272a54191a6ce84d221a3c56389a0e7e8334854376ad76d5fd2fe797cab2eb6",
+    "src/overlap_digits/labels.py": "b66444fd305c09f1eb3b605c429f9b442e6bca4f083ab7e0107399caeedd44c2",
+    "src/overlap_digits/training/__init__.py": "f88eb9e814d93be47eb51e3d2e71245a4021621850d1a382b5e87ea40bd726dd",
+    "src/overlap_digits/training/checkpoint.py": "205a6f02c6c2627b4ead4292e5d0d754478015fadff30729bc78ecd95cb2a57e",
+    "src/overlap_digits/training/data.py": "245f2987bce405d69f062e840d24ab09d7b2b2c0648821d0bb9788a4e7c73ab0",
+    "src/overlap_digits/training/diagnostics.py": "ebe7c93091d0d7d55ddaa3f58ace020c72c8f13ff896c3965609a2722594e2af",
+    "src/overlap_digits/training/engine.py": "893c8c94e39a83aa3b8106cee65f8d988e3d1196061f066d2a4f52f0ab977995",
+    "src/overlap_digits/training/runner.py": "98452b5438002c84d4d74a850f6eddbe846f0ddf8fc06c4b6254141b695b87c2",
+    "tests/run_mnist_pilot.py": "e2b9f701b7ed1eafaa6ee8f0d8344470a3aa4f0a82bdedbe6658a2f09f7f4051",
+    "tests/test_colab_acceptance.py": "86f45f2bd95ea29b0648a8ad03504199eda6734474bef24c49675416d31c71b1",
+    "tests/test_dataset.py": "9be74498fe2c701b589ea0bfdce4fadcb6d6617355c6322dab320025a3ba0578",
+    "tests/test_generator.py": "3a2634201a31710045e5dab26fdd4c9e68eded2cb8534a656b23e79f0f362b1d",
+    "tests/test_labels.py": "b6f4457ef2aa95d09196dd3d110b6819f741053fa2975e935d8f63b746077416",
+    "tests/test_mapping_checkout.py": "2ecfc9ec0afc3fb94ead4174ad19bcca791f08f1a3b24b6e910985b2660d89a1",
+    "tests/test_p04_integration.py": "4dbfd9a03339d933ea32559cb2d7fa091a840c787d51fd2098cfa4ef865ca877",
+    "tests/test_pilot_notebook.py": "51d96973bb1ecc5378dadd6f963401a3d819c388f12de2740c75e79402f55f30",
+    "tests/test_splits.py": "6d147265b72f82e16bcddd09375bc7788c52ad9dec9f4fafaef17d62034a287b",
+    "tests/test_training_checkpoint.py": "5a1502d2ab768ead3101f6d661a549c9a6072399a0b0f88a33cd3d9a589720d3",
+    "tests/test_training_engine.py": "5850a69c4de4e5afb4b56c930934fd086c2249d2f71d122436bed406abc94d9a",
+    "tests/test_training_runner.py": "e92bc2c48ce968ecde9148765d48516c4ae5398dd9225413988d42a47a71ac56"
+  },
+  "isolated_dependencies": {
+    "src/overlap_digits/models/": "30366c3ccc8cb7bfc78af3e855d5b78836f8ff6a",
+    "src/overlap_digits/losses.py": "ac8508bb4ea26e367577677cc67c0b82f63d8aa2"
+  },
+  "mapping_version": "62a73751767c026b6b163226072d9e9fa7381a13"
+}
