@@ -173,16 +173,60 @@ class PredictionTests(unittest.TestCase):
         self.assertTrue(all(r["inference_ms"] >= 0 for r in rows))
         self.assertEqual(len(calls), 6)
 
-    def test_group_frame_has_all_six_groups_and_pending_metrics(self):
+    def test_group_frame_has_all_six_groups_and_p05a_metrics(self):
         report = build_group_report(self.rows, self.manifest, run_id="mock-run", mock=True)
         self.assertEqual(report["mode"], "mock")
         self.assertEqual(report["manifest_sha256"], self.sha)
         self.assertEqual(report["N"], 6)
         self.assertEqual([g["N"] for g in report["groups"]], [1] * 6)
-        self.assertTrue(all(g["all_label_accuracy"] is None for g in report["groups"]))
+        self.assertEqual([g["all_label_accuracy"] for g in report["groups"]], [1, 0, 0, 1, 1, 1])
+        self.assertEqual([g["digit_count_accuracy"] for g in report["groups"]], [1, 1, 0, 1, 1, 1])
+        self.assertTrue(all(g["metrics_status"] == "provided" for g in report["groups"]))
+        self.assertEqual(report["metrics_provider"],
+                         "overlap_digits.metrics:all_label_accuracy,digit_count_accuracy")
         self.assertEqual(sum(g["error_count"] for g in report["groups"]), 1)
         with self.assertRaisesRegex(ValueError, "checkpoint_ref"):
             build_group_report(self.rows, self.manifest, run_id="mock-run")
+
+    def test_p05a_group_integration_hand_calculated_with_error_rows(self):
+        """Mỗi nhóm có 3 mẫu: đúng, sai cùng số chữ số, error → 1/3 và 2/3."""
+        records, rows = [], []
+        for record in self.records:
+            labels = record["labels"]
+            wrong = encode_labels([4] if len(labels) == 1 else [4, 5])
+            for suffix, prediction, status in (("correct", record["class_id"], "ok"),
+                                                ("wrong", wrong, "ok"),
+                                                ("error", None, "error")):
+                sid = record["sample_id"] + "-" + suffix
+                records.append(copy.deepcopy(record) | {"sample_id": sid})
+                rows.append(dict(run_id="mock-run", sample_id=sid,
+                                 true_class_id=record["class_id"], pred_class_id=prediction,
+                                 inference_ms=None if status == "error" else 1., status=status))
+        self.records = records
+        self.save_manifest()
+        before = copy.deepcopy(rows)
+        report = build_group_report(list(reversed(rows)), self.manifest,
+                                    run_id="mock-run", mock=True)
+        self.assertEqual(report["N"], 18)
+        for group in report["groups"]:
+            self.assertEqual(group["N"], 3)
+            self.assertEqual(group["error_count"], 1)
+            self.assertAlmostEqual(group["all_label_accuracy"], 1 / 3)
+            self.assertAlmostEqual(group["digit_count_accuracy"], 2 / 3)
+        self.assertEqual(rows, before)
+
+    def test_p05a_all_errors_stay_in_denominator(self):
+        """Nhóm toàn lỗi có N>0 và accuracy 0, không biến thành nhóm rỗng."""
+        rows = [row | dict(status="error", pred_class_id=None, inference_ms=None)
+                for row in self.rows]
+        report = build_group_report(rows, self.manifest, run_id="mock-run", mock=True)
+        self.assertEqual(report["N"], 6)
+        for group in report["groups"]:
+            self.assertEqual(group["N"], 1)
+            self.assertEqual(group["error_count"], 1)
+            self.assertEqual(group["all_label_accuracy"], 0.)
+            self.assertEqual(group["digit_count_accuracy"], 0.)
+            self.assertEqual(group["metrics_status"], "provided")
 
     def test_mock_metrics_adapter_receives_errors_without_reimplementing_metrics(self):
         calls = []
