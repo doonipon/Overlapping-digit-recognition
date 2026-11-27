@@ -36,6 +36,65 @@ Lưu seed, config, phiên bản môi trường, commit, manifest hash, thiết b
 
 Không cam kết accuracy tùy ý trước pilot. Báo cáo cả kết quả thấp và lỗi còn tồn tại. Nếu sửa bug sau test, ghi nguyên nhân và chạy lại đánh giá chịu ảnh hưởng.
 
+### Khung Prediction CSV/report P05-B
+
+`overlap_digits.predictions` giữ nguyên sáu cột Prediction CSV v1 đã khóa ở
+[P01_ACCEPTANCE.md](P01_ACCEPTANCE.md). Không thêm diagnostics hoặc scores vào CSV.
+
+- `load_evaluation_manifest(path, expected_sha256=..., dataset_version=..., split=...)`
+  đối chiếu hash **bytes chính xác** với hash đã khóa từ run/config/checkpoint, kiểm tra
+  phiên bản, split, schema, nhãn và sample_id duy nhất. Không lấy hash file vừa đọc
+  rồi coi đó là bằng chứng tập test đã khóa từ trước. Mặc định chỉ nhận `verified`;
+  `allow_pending=True` chỉ phục vụ smoke/mock có ghi rõ, không nghiệm thu dữ liệu.
+- `collect_predictions(manifest, run_id=..., predict_one=...)`: adapter chỉ nhận
+  `(sample_id, image_path)` và trả Python `int` class ID 0–64. Adapter bên ngoài chịu
+  trách nhiệm load ảnh/tái tạo synthetic nếu image_path=null, preprocessing, checkpoint
+  và mapping đúng run; không truyền nhãn thật vào inference. Chưa có checkpoint thật
+  thì dùng adapter mock ghi rõ trong report. Không có mock mặc định trong code sản phẩm.
+- Callback lỗi hoặc trả class ID sai vẫn tạo dòng `status=error`, dự đoán null;
+  diagnostics riêng chỉ chứa sample_id và exception type. `inference_ms` là wall time
+  callback, gồm load/preprocessing nếu callback thực hiện chúng; không gọi đây là
+  benchmark riêng model. Adapter GPU phải tự đồng bộ trước khi trả kết quả.
+- `write_prediction_csv` và `read_prediction_csv` kiểm tra đúng header, run_id,
+  nhãn thật và **đúng tập sample_id** của manifest: không thiếu, thừa, trùng hoặc bỏ
+  dòng error. Writer không ghi đè file cũ. Xuất một run mỗi CSV; join theo sample_id,
+  không dựa vào thứ tự dòng. Các phiên bản dataset khác nhau không trộn vào một run.
+- `build_group_report` trong `overlap_digits.prediction_report` tạo đủ sáu nhóm
+  synthetic/real × single/double_diff/double_same, ghi N và error_count. Chưa có
+  adapter P05-A: hai accuracy để null, `metrics_status=pending_p05a`; N=0 để null
+  với trạng thái empty. Không coi null là 0% hoặc PASS.
+- Khi P05-A khả dụng, truyền `metrics_fn(rows)` cùng tên/phiên bản `metrics_provider`.
+  Đây là **giao diện adapter P05-B**, chưa phải API được xác nhận của P05-A. Adapter
+  chuyển API của Thảo sang dict `N,all_label_accuracy,digit_count_accuracy`; nhận đủ
+  dòng, kể cả error. N phải bằng số dòng; error tính sai cho cả hai metric. Validator
+  từ chối accuracy vượt tỷ lệ các dòng không lỗi xử lý trong nhóm. P05-B
+  không tự triển khai công thức metrics thay P05-A. Cần kiểm thử tích hợp adapter thật
+  bằng ví dụ tính tay trước khi nghiệm thu; kiểm tra N không thay thế việc này.
+- Report ghi run_id, manifest_sha256, dataset_version, split, checkpoint_ref, provider
+  và mode. Mock bắt buộc gọi `mock=True`; report thực yêu cầu checkpoint_ref và nhãn
+  verified. Checkpoint_ref là tham chiếu provenance, **không có nghĩa checkpoint đã
+  được tải/kiểm chứng**; khung này không thay checkpoint loader của P04/P06.
+- `select_errors` chọn tối đa 20 lỗi mặc định theo **sample_id tăng dần kiểu chuỗi**,
+  kể cả processing errors, không lựa ảnh theo kết quả có lợi. Có total_errors và
+  quy tắc chọn; `limit` phải được ghi khi thay đổi. `export_error_images` chép nguyên
+  ảnh và tạo index.json có nhãn thật/dự đoán, domain, nhóm và overlap_bin. Ảnh thiếu
+  hoặc không đọc được vẫn giữ record unavailable; không giả tạo ảnh thay thế.
+  Output dùng thư mục mới, không ghi đè. Synthetic không có PNG cần adapter tái tạo
+  riêng trước khi bàn giao ảnh lỗi; chưa có adapter này trong khung CSV/report.
+
+Chạy tests từ root repository trong PowerShell (môi trường đã có NumPy/Pillow/PyTorch):
+
+```powershell
+$env:PYTHONPATH = 'src'
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_predictions.py -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Fixtures trong `tests/test_predictions.py` đều là **MOCK**, bao gồm ảnh xám kiểm thử
+và bảng metrics tính tay. Không phải bằng chứng train, checkpoint hoặc accuracy thật.
+Khung không chọn checkpoint/config theo test. Vẫn cần checkpoint P04, metrics P05-A,
+tập synthetic/real đã khóa và phân tích ảnh lỗi của các thành viên để nghiệm thu P05-B.
+
 Ảnh hoặc mask tách riêng không thuộc đầu ra của mô hình chính, nên không tính IoU/SSIM cho bản này. Nếu phạm vi đổi sang phân tách ảnh, cần thu thập nhãn ảnh/mask chuẩn và chốt metric riêng trước khi triển khai. Các phép so sánh phương pháp được hoãn.
 
 ## 4. Điều kiện hoàn thành
