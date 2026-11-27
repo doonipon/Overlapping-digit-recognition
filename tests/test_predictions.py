@@ -2,6 +2,7 @@
 
 import copy
 import csv
+from fractions import Fraction
 import hashlib
 import json
 from pathlib import Path
@@ -73,6 +74,28 @@ class PredictionTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             write_prediction_csv(path, self.rows, self.manifest, run_id="mock-run")
         self.assertEqual(before, path.read_bytes())
+
+    def test_csv_roundtrip_normalizes_fraction_timing(self):
+        """Timing Real hợp lệ phải xuất dạng số reader đọc được, kể cả dòng lỗi."""
+        self.rows[0]["inference_ms"] = Fraction(1, 2)
+        self.rows[2]["inference_ms"] = Fraction(1, 3)
+        before = copy.deepcopy(self.rows)
+        path = self.root / "fraction.csv"
+        self.assertEqual(write_prediction_csv(path, self.rows, self.manifest,
+                                              run_id="mock-run"), 6)
+        actual = read_prediction_csv(path, self.manifest, run_id="mock-run")
+        expected = [row | {"inference_ms": float(row["inference_ms"])
+                           if row["inference_ms"] is not None else None}
+                    for row in self.rows]
+        self.assertEqual(actual, expected)
+        self.assertEqual(actual[0]["inference_ms"], 0.5)
+        self.assertEqual(actual[2]["status"], "error")
+        self.assertIsNone(actual[2]["pred_class_id"])
+        self.assertEqual(self.rows, before)
+        with path.open(newline="", encoding="utf-8") as handle:
+            raw = list(csv.DictReader(handle))
+        self.assertEqual(raw[0]["inference_ms"], "0.5")
+        self.assertNotIn("/", raw[2]["inference_ms"])
 
     def test_coverage_true_labels_and_run_validation(self):
         for rows in (self.rows[:-1], self.rows + [self.rows[0]],

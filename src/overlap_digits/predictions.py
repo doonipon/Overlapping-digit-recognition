@@ -117,7 +117,11 @@ def write_prediction_csv(path, rows, manifest, *, run_id):
     with Path(path).open("x", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=CSV_FIELDS)
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows(
+            row | {"inference_ms": float(row["inference_ms"])
+                   if row["inference_ms"] is not None else None}
+            for row in rows
+        )
     return len(rows)
 
 
