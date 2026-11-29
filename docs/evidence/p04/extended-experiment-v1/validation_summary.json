@@ -1,0 +1,18 @@
+{
+  "run_id": "experiment-32500-val3250-test3250-wd-es-v1",
+  "dataset_version": "p04-mnist-39000-v1",
+  "split": "val",
+  "checkpoint": "best.pt",
+  "checkpoint_sha256": "71b96182adb268eb5da52c9b8ac05494f2767a98e9efb4fe10c3a3c194c0a553",
+  "checkpoint_epoch": 5,
+  "sample_count": 3250,
+  "correct_samples": 1982,
+  "wrong_samples": 1268,
+  "correct_digit_count": 3129,
+  "all_label_accuracy": 0.6098461538461538,
+  "digit_count_accuracy": 0.9627692307692308,
+  "recorded_validation_accuracy": 0.6098461538461538,
+  "accuracy_matches_training": true,
+  "analysis_seconds": 2.9632008170001427,
+  "test_samples_used": 0
+}
