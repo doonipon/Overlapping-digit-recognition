@@ -2,6 +2,7 @@
 
 import copy
 import csv
+from enum import StrEnum
 from fractions import Fraction
 import hashlib
 import json
@@ -214,6 +215,45 @@ class PredictionTests(unittest.TestCase):
             self.assertAlmostEqual(group["all_label_accuracy"], 1 / 3)
             self.assertAlmostEqual(group["digit_count_accuracy"], 2 / 3)
         self.assertEqual(rows, before)
+
+    def test_p05a_strenum_statuses_match_literal_strings_without_mutation(self):
+        """StrEnum ok/error đã validate cho kết quả giống str, không sửa input."""
+        class Status(StrEnum):
+            OK = "ok"
+            ERROR = "error"
+
+        expected = build_group_report(self.rows, self.manifest, run_id="mock-run", mock=True)
+        rows = [row | {"status": Status(row["status"])} for row in self.rows]
+        before = copy.deepcopy(rows)
+        self.validate(rows)
+        actual = build_group_report(rows, self.manifest, run_id="mock-run", mock=True)
+        self.assertEqual(actual, expected)
+        self.assertEqual(actual["N"], 6)
+        self.assertEqual([g["N"] for g in actual["groups"]], [1] * 6)
+        self.assertEqual([g["error_count"] for g in actual["groups"]], [0, 0, 1, 0, 0, 0])
+        self.assertEqual([g["all_label_accuracy"] for g in actual["groups"]], [1, 0, 0, 1, 1, 1])
+        self.assertEqual([g["digit_count_accuracy"] for g in actual["groups"]], [1, 1, 0, 1, 1, 1])
+        self.assertEqual(rows, before)
+        for row, original in zip(rows, before):
+            self.assertIs(row["status"], original["status"])
+            self.assertIs(type(row["status"]), Status)
+
+        errors = [row | dict(status=Status.ERROR, pred_class_id=None, inference_ms=None)
+                  for row in rows]
+        before_errors = copy.deepcopy(errors)
+        literal_errors = [row | {"status": "error"} for row in errors]
+        error_report = build_group_report(errors, self.manifest, run_id="mock-run", mock=True)
+        self.assertEqual(error_report, build_group_report(
+            literal_errors, self.manifest, run_id="mock-run", mock=True))
+        self.assertEqual(error_report["N"], 6)
+        for group in error_report["groups"]:
+            self.assertEqual(group["N"], 1)
+            self.assertEqual(group["error_count"], 1)
+            self.assertEqual(group["all_label_accuracy"], 0.)
+            self.assertEqual(group["digit_count_accuracy"], 0.)
+            self.assertEqual(group["metrics_status"], "provided")
+        self.assertEqual(errors, before_errors)
+        self.assertTrue(all(row["status"] is Status.ERROR for row in errors))
 
     def test_p05a_all_errors_stay_in_denominator(self):
         """Nhóm toàn lỗi có N>0 và accuracy 0, không biến thành nhóm rỗng."""

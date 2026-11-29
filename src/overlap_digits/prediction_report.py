@@ -27,7 +27,8 @@ def p05a_metrics(rows):
     """Chuyển đủ dòng, kể cả error, sang giao diện metrics P05-A đã merge."""
     true_ids = [row["true_class_id"] for row in rows]
     pred_ids = [row["pred_class_id"] for row in rows]
-    statuses = [row["status"] for row in rows]
+    # P05-B đã validate giá trị; dùng str thuần cho hợp đồng kiểu chặt của P05-A.
+    statuses = ["ok" if row["status"] == "ok" else "error" for row in rows]
     return dict(N=len(rows),
                 all_label_accuracy=all_label_accuracy(true_ids, pred_ids, statuses),
                 digit_count_accuracy=digit_count_accuracy(true_ids, pred_ids, statuses))
