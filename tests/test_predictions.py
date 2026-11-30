@@ -2,7 +2,7 @@
 
 import copy
 import csv
-from enum import StrEnum
+from enum import Enum
 from fractions import Fraction
 import hashlib
 import json
@@ -217,11 +217,24 @@ class PredictionTests(unittest.TestCase):
         self.assertEqual(rows, before)
 
     def test_p05a_strenum_statuses_match_literal_strings_without_mutation(self):
-        """StrEnum ok/error đã validate cho kết quả giống str, không sửa input."""
+        """Kiểm thử StrEnum thật khi Python cung cấp kiểu này (3.11+)."""
+        try:
+            from enum import StrEnum
+        except ImportError:
+            self.skipTest("enum.StrEnum requires Python 3.11+")
         class Status(StrEnum):
             OK = "ok"
             ERROR = "error"
+        self.assert_status_report_matches_literals(Status)
 
+    def test_p05a_string_enum_statuses_match_literal_strings_without_mutation(self):
+        """Enum kế thừa str giữ regression hoạt động trên Python 3.10+."""
+        class Status(str, Enum):
+            OK = "ok"
+            ERROR = "error"
+        self.assert_status_report_matches_literals(Status)
+
+    def assert_status_report_matches_literals(self, Status):
         expected = build_group_report(self.rows, self.manifest, run_id="mock-run", mock=True)
         rows = [row | {"status": Status(row["status"])} for row in self.rows]
         before = copy.deepcopy(rows)
