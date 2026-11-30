@@ -111,11 +111,11 @@ def _read_metadata(path, root):
                     difficulty = row["difficulty"]
                     is_double = labels is not None and len(labels) == 2
                     if difficulty and not is_double:
-                        raise ValueError(f"{sid}: difficulty ch? ?p d?ng cho ?nh ??i")
+                        raise ValueError(f"{sid}: difficulty chỉ áp dụng cho ảnh đôi")
                     if difficulty and difficulty not in DIFFICULTIES:
-                        raise ValueError(f"{sid}: difficulty ph?i l? none, low, medium ho?c high")
+                        raise ValueError(f"{sid}: difficulty phải là none, low, medium hoặc high")
                     if status == "verified" and is_double and not difficulty:
-                        raise ValueError(f"{sid}: ?nh ??i verified thi?u difficulty")
+                        raise ValueError(f"{sid}: ảnh đôi verified thiếu difficulty")
                     if row["image_path"]:
                         relative = PurePosixPath(row["image_path"])
                         if relative.stem != sid:

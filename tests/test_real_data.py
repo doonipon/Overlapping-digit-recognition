@@ -317,7 +317,7 @@ class RealDataTests(unittest.TestCase):
         self.assertEqual(json.loads(lock.read_bytes())["selected_config"], "smaller")
 
     def test_difficulty_validation(self):
-        """Ki?m tra ?? kh? c?a ?nh ??n, ?nh ??i v? c?c tr?ng th?i ch?a x?c minh."""
+        """Kiểm tra độ khó của ảnh đơn, ảnh đôi và các trạng thái chưa xác minh."""
         cases = (
             ("verified", "3", "", True),
             ("verified", "3", "low", False),
