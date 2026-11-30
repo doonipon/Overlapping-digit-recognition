@@ -1,0 +1,2 @@
+# Dependency UI tùy chọn; không cần model/checkpoint để chạy MOCK.
+gradio==6.32.0

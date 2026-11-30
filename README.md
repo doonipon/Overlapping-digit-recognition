@@ -12,6 +12,9 @@
 
 ## Tài liệu
 
+Web demo local P06-C: [hướng dẫn chạy Gradio](docs/WEB_DEMO.md).
+Bản đầu dùng **MOCK được đánh dấu rõ**, chưa tích hợp inference/checkpoint thật.
+
 Vào [mục lục tài liệu](docs/README.md), sau đó đọc [kế hoạch và phân công hiện hành](docs/PLAN.md), [kiến trúc](docs/ARCHITECTURE.md), [dữ liệu](docs/DATA.md) và [đánh giá](docs/EVALUATION.md).
 
 Các kết quả [khảo sát dữ liệu](docs/research/DATA_SURVEY.md) và [khảo sát hướng giải](docs/research/SOLUTION_SURVEY.md) được giữ để tra cứu. [Phân công ban đầu](docs/archive/INITIAL_TASKS.md) và [câu hỏi nghiên cứu ban đầu](docs/archive/INITIAL_RESEARCH.md) là tài liệu lưu trữ, không phải kế hoạch hiện hành.
