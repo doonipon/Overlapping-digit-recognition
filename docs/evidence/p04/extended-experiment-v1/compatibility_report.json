@@ -1,0 +1,45 @@
+{
+  "P05_loader": "PASS",
+  "P05_prediction_csv_roundtrip": "PASS (timing column is a fixture; model runtime recorded separately)",
+  "model_validation": "PASS",
+  "samples": 3250,
+  "matches": 3250,
+  "differences": [],
+  "local_all_label_accuracy": 0.6098461538461538,
+  "device": "cpu",
+  "precision": "float32",
+  "batch_size": 8,
+  "threads": 2,
+  "seconds": 33.78390419995412,
+  "scores_numeric_comparison": "NOT VERIFIED: original CSV has class IDs, no scores",
+  "P06_tensor_shape": "[N,1,36,36] structural match",
+  "P06_preprocessing_metadata": "DIFFERENT: p04-png-v1 vs PR #28 real preprocessing; strict loader requires identical metadata",
+  "P06_end_to_end": "NOT RUN",
+  "test_inference": "NOT RUN",
+  "retrain": "NOT RUN",
+  "P06_strict_real_preprocessing": {
+    "status": "FAIL expected incompatibility",
+    "error": "Checkpoint không khớp preprocessing; từ chối inference để tránh sai mapping/đầu vào",
+    "expected": {
+      "canvas_size": 36,
+      "content_size": 28,
+      "foreground_threshold": 0.08,
+      "invert": "auto"
+    },
+    "actual": {
+      "version": "p04-png-v1",
+      "scale": "uint8/255"
+    }
+  },
+  "P06_shape_smoke": {
+    "status": "PASS",
+    "shape": [
+      1,
+      36,
+      36
+    ],
+    "dtype": "torch.float32",
+    "source_commit": "b06c9478edefc784fedeee560cbdac003b8b80ab",
+    "source_sha256": "7615fadce2bd53b222af8c15c59df64c4172fd70ba81621d8bd6178e3444d243"
+  }
+}

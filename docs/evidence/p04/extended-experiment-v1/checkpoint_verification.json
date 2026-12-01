@@ -1,0 +1,30 @@
+{
+  "last": {
+    "sha256": "8ab62cadcfd177577a16f1c1fa3d0c34fa8128f0509fb5a79370e48f6d21937b",
+    "epoch": 9,
+    "best_epoch": 5,
+    "optimizer_slots": 5,
+    "weights_only_strict": "PASS",
+    "model_tensors": 5,
+    "config_id": "configs/p04_pilot_v1.json",
+    "preprocessing": {
+      "version": "p04-png-v1",
+      "scale": "uint8/255"
+    },
+    "metadata_matches": true
+  },
+  "best": {
+    "sha256": "71b96182adb268eb5da52c9b8ac05494f2767a98e9efb4fe10c3a3c194c0a553",
+    "epoch": 5,
+    "best_epoch": 5,
+    "optimizer_slots": 5,
+    "weights_only_strict": "PASS",
+    "model_tensors": 5,
+    "config_id": "configs/p04_pilot_v1.json",
+    "preprocessing": {
+      "version": "p04-png-v1",
+      "scale": "uint8/255"
+    },
+    "metadata_matches": true
+  }
+}

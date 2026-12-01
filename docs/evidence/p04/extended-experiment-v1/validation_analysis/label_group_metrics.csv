@@ -1,0 +1,4 @@
+label_group,samples,correct,count_correct,all_label_accuracy,digit_count_accuracy,errors,wrong_digit_count,wrong_digit_identity
+single,500,444,468,0.888,0.936,56,32,24
+different,2250,1205,2187,0.5355555555555556,0.972,1045,63,982
+repeated,500,333,474,0.666,0.948,167,26,141

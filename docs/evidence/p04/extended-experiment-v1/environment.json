@@ -1,0 +1,12 @@
+{
+  "python": "3.13.16",
+  "pytorch": "2.14.1+cu130",
+  "numpy": "2.4.6",
+  "pillow": "11.3.0",
+  "matplotlib": "3.10.0",
+  "device": "cuda",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cuda": "13.0",
+  "cpu_count": 2,
+  "gpu": "Tesla T4"
+}

@@ -1,0 +1,43 @@
+{
+  "original_config_sha256": "2b030b70e8b44f5b843f8b84a8dd8492aab166d6c2e8af83d4644ba5822691f5",
+  "embedded_id": "configs/p04_pilot_v1.json",
+  "publication_id": "p04-extended-experiment-v1/E0",
+  "changes": [
+    {
+      "field": "/data/train_manifest",
+      "pilot": null,
+      "e0": "train.jsonl"
+    },
+    {
+      "field": "/data/val_manifest",
+      "pilot": null,
+      "e0": "val.jsonl"
+    },
+    {
+      "field": "/training_pilot/device",
+      "pilot": "cpu",
+      "e0": "cuda"
+    },
+    {
+      "field": "/training_pilot/early_stopping",
+      "pilot": null,
+      "e0": {
+        "enabled": true,
+        "patience": 4,
+        "monitor": "val_all_label_accuracy",
+        "mode": "max",
+        "min_delta": 0.0
+      }
+    },
+    {
+      "field": "/training_pilot/epochs",
+      "pilot": 5,
+      "e0": 20
+    },
+    {
+      "field": "/training_pilot/optimizer/weight_decay",
+      "pilot": null,
+      "e0": 1e-05
+    }
+  ]
+}
