@@ -1,0 +1,40 @@
+{
+  "status": "PARTIAL",
+  "date": "2026-12-01",
+  "branch": "feat/p06b-inference",
+  "head": "2426fb4334c246cf90cdb5846fc57e23fa9fb048",
+  "origin_main": "4e228cbf6f15b9801a06a353d9627a555728fb45",
+  "p06a_head": "b45dd19c3c4b9058b4b3acc86acb5d486aef73d1",
+  "p06a_merged": false,
+  "tests": {
+    "baseline": [
+      17,
+      8,
+      187
+    ],
+    "after": [
+      26,
+      8,
+      196
+    ],
+    "official_p06a": [
+      31,
+      15
+    ],
+    "final_failures": 0,
+    "final_errors": 0,
+    "final_skips": 0,
+    "final_exit_codes": 0,
+    "combined_harness_initial_failure": "45/46: subprocess import path, resolved by running original tests from pinned worktree"
+  },
+  "shape_compatibility": "PASS",
+  "range_compatibility": "PASS",
+  "semantic_compatibility": "BLOCKED: strict loader rejects real-v2 metadata",
+  "checkpoint": "E0 best epoch5 diagnostic only; no official selection",
+  "checkpoint_sha256": "71b96182adb268eb5da52c9b8ac05494f2767a98e9efb4fe10c3a3c194c0a553",
+  "real_v2_json_original_bytes": "NOT VERIFIED",
+  "real_test_access": 0,
+  "raw_image_inference": "NOT RUN",
+  "historical_evidence_preserved": true,
+  "github_writes": false
+}

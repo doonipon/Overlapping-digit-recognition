@@ -1,0 +1,68 @@
+{
+  "status": "PARTIAL",
+  "adapter": "PASS",
+  "regression": {
+    "tests": 212,
+    "pass": 212,
+    "fail": 0,
+    "errors": 0,
+    "skip": 0,
+    "exit_code": 0
+  },
+  "new_adapter_unit_tests": {
+    "tests": 16,
+    "pass": 16,
+    "exit_code": 0
+  },
+  "technical_integration": {
+    "status": "PASS",
+    "real_E0_checkpoint": true,
+    "official_P06A": true,
+    "MOCK_input_types": 6,
+    "expected_error_cases": 4,
+    "exit_code": 0
+  },
+  "real_dev_smoke": {
+    "status": "BLOCKED",
+    "samples": 0,
+    "reason": "No local approved real-dev manifest/split lock and corresponding images found. AnhChuVietTay is not established as real-dev; no substitution."
+  },
+  "checkpoint_sha256": "71b96182adb268eb5da52c9b8ac05494f2767a98e9efb4fe10c3a3c194c0a553",
+  "checkpoint_unchanged": true,
+  "global_config": {
+    "canvas_size": 36,
+    "content_size": 28,
+    "foreground_threshold": 0.08,
+    "invert": "auto",
+    "background_method": "global",
+    "background_noise_floor": 0.025
+  },
+  "p06a_source_git_blob_sha256": "1edcade0fd1ece2f91a61644b56f353f462f42e63d9c15e94d1e656501ad0214",
+  "global_original_JSON_hash": "NOT VERIFIED: original released JSON bytes not available",
+  "branch": "feat/p06b-inference",
+  "head": "2426fb4334c246cf90cdb5846fc57e23fa9fb048",
+  "tracked_diff": [],
+  "staged_diff": [],
+  "baseline_files_modified": [
+    "docs/P06C_INFERENCE_HANDOFF.md",
+    "docs/P06_INFERENCE.md",
+    "src/overlap_digits/inference.py"
+  ],
+  "baseline_files_deleted": [],
+  "baseline_evidence_unchanged": true,
+  "base_predict_py_and_existing_tests_unchanged": true,
+  "source_P04_unchanged": true,
+  "source_P06A_unchanged": true,
+  "API_prediction_keys_unchanged": true,
+  "default_base_session_and_CLI_blocker_preserved": true,
+  "P06A_dependency": "Not in P06-B checkout; official module loaded via process-only path extension for integration tests",
+  "python": "3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.13.0+cpu",
+  "numpy": "2.5.4",
+  "integration_seconds": 1.2215504000050714,
+  "real_test_access": 0,
+  "training": false,
+  "commit": false,
+  "push": false,
+  "merge": false
+}

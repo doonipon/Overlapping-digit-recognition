@@ -1,0 +1,78 @@
+{
+  "status": "PARTIAL",
+  "date": "2026-11-27",
+  "timezone": "Asia/Saigon",
+  "branch": "feat/p06b-inference",
+  "base_sha": "2426fb4334c246cf90cdb5846fc57e23fa9fb048",
+  "committed": false,
+  "staged": false,
+  "p06a": {
+    "pr": 28,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head_sha": "b06c9478edefc784fedeee560cbdac003b8b80ab",
+    "integration": "PENDING: real-dev preprocessing not locked; P04 uint8/255 metadata kept intact"
+  },
+  "tests": [
+    {
+      "pattern": "test_inference.py",
+      "run": 17,
+      "passed": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "exit_code": 0
+    },
+    {
+      "pattern": "test_training_checkpoint.py",
+      "run": 8,
+      "passed": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    {
+      "pattern": "test_*.py",
+      "attempt": 1,
+      "run": 187,
+      "failures": 0,
+      "errors": 3,
+      "skipped": 1,
+      "exit_code": 1,
+      "issue": "WinError32 during cleanup of old mapping-checkout tests"
+    },
+    {
+      "pattern": "test_*.py",
+      "attempt": 2,
+      "run": 187,
+      "passed": 186,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "exit_code": 0,
+      "change": "Fresh OS temp directory only; no source/test changes"
+    }
+  ],
+  "cli_process_checks": {
+    "total": 3,
+    "expected_exit_codes": [
+      0,
+      2,
+      2
+    ],
+    "all_matched": true,
+    "tracebacks": false
+  },
+  "trained_checkpoint_integration": "SKIP: P06B_CHECKPOINT not supplied",
+  "real_image_end_to_end": "PENDING",
+  "accuracy_claim": false,
+  "evidence_kinds": [
+    "controlled mock model",
+    "untrained checkpoint fixtures",
+    "real CapsNet architecture with untrained weights",
+    "published checkpoint metadata JSON (not binary)"
+  ],
+  "log_directory": "P06B_evidence (outside Git, sibling of workspace)"
+}
