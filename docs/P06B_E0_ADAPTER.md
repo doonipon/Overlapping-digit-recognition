@@ -1,3 +1,36 @@
+## CLI ảnh raw — bổ sung theo review PR #39 (01/12/2026)
+
+CLI real-image gọi lại factory E0 và predict_request. API P06-C, adapter và loader P04 không đổi. Những đoạn BLOCKED phía dưới là baseline lịch sử trước bổ sung CLI, không phải hướng dẫn hiện hành.
+
+### Chạy từ đầu trên Windows PowerShell
+
+Dùng checkout tích hợp có P06-A chính thức trên main và các file P06-B mới. Branch P06-B trên base cũ chưa tự có P06-A. Không dùng hai PYTHONPATH để giả lập package đã tích hợp; lượt kiểm chứng dùng clone cách ly có fingerprint riêng.
+
+```powershell
+Set-Location "C:/demo/p06b-integrated"
+python -m venv .venv
+./.venv/Scripts/python.exe -m pip install torch numpy pillow
+$env:PYTHONPATH = "src"
+$env:OMP_NUM_THREADS = "2"
+$env:MKL_NUM_THREADS = "2"
+./.venv/Scripts/python.exe -B -m overlap_digits.predict --input-mode real-image --image "C:/demo-data/qa/qa_01.png" --checkpoint "C:/checkpoints/best.pt" --real-config "C:/demo-data/locked-preprocessing-real-v2.json"
+```
+
+Đây là đường dẫn ví dụ. Dùng ảnh được cấp phép, best.pt E0 tin cậy và JSON global nguyên bản từ bàn giao; CLI không tải file hay tự tạo config. Không copy data/checkpoint vào Git. Có thể dùng môi trường Python hiện có thay vì tạo .venv mới.
+
+--real-config bắt buộc cho real-image. CLI kiểm SHA-256 bytes JSON cố định 08e87cb3f00d3b2694dc888c079bc372f60115986d156dbd4a370dd30a0f9430, sau đó adapter kiểm giá trị global. Đổi whitespace JSON cũng đổi hash; dùng đúng file đã phát hành. --config vẫn dành riêng cho checkpoint config nhánh p04-png.
+
+Checkpoint E0 được khóa SHA-256 71b96182adb268eb5da52c9b8ac05494f2767a98e9efb4fe10c3a3c194c0a553. Không sửa metadata/weights hoặc strict validation.
+
+stdout thành công là object JSON gồm class_id, labels, scores (65 số), capsule_score, run_id và input_mode=real-image. Ví dụ schema minh họa (không phải prediction mới):
+`{"class_id":3,"labels":[3],"scores":"<65 số thực>","capsule_score":0.5,"run_id":"<run E0>","input_mode":"real-image"}`.
+
+Nhãn giữ số lặp. Điểm capsule dùng xếp hạng, không phải xác suất/confidence đã hiệu chuẩn. Ảnh từ ba chữ số trở lên ngoài phạm vi, chưa có cơ chế tự phát hiện/từ chối.
+
+Ảnh/checkpoint/config thiếu hoặc sai, ảnh trống/hỏng, thiếu P06-A và lỗi preprocessing/inference trả exit2, thông báo tiếng Việt trên stderr, stdout không có prediction thành công. Thiếu tham số bắt buộc do argparse cũng exit2.
+
+Luồng p04-png giữ cách nạp/đọc/scale cũ. Không truyền --real-config vào p04-png. Các số 40%/71% từ smoke lịch sử chỉ mô tả real-dev, không phải accuracy nghiệm thu. Evidence CLI bổ sung được ghi riêng.
+
 > **Final pre-UP 01/12/2026:** main41d7f22 tích hợp P06-B PASS262/262 regression mới; smoke100/100,0 lỗi,exit0,2.753 giây; IDs100/100 khớp lượt trước. Xem evidence pre-up-20261201 và output/pre-up-20261201-01/. Không coi40%/71% là accuracy nghiệm thu.
 
 # P06-B — adapter E0 thử nghiệm, 01/12/2026
