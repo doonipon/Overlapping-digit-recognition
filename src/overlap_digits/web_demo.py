@@ -9,6 +9,7 @@ from PIL import Image
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 MAX_PREVIEW_PIXELS = 16_000_000
+DEMO_CSS = Path(__file__).with_name("web_demo.css").read_text(encoding="utf-8")
 MOCK_NOTICE = "MOCK — KẾT QUẢ GIẢ, không phải nhận dạng từ ảnh hoặc checkpoint."
 SCOPE_NOTICE = (
     "Chỉ nhận dạng một hoặc hai chữ số; cặp không xét thứ tự và giữ số lặp. "
@@ -89,34 +90,94 @@ def build_demo(adapter=None):
     import gradio as gr
 
     controller = DemoController(MockAdapter() if adapter is None else adapter)
-    with gr.Blocks(title="Overlap Digits — Demo local", analytics_enabled=False) as demo:
-        gr.Markdown("# Nhận dạng chữ số viết tay\n" + SCOPE_NOTICE)
+    with gr.Blocks(title="Overlap Digits — Demo local", analytics_enabled=False, fill_width=True) as demo:
+        gr.HTML(
+            '<div class="hero"><div class="eyebrow">OVERLAP DIGITS / LOCAL DEMO</div>'
+            '<h1>Nhận dạng <span>chữ số viết tay</span></h1>'
+            '<p>Một ảnh đầu vào. Một hoặc hai chữ số. Khám phá giao diện demo.</p></div>'
+        )
         gr.Markdown("**" + (MOCK_NOTICE if controller.adapter.is_mock
-                             else "Adapter P06-B trên CPU; cần evidence tích hợp riêng.") + "**")
-        with gr.Row():
-            with gr.Column():
+                             else "Adapter P06-B trên CPU; cần evidence tích hợp riêng.") + "**",
+                    elem_id="mode-notice")
+        with gr.Row(elem_id="demo-columns"):
+            with gr.Column(elem_id="input-card", elem_classes=["demo-card"], min_width=300):
+                gr.Markdown("### 01 · Ảnh đầu vào\nUpload ảnh để xem trước", elem_classes=["card-heading"])
                 upload = gr.File(label="Upload ảnh (tối đa 10 MiB)",
-                                 file_types=["image"], type="filepath")
-                submit = gr.Button("Dự đoán", variant="primary")
-                clear = gr.Button("Xóa ảnh và kết quả")
-            with gr.Column():
-                preview = gr.Image(label="Ảnh đầu vào — chỉ preview", interactive=False)
-                prediction = gr.Textbox(label="Kết quả (MOCK ở bản hiện tại)", interactive=False)
-                status = gr.Textbox(label="Trạng thái", interactive=False)
-        outputs = [preview, prediction, status]
-        upload.change(controller.preview, inputs=upload, outputs=outputs,
-                      concurrency_id="demo", concurrency_limit=1)
-        submit.click(controller.predict, inputs=upload, outputs=outputs,
-                     concurrency_id="demo", concurrency_limit=1)
-        clear.click(lambda: (None, None, "", "Đã xóa ảnh và kết quả."),
-                    outputs=[upload, *outputs], concurrency_id="demo", concurrency_limit=1)
+                                 file_types=["image"], type="filepath", elem_id="image-upload", interactive=True)
+                preview = gr.Image(label="Ảnh đầu vào — chỉ preview", interactive=False,
+                                   height=230, elem_id="image-preview")
+                submit = gr.Button("Dự đoán", variant="primary", elem_id="predict-button", interactive=False)
+                clear = gr.Button("Xóa ảnh và kết quả", elem_id="clear-button")
+            with gr.Column(elem_id="result-card", elem_classes=["demo-card"], min_width=300):
+                gr.Markdown("### 02 · Kết quả\nNhãn dự đoán sẽ được hiển thị tại đây",
+                            elem_classes=["card-heading"])
+                prediction = gr.Textbox(label="Kết quả (MOCK ở bản hiện tại)", interactive=False,
+                                        placeholder="Chưa có kết quả", lines=3, elem_id="prediction-result")
+                status = gr.Textbox(label="Trạng thái", interactive=False,
+                                    placeholder="Sẵn sàng nhận ảnh", lines=3, elem_id="demo-status")
+                gr.HTML('<div class="label-guide"><span>01 / Đơn</span><b>[3]</b>'
+                        '<span>02 / Đôi khác nhãn</span><b>[3, 8]</b>'
+                        '<span>02 / Đôi cùng nhãn</span><b>[3, 3]</b></div>')
+                gr.Markdown(SCOPE_NOTICE, elem_id="scope-notice")
+        gr.Markdown("P06-C · Python + Gradio · Chạy local · Không có confidence hoặc inference thật ở chế độ MOCK",
+                    elem_id="demo-footer")
+        outputs = [upload, submit, clear, preview, prediction, status]
+
+        def preview_ready(image_path):
+            image, result, message = controller.preview(image_path)
+            return (gr.update(interactive=True), gr.update(interactive=image is not None),
+                    gr.update(interactive=True), image, result, message)
+
+        def predict_ready(image_path):
+            image, result, message = controller.predict(image_path)
+            # Cho phép thử lại lỗi adapter, nhưng không bật predict cho file hỏng.
+            ready = image is not None or controller._read_preview(image_path)[0] is not None
+            return (gr.update(interactive=True), gr.update(interactive=ready),
+                    gr.update(interactive=True), image, result, message)
+
+        # Khóa ở frontend, không đợi lượt chạy trong hàng đợi. Khi đang predict,
+        # không thể đổi/xóa ảnh; callback luôn ứng với ảnh đang hiển thị.
+        lock_upload = """() => [
+            {__type__: 'update', interactive: false},
+            {__type__: 'update', interactive: false},
+            {__type__: 'update', interactive: false}, null, '',
+            'Đang chuẩn bị ảnh. Vui lòng đợi trước khi dự đoán hoặc đổi ảnh.'
+        ]"""
+        lock_predict = """() => [
+            {__type__: 'update', interactive: false},
+            {__type__: 'update', interactive: false},
+            {__type__: 'update', interactive: false}, {__type__: 'update'}, '',
+            'Đang dự đoán. Vui lòng đợi trước khi đổi hoặc xóa ảnh.'
+        ]"""
+        clear_ui = """() => [
+            {__type__: 'update', value: null, interactive: true},
+            {__type__: 'update', interactive: false},
+            {__type__: 'update', interactive: true}, null, '', 'Đã xóa ảnh và kết quả.'
+        ]"""
+        upload.upload(None, outputs=outputs, js=lock_upload, queue=False).then(
+            preview_ready, inputs=upload, outputs=outputs, concurrency_id="demo",
+            concurrency_limit=1, trigger_mode="multiple")
+        submit.click(None, outputs=outputs, js=lock_predict, queue=False).then(
+            predict_ready, inputs=upload, outputs=outputs, concurrency_id="demo",
+            concurrency_limit=1, trigger_mode="multiple")
+        clear.click(None, outputs=outputs, js=clear_ui, queue=False)
+        upload.clear(None, outputs=outputs, js=clear_ui, queue=False)
     return demo
 
 
 def main():
     """Chỉ mở loopback; không tạo public share hoặc tự mở trình duyệt."""
+    import gradio as gr
+
+    theme = gr.themes.Base().set(
+        body_background_fill="#080b17", body_background_fill_dark="#080b17",
+        body_text_color="#e6e9f5", body_text_color_dark="#e6e9f5",
+        block_label_text_color="#bac2dc", block_label_text_color_dark="#bac2dc",
+        block_label_background_fill="#171e33", block_label_background_fill_dark="#171e33",
+        background_fill_primary="#111728", background_fill_primary_dark="#111728",
+    )
     build_demo().launch(server_name="127.0.0.1", share=False,
-                        inbrowser=False, max_file_size="10mb")
+                        inbrowser=False, max_file_size="10mb", css=DEMO_CSS, theme=theme)
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ from unittest.mock import Mock
 
 from PIL import Image
 
-from overlap_digits.web_demo import DemoController, MockAdapter, build_demo, MAX_UPLOAD_BYTES
+from overlap_digits.web_demo import DemoController, MockAdapter, build_demo, MAX_UPLOAD_BYTES, DEMO_CSS
 
 
 class WebDemoTests(unittest.TestCase):
@@ -104,12 +104,72 @@ class WebDemoTests(unittest.TestCase):
         try:
             config = demo.get_config_file()
             self.assertIn("MOCK", str(config))
-            self.assertEqual(len(config["dependencies"]), 3)
-            self.assertEqual(len(config["dependencies"][0]["outputs"]), 3)
-            self.assertEqual(len(config["dependencies"][1]["outputs"]), 3)
-            self.assertEqual(len(config["dependencies"][2]["outputs"]), 4)
+            ids = {component.get("props", {}).get("elem_id") for component in config["components"]}
+            self.assertTrue({"input-card", "result-card", "predict-button", "prediction-result"} <= ids)
+            dependencies = config["dependencies"]
+            self.assertEqual(len(dependencies), 6)
+            for index in (0, 2, 4, 5):
+                self.assertFalse(dependencies[index]["queue"])
+                self.assertFalse(dependencies[index]["backend_fn"])
+                self.assertIn("interactive: false", dependencies[index]["js"])
+            for index in (1, 3):
+                self.assertEqual(dependencies[index]["trigger_mode"], "multiple")
+                self.assertEqual(len(dependencies[index]["outputs"]), 6)
+            submit = next(component for component in config["components"]
+                          if component.get("props", {}).get("elem_id") == "predict-button")
+            self.assertFalse(submit["props"]["interactive"])
+            upload = next(component for component in config["components"]
+                          if component.get("props", {}).get("elem_id") == "image-upload")
+            self.assertTrue(upload["props"]["interactive"])
         finally:
             demo.close()
+
+    @unittest.skipUnless(importlib.util.find_spec("gradio"), "Install requirements-demo.txt for Gradio UI test")
+    def test_predict_a_change_b_predict_b_and_preview_readiness(self):
+        """Backend kết thúc mỗi lượt trả đồng thời ảnh, kết quả và trạng thái nút."""
+        b = self.path.with_name("B.png")
+        Image.new("L", (48, 40), 200).save(b)
+        adapter = Mock(is_mock=True)
+        adapter.predict.side_effect = lambda path: [1] if path == self.path else [2]
+        demo = build_demo(adapter)
+        try:
+            preview_ready = next(fn.fn for fn in demo.fns.values()
+                                 if fn.fn is not None and fn.fn.__name__ == "preview_ready")
+            predict_ready = next(fn.fn for fn in demo.fns.values()
+                                 if fn.fn is not None and fn.fn.__name__ == "predict_ready")
+            a_result = predict_ready(self.path)
+            self.assertIn("[1]", a_result[4])
+            b_preview = preview_ready(b)
+            self.assertEqual(b_preview[4], "")
+            self.assertEqual(b_preview[3].getpixel((0, 0)), 200)
+            self.assertTrue(b_preview[1]["interactive"])
+            b_result = predict_ready(b)
+            self.assertIn("[2]", b_result[4])
+            self.assertNotIn("[1]", b_result[4])
+            self.assertTrue(b_result[0]["interactive"])
+            self.assertTrue(b_result[1]["interactive"])
+            invalid = preview_ready(None)
+            self.assertFalse(invalid[1]["interactive"])
+            self.assertEqual(invalid[3:5], (None, ""))
+            invalid_prediction = predict_ready(None)
+            self.assertFalse(invalid_prediction[1]["interactive"])
+            corrupt = self.path.with_name("corrupt.png")
+            corrupt.write_bytes(b"invalid PNG")
+            self.assertFalse(predict_ready(corrupt)[1]["interactive"])
+            adapter.predict.side_effect = RuntimeError("mock adapter failure")
+            failed_prediction = predict_ready(b)
+            self.assertTrue(failed_prediction[0]["interactive"])
+            self.assertTrue(failed_prediction[1]["interactive"])
+            self.assertTrue(failed_prediction[2]["interactive"])
+            self.assertEqual(failed_prediction[3:5], (None, ""))
+        finally:
+            demo.close()
+
+    def test_dark_style_has_responsive_layout_and_keyboard_focus(self):
+        self.assertIn("@media (max-width: 700px)", DEMO_CSS)
+        self.assertIn("focus-visible", DEMO_CSS)
+        self.assertIn("prefers-reduced-motion", DEMO_CSS)
+        self.assertIn("linear-gradient", DEMO_CSS)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,107 @@
+/* Chỉ trình bày UI; không thay đổi ảnh hoặc pipeline dự đoán. */
+html, body { margin: 0; min-height: 100%; color-scheme: dark; }
+body {
+    background: radial-gradient(ellipse at 10% 0%, #4c267b40, transparent 60%),
+                radial-gradient(ellipse at 100% 45%, #153f7440, transparent 65%), #080b17 !important;
+    background-attachment: fixed;
+}
+gradio-app { background: transparent !important; }
+.gradio-container, .gradio-container * { box-sizing: border-box; }
+.gradio-container {
+    --body-text-color: #e6e9f5;
+    --body-text-color-subdued: #a9afca;
+    --block-background-fill: #111728;
+    --block-border-color: #303550;
+    --block-label-text-color: #bac2dc;
+    --block-label-background-fill: #171e33;
+    --input-background-fill: #0c1122;
+    --input-border-color: #303550;
+    --input-text-color: #f3f4ff;
+    --border-color-primary: #303550;
+    --background-fill-primary: #111728;
+    --background-fill-secondary: #171e33;
+    --block-shadow: none;
+    width: 96% !important;
+    max-width: none !important;
+    min-height: 100vh;
+    margin: 0 auto !important;
+    padding: 28px 12px 20px !important;
+    background: transparent !important;
+    color: #e6e9f5 !important;
+    font-family: "Segoe UI", system-ui, sans-serif !important;
+}
+.gradio-container .app { padding: 0 !important; max-width: none !important; }
+.gradio-container > .main { max-width: none !important; }
+.hero { text-align: center; padding: 0 0 16px; }
+.eyebrow { color: #a9a0f6; font-size: 14px; font-weight: 700; letter-spacing: 3px; }
+.hero h1 { color: #f2f0ff; font-size: clamp(34px, 3.4vw, 62px); line-height: 1.2; margin: 16px 0; font-weight: 800; letter-spacing: -1px; }
+.hero h1 span { background: linear-gradient(100deg, #ffaf73, #f580ba 50%, #b59cff); background-clip: text; -webkit-background-clip: text; color: transparent; }
+.hero p { color: #a9afca; font-size: 18px; line-height: 1.7; margin: 0; }
+#mode-notice {
+    border: 1px solid #ba804b66; border-radius: 13px; padding: 12px 18px;
+    background: #ac672615; margin-bottom: 14px; text-align: center;
+}
+#mode-notice p, #mode-notice strong { color: #f5c69d !important; font-size: 16px; }
+#demo-columns { gap: 24px; align-items: stretch; }
+.demo-card {
+    background: linear-gradient(150deg, #191c32e8, #0f1627f5) !important;
+    border: 1px solid #60548666 !important; border-radius: 22px !important;
+    min-width: 0 !important; flex: 1 1 0 !important;
+    padding: 24px !important; gap: 14px !important;
+    box-shadow: 0 14px 48px #00000030, 0 0 24px #8261ff0c !important;
+}
+.card-heading h3 { color: #f0edff !important; font-size: 24px !important; margin-bottom: 4px !important; }
+.card-heading p { color: #9da7c5 !important; font-size: 16px !important; }
+#image-upload { background: #0d1324 !important; border: 1px dashed #71658b !important; border-radius: 14px !important; }
+#image-upload button, #image-upload span, #image-upload .wrap { color: #bbc2db; }
+#image-preview { background: #0b1020 !important; border-radius: 14px !important; overflow: hidden; }
+#image-preview img { object-fit: contain; }
+#predict-button {
+    background: linear-gradient(100deg, #ff995f, #f16f9e 65%, #d567d4) !important;
+    color: #201221 !important; font-size: 20px !important; font-weight: 800 !important;
+    min-height: 54px; border: 0 !important; border-radius: 12px !important;
+    box-shadow: 0 5px 24px #f4709a26; transition: filter .15s, box-shadow .15s;
+}
+#predict-button:hover { filter: brightness(1.09); box-shadow: 0 5px 28px #f4709a50; }
+#clear-button { color: #bdc3db !important; background: #171d31 !important; border: 1px solid #3e405e !important; border-radius: 12px !important; }
+#prediction-result { border: 1px solid #bd81eb88 !important; border-radius: 16px !important; background: #a279f210 !important; padding: 14px !important; box-shadow: 0 0 24px #b67bfa0f; }
+#prediction-result textarea { background: transparent !important; color: #f5b8e0 !important; font-size: 28px !important; line-height: 1.5 !important; font-weight: 700 !important; border: 0 !important; }
+#prediction-result textarea::placeholder { color: #8f86ac !important; font-size: 22px; font-weight: 400; }
+#prediction-result label, #prediction-result label span { color: #c7c2e0 !important; background: transparent !important; }
+#demo-status { background: #0d1426 !important; border-radius: 13px !important; }
+#demo-status textarea { color: #c4cae2 !important; background: transparent !important; line-height: 1.6 !important; }
+.label-guide { display: grid; grid-template-columns: 1fr auto; gap: 13px; padding: 18px; border: 1px solid #313954; border-radius: 13px; background: #10182a; }
+.label-guide span { color: #aab4d1; font-size: 16px; }
+.label-guide b { color: #c7b1f5; font-family: monospace; font-size: 18px; }
+#scope-notice p { color: #a5aecb !important; font-size: 15px !important; line-height: 1.8; }
+#demo-footer { text-align: center; padding: 18px 0 0; }
+#demo-footer p { color: #8e98b8 !important; font-size: 15px !important; }
+.gradio-container button:focus-visible { outline: 2px solid #ffc895 !important; outline-offset: 3px; }
+.gradio-container textarea { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+    .gradio-container { width: 100% !important; padding: 20px 14px 16px !important; }
+    #demo-columns { flex-direction: column; gap: 16px; }
+    .demo-card { min-width: 0 !important; width: 100% !important; padding: 18px !important; flex-basis: auto !important; }
+    .hero { padding-bottom: 18px; }
+    .hero h1 { letter-spacing: -.6px; }
+    #prediction-result textarea { font-size: 19px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #predict-button { transition: none; }
+}
+
+/* Preview responsive. */
+#image-preview { height: clamp(320px, 32vh, 400px) !important; min-height: 320px !important; }
+#image-preview > div { min-height: 0; }
+.gradio-container label, .gradio-container label span { font-size: 16px !important; }
+#demo-status textarea, #clear-button { font-size: 17px !important; }
+#clear-button { min-height: 48px; }
+@media (max-width: 700px) {
+    #demo-columns > .demo-card { flex: none !important; }
+    #image-preview { height: 300px !important; min-height: 300px !important; }
+    .hero p { font-size: 16px; }
+    .eyebrow { font-size: 12px; letter-spacing: 2px; }
+    .label-guide { padding: 14px; gap: 10px; }
+}
+
+#image-upload { height: 140px !important; min-height: 140px !important; }
