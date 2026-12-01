@@ -1,4 +1,4 @@
-"""Khung báo cáo P05-B; metrics do adapter P05-A cung cấp, không tự cài lại."""
+"""Báo cáo P05-B dùng hai metrics P05-A, không tự cài lại công thức."""
 
 from copy import deepcopy
 import json
@@ -10,6 +10,7 @@ import shutil
 from PIL import Image
 
 from overlap_digits.labels import decode_class_id
+from overlap_digits.metrics import all_label_accuracy, digit_count_accuracy
 from overlap_digits.predictions import validate_predictions
 
 
@@ -22,16 +23,29 @@ def digit_group(record):
     return "single" if len(labels) == 1 else "double_same" if labels[0] == labels[1] else "double_diff"
 
 
+def p05a_metrics(rows):
+    """Chuyển đủ dòng, kể cả error, sang giao diện metrics P05-A đã merge."""
+    true_ids = [row["true_class_id"] for row in rows]
+    pred_ids = [row["pred_class_id"] for row in rows]
+    # P05-B đã validate giá trị; dùng str thuần cho hợp đồng kiểu chặt của P05-A.
+    statuses = ["ok" if row["status"] == "ok" else "error" for row in rows]
+    return dict(N=len(rows),
+                all_label_accuracy=all_label_accuracy(true_ids, pred_ids, statuses),
+                digit_count_accuracy=digit_count_accuracy(true_ids, pred_ids, statuses))
+
+
 def build_group_report(rows, manifest, *, run_id, metrics_fn=None,
                        metrics_provider=None, mock=False, checkpoint_ref=None):
     """Adapter metrics(rows) trả N và hai accuracy; phải tính error là sai.
 
-    Chưa có P05-A: trả accuracy null và trạng thái pending, không điền số giả.
-    Với nhóm N=0 cũng để null. Callback nhận bản sao đầy đủ, bao gồm error.
-    Đây là giao diện adapter P05-B, không giả định API chưa có của P05-A.
+    Mặc định dùng P05-A thật; nhóm N=0 để null và không gọi metric batch rỗng.
+    Callback tùy chọn nhận bản sao đầy đủ, bao gồm error, để kiểm thử adapter.
     """
     if type(mock) is not bool:
         raise ValueError("mock must be bool")
+    if metrics_fn is None:
+        metrics_fn = p05a_metrics
+        metrics_provider = "overlap_digits.metrics:all_label_accuracy,digit_count_accuracy"
     if metrics_fn is not None and (not callable(metrics_fn) or not isinstance(metrics_provider, str)
                                     or not metrics_provider.strip()):
         raise ValueError("metrics adapter needs a callable and provider identifier")

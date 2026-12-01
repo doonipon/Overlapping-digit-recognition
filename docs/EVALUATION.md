@@ -60,16 +60,17 @@ Không cam kết accuracy tùy ý trước pilot. Báo cáo cả kết quả th�
   dòng error. Writer không ghi đè file cũ. Xuất một run mỗi CSV; join theo sample_id,
   không dựa vào thứ tự dòng. Các phiên bản dataset khác nhau không trộn vào một run.
 - `build_group_report` trong `overlap_digits.prediction_report` tạo đủ sáu nhóm
-  synthetic/real × single/double_diff/double_same, ghi N và error_count. Chưa có
-  adapter P05-A: hai accuracy để null, `metrics_status=pending_p05a`; N=0 để null
-  với trạng thái empty. Không coi null là 0% hoặc PASS.
-- Khi P05-A khả dụng, truyền `metrics_fn(rows)` cùng tên/phiên bản `metrics_provider`.
-  Đây là **giao diện adapter P05-B**, chưa phải API được xác nhận của P05-A. Adapter
-  chuyển API của Thảo sang dict `N,all_label_accuracy,digit_count_accuracy`; nhận đủ
-  dòng, kể cả error. N phải bằng số dòng; error tính sai cho cả hai metric. Validator
-  từ chối accuracy vượt tỷ lệ các dòng không lỗi xử lý trong nhóm. P05-B
-  không tự triển khai công thức metrics thay P05-A. Cần kiểm thử tích hợp adapter thật
-  bằng ví dụ tính tay trước khi nghiệm thu; kiểm tra N không thay thế việc này.
+  synthetic/real × single/double_diff/double_same, ghi N và error_count. Mặc định
+  gọi trực tiếp `all_label_accuracy` và `digit_count_accuracy` từ P05-A qua adapter
+  `p05a_metrics`; provider được ghi trong report. Dòng error vẫn nằm trong mẫu số
+  và tính sai cho cả hai metric. Nhóm N=0 giữ accuracy null và trạng thái empty,
+  không gọi metric với batch rỗng.
+- Có thể truyền `metrics_fn(rows)` cùng tên/phiên bản `metrics_provider` để kiểm thử
+  adapter khác; callback nhận đủ dòng, kể cả error. N phải bằng số dòng; validator
+  từ chối accuracy vượt tỷ lệ các dòng không lỗi xử lý trong nhóm. P05-B không tự
+  triển khai công thức metrics thay P05-A. Tests tích hợp dùng dữ liệu MOCK tính
+  tay: mỗi nhóm có một đúng, một sai nhãn nhưng đúng số chữ số và một error,
+  nên N=3, all-label=1/3 và digit-count=2/3; nhóm toàn error cho cả hai accuracy=0.
 - Report ghi run_id, manifest_sha256, dataset_version, split, checkpoint_ref, provider
   và mode. Mock bắt buộc gọi `mock=True`; report thực yêu cầu checkpoint_ref và nhãn
   verified. Checkpoint_ref là tham chiếu provenance, **không có nghĩa checkpoint đã
@@ -91,9 +92,11 @@ $env:PYTHONPATH = 'src'
 ```
 
 Fixtures trong `tests/test_predictions.py` đều là **MOCK**, bao gồm ảnh xám kiểm thử
-và bảng metrics tính tay. Không phải bằng chứng train, checkpoint hoặc accuracy thật.
-Khung không chọn checkpoint/config theo test. Vẫn cần checkpoint P04, metrics P05-A,
-tập synthetic/real đã khóa và phân tích ảnh lỗi của các thành viên để nghiệm thu P05-B.
+và kết quả kỳ vọng tính tay; tests mặc định gọi metrics P05-A thật. Không phải
+bằng chứng train, checkpoint hoặc accuracy thật.
+Khung không chọn checkpoint/config theo test. Metrics P05-A đã tích hợp; vẫn cần
+checkpoint P04, adapter inference, tập synthetic/real đã khóa và phân tích ảnh lỗi
+của các thành viên để nghiệm thu P05-B.
 
 Ảnh hoặc mask tách riêng không thuộc đầu ra của mô hình chính, nên không tính IoU/SSIM cho bản này. Nếu phạm vi đổi sang phân tách ảnh, cần thu thập nhãn ảnh/mask chuẩn và chốt metric riêng trước khi triển khai. Các phép so sánh phương pháp được hoãn.
 
