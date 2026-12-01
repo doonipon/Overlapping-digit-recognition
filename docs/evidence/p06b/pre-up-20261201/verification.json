@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "main_sha": "41d7f22efed2e2d837be22e632d80ce160f4040d",
+  "regression": {
+    "tests": 262,
+    "pass": 262,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "exit_code": 0,
+    "seconds": 36.633,
+    "by_module": {
+      "test_capsnet": 8,
+      "test_controlled": 1,
+      "test_colab_acceptance": 5,
+      "test_dataset": 12,
+      "test_e0_adapter": 16,
+      "test_generator": 13,
+      "test_inference": 17,
+      "test_inference_adapter": 9,
+      "test_labels": 5,
+      "test_losses": 11,
+      "test_mapping_checkout": 7,
+      "test_metrics": 16,
+      "test_p04_integration": 3,
+      "test_pilot_notebook": 8,
+      "test_predictions": 21,
+      "test_preprocessing": 31,
+      "test_primary_caps": 10,
+      "test_real_data": 15,
+      "test_routing": 12,
+      "test_splits": 17,
+      "test_training_checkpoint": 8,
+      "test_training_engine": 7,
+      "test_training_overfit": 6,
+      "test_training_runner": 5
+    }
+  },
+  "integrated_smoke": {
+    "samples": 100,
+    "success": 100,
+    "errors": 0,
+    "exit_code": 0,
+    "seconds": 2.753018500006874,
+    "all_label_correct": 40,
+    "digit_count_correct": 71,
+    "prediction_ID_matches_previous_smoke": 100,
+    "TH_images_read": 0,
+    "TH_inference": 0
+  },
+  "protected_main_files": {
+    "src/overlap_digits/training/checkpoint.py": {
+      "Git_blob_sha256": "205a6f02c6c2627b4ead4292e5d0d754478015fadff30729bc78ecd95cb2a57e",
+      "tracked_unchanged": true
+    },
+    "src/overlap_digits/preprocessing.py": {
+      "Git_blob_sha256": "1edcade0fd1ece2f91a61644b56f353f462f42e63d9c15e94d1e656501ad0214",
+      "tracked_unchanged": true
+    }
+  },
+  "source_P06B_unchanged": true,
+  "P06A_dependency": "native main, no sibling import/path extension",
+  "python": "3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.13.0+cpu",
+  "historical_P06B_regression": "212 PASS inherited; separate from new262 tests",
+  "historical_smoke_seconds": 3.249935700005153,
+  "PRs": {
+    "28": {
+      "url": "https://github.com/doonipon/Overlapping-digit-recognition/pull/28",
+      "state": "closed",
+      "merged": true,
+      "head_sha": "b45dd19c3c4b9058b4b3acc86acb5d486aef73d1",
+      "merge_commit_sha": "91f39563e862e69749c1401fd7df7ad2cd02f08c"
+    },
+    "37": {
+      "url": "https://github.com/doonipon/Overlapping-digit-recognition/pull/37",
+      "state": "closed",
+      "merged": true,
+      "head_sha": "b7eb23c332a10064c1ebe61c6b3f677d3782a25e",
+      "merge_commit_sha": "41d7f22efed2e2d837be22e632d80ce160f4040d"
+    }
+  }
+}
