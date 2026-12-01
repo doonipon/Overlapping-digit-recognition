@@ -77,6 +77,7 @@ gradio-app { background: transparent !important; }
 #demo-footer { text-align: center; padding: 18px 0 0; }
 #demo-footer p { color: #8e98b8 !important; font-size: 15px !important; }
 .gradio-container button:focus-visible { outline: 2px solid #ffc895 !important; outline-offset: 3px; }
+#demo-status:focus-visible { outline: 2px solid #ffc895 !important; outline-offset: 3px; }
 .gradio-container textarea { overflow-wrap: anywhere; }
 @media (max-width: 700px) {
     .gradio-container { width: 100% !important; padding: 20px 14px 16px !important; }

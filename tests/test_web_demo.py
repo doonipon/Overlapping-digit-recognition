@@ -4,7 +4,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from PIL import Image
 
@@ -170,6 +170,33 @@ class WebDemoTests(unittest.TestCase):
         self.assertIn("focus-visible", DEMO_CSS)
         self.assertIn("prefers-reduced-motion", DEMO_CSS)
         self.assertIn("linear-gradient", DEMO_CSS)
+
+    @unittest.skipUnless(importlib.util.find_spec("gradio"), "Install requirements-demo.txt for Gradio UI test")
+    def test_loading_focus_target_keeps_prediction_lock(self):
+        """Callback giữ focus ở trạng thái; vẫn khóa cả ba thao tác như P2."""
+        demo = build_demo()
+        try:
+            dependencies = demo.get_config_file()["dependencies"]
+            for index in (0, 2):
+                script = dependencies[index]["js"]
+                self.assertIn("document.getElementById('demo-status')", script)
+                self.assertIn("region.tabIndex = 0", script)
+                self.assertIn("'role', 'status'", script)
+                self.assertIn("'aria-live', 'polite'", script)
+                self.assertIn("region.focus({preventScroll: true})", script)
+                self.assertEqual(script.count("interactive: false"), 3)
+                self.assertNotIn("preventDefault", script)
+            self.assertIn("#demo-status:focus-visible", DEMO_CSS)
+        finally:
+            demo.close()
+
+    @unittest.skipUnless(importlib.util.find_spec("gradio"), "Install requirements-demo.txt for Gradio UI test")
+    def test_launch_does_not_add_tool_footer_tab_stops(self):
+        """Footer công cụ không chen Runs vào luồng Tab của demo local."""
+        from overlap_digits.web_demo import main
+        with patch("overlap_digits.web_demo.build_demo") as build:
+            main()
+        self.assertEqual(build.return_value.launch.call_args.kwargs["footer_links"], [])
 
 
 if __name__ == "__main__":

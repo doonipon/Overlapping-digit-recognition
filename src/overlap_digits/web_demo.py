@@ -137,18 +137,29 @@ def build_demo(adapter=None):
 
         # Khóa ở frontend, không đợi lượt chạy trong hàng đợi. Khi đang predict,
         # không thể đổi/xóa ảnh; callback luôn ứng với ảnh đang hiển thị.
-        lock_upload = """() => [
+        # Giữ điểm focus đọc được khi các nút bị disabled; không khóa phím Tab.
+        focus_status = """
+            const region = document.getElementById('demo-status');
+            if (region) {
+                region.tabIndex = 0;
+                region.setAttribute('role', 'status');
+                region.setAttribute('aria-live', 'polite');
+                region.setAttribute('aria-label', 'Trạng thái demo');
+                region.focus({preventScroll: true});
+            }
+        """
+        lock_upload = "() => {" + focus_status + """return [
             {__type__: 'update', interactive: false},
             {__type__: 'update', interactive: false},
             {__type__: 'update', interactive: false}, null, '',
             'Đang chuẩn bị ảnh. Vui lòng đợi trước khi dự đoán hoặc đổi ảnh.'
-        ]"""
-        lock_predict = """() => [
+        ]; }"""
+        lock_predict = "() => {" + focus_status + """return [
             {__type__: 'update', interactive: false},
             {__type__: 'update', interactive: false},
             {__type__: 'update', interactive: false}, {__type__: 'update'}, '',
             'Đang dự đoán. Vui lòng đợi trước khi đổi hoặc xóa ảnh.'
-        ]"""
+        ]; }"""
         clear_ui = """() => [
             {__type__: 'update', value: null, interactive: true},
             {__type__: 'update', interactive: false},
@@ -177,7 +188,8 @@ def main():
         background_fill_primary="#111728", background_fill_primary_dark="#111728",
     )
     build_demo().launch(server_name="127.0.0.1", share=False,
-                        inbrowser=False, max_file_size="10mb", css=DEMO_CSS, theme=theme)
+                        inbrowser=False, max_file_size="10mb", css=DEMO_CSS, theme=theme,
+                        footer_links=[])
 
 
 if __name__ == "__main__":
