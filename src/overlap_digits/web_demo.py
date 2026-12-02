@@ -1,16 +1,23 @@
-"""UI P06-C chạy local; mặc định chỉ dùng MOCK, không thực hiện inference."""
+"""UI P06-C local: MOCK mặc định hoặc REAL CPU E0 được bật rõ ràng."""
 
+import argparse
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
 from PIL import Image
 
+from .web_demo_adapter import DemoConfigurationError, DemoPredictionError, E0GradioAdapter
+
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 MAX_PREVIEW_PIXELS = 16_000_000
 DEMO_CSS = Path(__file__).with_name("web_demo.css").read_text(encoding="utf-8")
 MOCK_NOTICE = "MOCK — KẾT QUẢ GIẢ, không phải nhận dạng từ ảnh hoặc checkpoint."
+REAL_NOTICE = (
+    "REAL CPU — E0 thử nghiệm + P06-A global. Có domain shift; "
+    "chưa nghiệm thu chất lượng nhận dạng. Điểm capsule không phải confidence."
+)
 SCOPE_NOTICE = (
     "Chỉ nhận dạng một hoặc hai chữ số; cặp không xét thứ tự và giữ số lặp. "
     "Ảnh từ ba chữ số trở lên ngoài phạm vi; không tự phát hiện/từ chối ảnh này."
@@ -18,7 +25,7 @@ SCOPE_NOTICE = (
 
 
 class PredictionAdapter(Protocol):
-    """Ranh giới UI đề xuất, chưa phải API P06-B đã chốt.
+    """Ranh giới UI; adapter REAL gọi envelope P06-B bên trong.
 
     Adapter thật phải gọi P06-B trên CPU với preprocessing/checkpoint/config
     đã kiểm chứng. Chỉ nhận đường dẫn ảnh, không nhận nhãn thật.
@@ -76,17 +83,19 @@ class DemoController:
                     or any(type(label) is not int or not 0 <= label <= 9 for label in labels)):
                 raise ValueError("Adapter must return one or two integer digits")
             labels = sorted(labels)
+        except DemoPredictionError as error:
+            return None, "", str(error)
         except Exception:
             # Biên UI: không lộ traceback/đường dẫn/credential từ adapter bên ngoài.
             return None, "", "Không thể dự đoán. Kiểm tra adapter và checkpoint/config của P06-B."
         result = str(labels)
         if self.adapter.is_mock:
             result = f"MOCK — KẾT QUẢ GIẢ: {result}"
-        return image, result, MOCK_NOTICE if self.adapter.is_mock else "Đã nhận kết quả từ adapter P06-B."
+        return image, result, MOCK_NOTICE if self.adapter.is_mock else REAL_NOTICE
 
 
 def build_demo(adapter=None):
-    """Tiêm adapter để nối P06-B sau này; CLI hiện chỉ khởi chạy MOCK."""
+    """Adapter được tạo trước khi phục vụ; không nạp checkpoint mỗi request."""
     import gradio as gr
 
     controller = DemoController(MockAdapter() if adapter is None else adapter)
@@ -97,7 +106,7 @@ def build_demo(adapter=None):
             '<p>Một ảnh đầu vào. Một hoặc hai chữ số. Khám phá giao diện demo.</p></div>'
         )
         gr.Markdown("**" + (MOCK_NOTICE if controller.adapter.is_mock
-                             else "Adapter P06-B trên CPU; cần evidence tích hợp riêng.") + "**",
+                             else REAL_NOTICE) + "**",
                     elem_id="mode-notice")
         with gr.Row(elem_id="demo-columns"):
             with gr.Column(elem_id="input-card", elem_classes=["demo-card"], min_width=300):
@@ -111,7 +120,7 @@ def build_demo(adapter=None):
             with gr.Column(elem_id="result-card", elem_classes=["demo-card"], min_width=300):
                 gr.Markdown("### 02 · Kết quả\nNhãn dự đoán sẽ được hiển thị tại đây",
                             elem_classes=["card-heading"])
-                prediction = gr.Textbox(label="Kết quả (MOCK ở bản hiện tại)", interactive=False,
+                prediction = gr.Textbox(label="Kết quả (MOCK)" if controller.adapter.is_mock else "Kết quả (REAL CPU)", interactive=False,
                                         placeholder="Chưa có kết quả", lines=3, elem_id="prediction-result")
                 status = gr.Textbox(label="Trạng thái", interactive=False,
                                     placeholder="Sẵn sàng nhận ảnh", lines=3, elem_id="demo-status")
@@ -119,7 +128,9 @@ def build_demo(adapter=None):
                         '<span>02 / Đôi khác nhãn</span><b>[3, 8]</b>'
                         '<span>02 / Đôi cùng nhãn</span><b>[3, 3]</b></div>')
                 gr.Markdown(SCOPE_NOTICE, elem_id="scope-notice")
-        gr.Markdown("P06-C · Python + Gradio · Chạy local · Không có confidence hoặc inference thật ở chế độ MOCK",
+        gr.Markdown("P06-C · Python + Gradio · Chạy local · " +
+                    ("MOCK: kết quả giả, không inference thật" if controller.adapter.is_mock
+                     else "REAL CPU: E0 thử nghiệm, không confidence đã hiệu chuẩn"),
                     elem_id="demo-footer")
         outputs = [upload, submit, clear, preview, prediction, status]
 
@@ -176,9 +187,26 @@ def build_demo(adapter=None):
     return demo
 
 
-def main():
+def main(argv=None):
     """Chỉ mở loopback; không tạo public share hoặc tự mở trình duyệt."""
     import gradio as gr
+
+    parser = argparse.ArgumentParser(description="Web demo local: MOCK hoặc REAL CPU E0 thử nghiệm.")
+    parser.add_argument("--mode", choices=("mock", "real"), default="mock")
+    parser.add_argument("--checkpoint", type=Path, help="Checkpoint E0 tin cậy, ngoài Git.")
+    parser.add_argument("--real-config", type=Path, help="JSON global P06-A nguyên bản, ngoài Git.")
+    args = parser.parse_args(argv)
+    if args.mode == "real":
+        if args.checkpoint is None or args.real_config is None:
+            parser.error("REAL cần cả --checkpoint và --real-config; không tự chuyển sang MOCK.")
+        try:
+            adapter = E0GradioAdapter.from_paths(args.checkpoint, args.real_config)
+        except DemoConfigurationError as error:
+            parser.exit(2, f"Lỗi REAL: {error}\n")
+    else:
+        if args.checkpoint is not None or args.real_config is not None:
+            parser.error("Tham số checkpoint/config chỉ dùng với --mode real.")
+        adapter = MockAdapter()
 
     theme = gr.themes.Base().set(
         body_background_fill="#080b17", body_background_fill_dark="#080b17",
@@ -187,10 +215,10 @@ def main():
         block_label_background_fill="#171e33", block_label_background_fill_dark="#171e33",
         background_fill_primary="#111728", background_fill_primary_dark="#111728",
     )
-    build_demo().launch(server_name="127.0.0.1", share=False,
+    build_demo(adapter).launch(server_name="127.0.0.1", share=False,
                         inbrowser=False, max_file_size="10mb", css=DEMO_CSS, theme=theme,
                         footer_links=[])
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

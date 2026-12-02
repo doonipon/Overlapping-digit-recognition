@@ -195,7 +195,7 @@ class WebDemoTests(unittest.TestCase):
         """Footer công cụ không chen Runs vào luồng Tab của demo local."""
         from overlap_digits.web_demo import main
         with patch("overlap_digits.web_demo.build_demo") as build:
-            main()
+            main([])
         self.assertEqual(build.return_value.launch.call_args.kwargs["footer_links"], [])
 
 
