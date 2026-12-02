@@ -1,0 +1,11 @@
+[server]
+headless = true
+maxUploadSize = 10
+enableStaticServing = false
+
+[client]
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
