@@ -1,0 +1,4 @@
+error_type,samples,percentage
+correct,1982,60.98461538461538
+wrong_digit_count,121,3.723076923076923
+wrong_digit_identity,1147,35.292307692307695

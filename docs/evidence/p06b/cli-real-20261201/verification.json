@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "head_uncommitted_base": "f7d58db8f9ec007608150b3b4e1f14309db518f1",
+  "integrated_main": "41d7f22efed2e2d837be22e632d80ce160f4040d",
+  "new_CLI_tests": {
+    "tests": 16,
+    "pass": 16,
+    "exit_code": 0
+  },
+  "new_integrated_regression": {
+    "tests": 278,
+    "pass": 278,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "exit_code": 0
+  },
+  "CLI_subprocess_real_dev": [
+    {
+      "sample_id": "ph_01",
+      "group": "single",
+      "true_labels": [
+        0
+      ],
+      "prediction_labels": [
+        0
+      ],
+      "prediction_class_id": 0,
+      "exit_code": 0,
+      "process_seconds": 3.6625458000053186,
+      "source_zip_entry": "real-v2/ph/ph_01.png",
+      "image_sha256": "a09c1f498a910f478840dc449b862d3bc736d2f4356251122ab2fa4f5e80b6a1",
+      "matches_previous_ID": true
+    },
+    {
+      "sample_id": "ph_18",
+      "group": "double_diff",
+      "true_labels": [
+        2,
+        7
+      ],
+      "prediction_labels": [
+        7
+      ],
+      "prediction_class_id": 7,
+      "exit_code": 0,
+      "process_seconds": 3.409160499999416,
+      "source_zip_entry": "real-v2/ph/ph_18.png",
+      "image_sha256": "030b25c0057800d9414398ef5a5fb4b1fb2901e73712c0f393a5465747d0414c",
+      "matches_previous_ID": true
+    },
+    {
+      "sample_id": "ph_34",
+      "group": "double_same",
+      "true_labels": [
+        0,
+        0
+      ],
+      "prediction_labels": [
+        0,
+        9
+      ],
+      "prediction_class_id": 19,
+      "exit_code": 0,
+      "process_seconds": 4.475487800009432,
+      "source_zip_entry": "real-v2/ph/ph_34.png",
+      "image_sha256": "89c7396f53febafffaf56330942cf14327cd3ea9541bcdb0fced47784605a630",
+      "matches_previous_ID": true
+    }
+  ],
+  "expected_CLI_error_cases": 8,
+  "TH_images_read": 0,
+  "TH_inference": 0,
+  "checkpoint_sha256": "71b96182adb268eb5da52c9b8ac05494f2767a98e9efb4fe10c3a3c194c0a553",
+  "original_global_JSON_sha256": "08e87cb3f00d3b2694dc888c079bc372f60115986d156dbd4a370dd30a0f9430",
+  "API_adapter_P04_P06A_unchanged": true,
+  "prior_evidence_preserved": true,
+  "full100_dev_smoke": "Inherited; not rerun for CLI task",
+  "new_accuracy_claim": false,
+  "commit_push_PR_write": false
+}
