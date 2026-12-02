@@ -13,3 +13,6 @@ data/processed/*
 output/
 __pycache__/
 *.pyc
+
+# Operator secrets for isolated Streamlit experiment; never version credential values.
+.streamlit/secrets.toml
