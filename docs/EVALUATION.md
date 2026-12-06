@@ -108,3 +108,7 @@ của các thành viên để nghiệm thu P05-B.
 4. Notebook hoặc CLI nhận ảnh mới, áp dụng đúng preprocessing và mapping trong checkpoint/config, trả danh sách một hoặc hai nhãn; kiểm tra giải mã và metric cho `[3]`, `[3,3]`, `[3,8]` và lỗi dự đoán sai số lượng. Demo nêu giới hạn ảnh từ ba số trở lên nhưng không tuyên bố tự từ chối chúng.
 5. Người khác làm theo README và chạy lại demo được bằng checkpoint ngoài Git.
 6. Báo cáo giải thích cải biên 65 lớp, giới hạn không xuất ảnh tách riêng và khó phân biệt mẫu đơn với hai số giống nhau chồng gần hoàn toàn; chưa đưa kết luận tốt hơn phương pháp khác.
+
+## Bản đánh giá cuối
+
+Xem [kết quả E0/E1/E2](evidence/final/evaluation/REPORT.md), [Prediction CSV và manifest](evidence/final/README.md) và [hình minh họa](evidence/final/report_figures/). Các lần đánh giá baseline dùng CPU FP32, argmax trên 65 lớp. Bản cuối có 12 CSV và 19.950 dòng, toàn bộ được đối chiếu lại với manifest. Các giới hạn trước đây ở phần khung triển khai là lịch sử của giai đoạn đó.

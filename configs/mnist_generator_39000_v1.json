@@ -1,0 +1,13 @@
+{
+  "config_version": "1",
+  "dataset_version": "p04-mnist-39000-v1",
+  "canvas_size": 36,
+  "source_image_size": 28,
+  "offset_min": 0,
+  "offset_max": 8,
+  "pixel_min": 0.0,
+  "pixel_max": 1.0,
+  "mask_threshold": 0.1,
+  "blend_mode": "sum_clip",
+  "config_id": "configs/mnist_generator_39000_v1.json"
+}

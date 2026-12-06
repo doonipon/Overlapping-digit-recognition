@@ -234,6 +234,8 @@ def _compare_expected_metadata(
         "manifest_hash",
         "class_mapping_version",
         "seed",
+        "code_commit",
+        "run_id",
     }
     unknown = set(expected_metadata) - allowed_fields
     if unknown:

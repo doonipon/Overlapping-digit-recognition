@@ -1,0 +1,44 @@
+{
+  "e0_archive_sha256": "21f24d11f8603d8e15c0af4b39342e57476cc4a3d0f52cdc7633575bd4d06868",
+  "e0_dataset_lock_sha256": "7e3fbe2557b1e571d9fbe1d150261d9c8c307d3cd32c7f86bae684793f748120",
+  "e0_combined_manifest_hash": "349e72e884816152944d3df24fdb5fdf67a05580e16a0ac6f7e29e833dac8f3e",
+  "e0_split_manifest_hashes": {
+    "train": "6b364d64df4c6dbba66f1c1e2758ff13cbc7cb1f83c528c17c92d86b365021a3",
+    "val": "d20a22fa3111b6918de45b015119a151525cf9f258b49ef4b81a09317582bfd7",
+    "test": "1f22c0d13b4cedcf2ac534f7b490d9da3d98f481f16156c54a50aef8dd4b6cb1"
+  },
+  "e0_registry_sha256": "da57ef573d637ce988178e60486ac162e1baadea08c8b8c1214d04d1751b82b2",
+  "registry_counts": {
+    "test": 10000,
+    "train": 54000,
+    "val": 6000
+  },
+  "actual_mnist_source_counts": {
+    "train": 53928,
+    "val": 3786,
+    "test": 4544,
+    "e1_train": 53098
+  },
+  "e1_e2_train_manifest_sha256": "a6c8ce5485ef4dcad1d1e8b78371425a539056c9ee490d0f4b540a809446aabb",
+  "e1_train_records": 120000,
+  "raw_mnist_exact_pixel_collisions": {
+    "train_test": [],
+    "val_test": [],
+    "train_val": []
+  },
+  "png_hash_collisions": {
+    "test": 0,
+    "val": 0
+  },
+  "real_final_lock_sha256": "5d7123b03f1923b205ce16bb753fa07a1dbf0645e57c9ae295822be0e88a392e",
+  "real_split_lock_sha256": "553ba5ae9c968f05fed600befe505670fd3dc01674b0616c372efe57ae028a0a",
+  "real_preprocessing_sha256": "08e87cb3f00d3b2694dc888c079bc372f60115986d156dbd4a370dd30a0f9430",
+  "real_source_groups": {
+    "qa": "val",
+    "ph": "val",
+    "th": "test"
+  },
+  "real_dev_only_preprocessing_comparison_records": 400,
+  "writer_disjoint_mnist_verified": false,
+  "blocked": {}
+}

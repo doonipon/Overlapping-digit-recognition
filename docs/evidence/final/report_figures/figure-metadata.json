@@ -1,0 +1,154 @@
+{
+  "original_evidence_ledger_sha256": "f4f5739c1bb49401c1fe8ebe48e55bff3a81f708c479a9916fc9c50a3bf2b5e1",
+  "sources": {
+    "data_audit.json": "00fdf1ba3a19315e19528bad06cf423628c5fb56d0e27b7f4426aad1cb17fc22",
+    "e2-training-history.csv": "baf19908c5f0795ea53f66fb26cd5768852f1d7e4fdeedfbeed2f435c11bbc63",
+    "errors/index.json": "efbae61326213bedce04b747d09f5aa9e12086cf509840cad280580931903800",
+    "manifests/real_test.jsonl": "dce5ed866a918d1b8bf3d629dc6109982c9c6ff71c93c7ff567c2981fb7553a9",
+    "manifests/synthetic_test.jsonl": "1f22c0d13b4cedcf2ac534f7b490d9da3d98f481f16156c54a50aef8dd4b6cb1",
+    "metrics.json": "ca5b2990a1e066620f660860967acdff9f56b1fdb8a4985fcb66313475152daa",
+    "predictions-real_test-E2.csv": "d3406ed340347acf429908c20ca28691e74906daa039406a427fe52205ec3231",
+    "predictions-synthetic_test-E2.csv": "bb3ea1bb27929b6428548525bb8ada9b07c4147c5e609e053185220fd83b3d18"
+  },
+  "selection_rule": "Chọn sample_id nhỏ nhất theo thứ tự từ điển trong mỗi nhóm nhãn thật và mỗi tập test, với class dự đoán khác class thật. Mỗi cột là một nhóm, mỗi hàng là một tập.",
+  "selected_errors": [
+    {
+      "split": "synthetic_test",
+      "group": "single",
+      "sample_id": "p04-mnist-39000-v1-test-c00-0020",
+      "true_labels": [
+        0
+      ],
+      "predicted_labels": [
+        0,
+        0
+      ],
+      "true_class_id": 0,
+      "predicted_class_id": 10,
+      "image_path": "images/extended/test/p04-mnist-39000-v1-test-c00-0020.png",
+      "eligible_wrong_predictions": 46,
+      "prediction_csv": "predictions-synthetic_test-E2.csv",
+      "manifest": "manifests/synthetic_test.jsonl",
+      "image_sha256": "148983ba79a2369e27641c2774046108447102bf9939b189164c375cb6a21d05",
+      "image_integrity_anchor": "E0 dataset_lock.json"
+    },
+    {
+      "split": "synthetic_test",
+      "group": "double_diff",
+      "sample_id": "p04-mnist-39000-v1-test-c11-0000",
+      "true_labels": [
+        0,
+        1
+      ],
+      "predicted_labels": [
+        0,
+        4
+      ],
+      "true_class_id": 11,
+      "predicted_class_id": 14,
+      "image_path": "images/extended/test/p04-mnist-39000-v1-test-c11-0000.png",
+      "eligible_wrong_predictions": 1243,
+      "prediction_csv": "predictions-synthetic_test-E2.csv",
+      "manifest": "manifests/synthetic_test.jsonl",
+      "image_sha256": "25b452fcb9ac1559fd321ec9210082bdb9b5420a0c860bce83c8dd281103d571",
+      "image_integrity_anchor": "E0 dataset_lock.json"
+    },
+    {
+      "split": "synthetic_test",
+      "group": "double_same",
+      "sample_id": "p04-mnist-39000-v1-test-c10-0003",
+      "true_labels": [
+        0,
+        0
+      ],
+      "predicted_labels": [
+        0,
+        6
+      ],
+      "true_class_id": 10,
+      "predicted_class_id": 16,
+      "image_path": "images/extended/test/p04-mnist-39000-v1-test-c10-0003.png",
+      "eligible_wrong_predictions": 188,
+      "prediction_csv": "predictions-synthetic_test-E2.csv",
+      "manifest": "manifests/synthetic_test.jsonl",
+      "image_sha256": "18ede4e67ae7ba2e31164f86fbb54855dd155fa5c4991e49d2b2dcd143f966cc",
+      "image_integrity_anchor": "E0 dataset_lock.json"
+    },
+    {
+      "split": "real_test",
+      "group": "single",
+      "sample_id": "th_01",
+      "true_labels": [
+        3
+      ],
+      "predicted_labels": [
+        1,
+        3
+      ],
+      "true_class_id": 3,
+      "predicted_class_id": 22,
+      "image_path": "th/th_01.png",
+      "eligible_wrong_predictions": 13,
+      "prediction_csv": "predictions-real_test-E2.csv",
+      "manifest": "manifests/real_test.jsonl",
+      "image_sha256": "3f5f0348c9eac45e75d74a70679f3729048a775e212a5b1211c0c72ff4b69ec5",
+      "image_integrity_anchor": "Real-v2 split lock"
+    },
+    {
+      "split": "real_test",
+      "group": "double_diff",
+      "sample_id": "th_20",
+      "true_labels": [
+        3,
+        8
+      ],
+      "predicted_labels": [
+        1,
+        3
+      ],
+      "true_class_id": 42,
+      "predicted_class_id": 22,
+      "image_path": "th/th_20.png",
+      "eligible_wrong_predictions": 9,
+      "prediction_csv": "predictions-real_test-E2.csv",
+      "manifest": "manifests/real_test.jsonl",
+      "image_sha256": "d7c25c526d8b97645adb78b32a75cbe959fe14eaba2e23613350c3175805183f",
+      "image_integrity_anchor": "Real-v2 split lock"
+    },
+    {
+      "split": "real_test",
+      "group": "double_same",
+      "sample_id": "th_36",
+      "true_labels": [
+        2,
+        2
+      ],
+      "predicted_labels": [
+        1,
+        2
+      ],
+      "true_class_id": 29,
+      "predicted_class_id": 21,
+      "image_path": "th/th_36.png",
+      "eligible_wrong_predictions": 9,
+      "prediction_csv": "predictions-real_test-E2.csv",
+      "manifest": "manifests/real_test.jsonl",
+      "image_sha256": "81f3eede7f520717f50c6d3496b51cef5dee3bc0786d53df7ae9bd31e26d1a32",
+      "image_integrity_anchor": "Real-v2 split lock"
+    }
+  ],
+  "training_history": {
+    "epochs": 30,
+    "best_epoch": 25,
+    "validation_loss_in_figure": false
+  },
+  "comparison": {
+    "common_legend": "outside bottom",
+    "panels": [
+      "synthetic_val",
+      "real_dev",
+      "synthetic_test",
+      "real_test"
+    ]
+  }
+}

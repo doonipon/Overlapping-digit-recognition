@@ -175,3 +175,7 @@ decode đơn/đôi giữ lặp, xử lý lỗi, tests, hướng dẫn và eviden
 Đang chờ: quyết định semantic compatibility P04–real-v2 và tích hợp dependency P06-A, checkpoint chính thức được nhóm chọn, ảnh thật được cấp quyền, evidence end-to-end,
 reviewer doonipon chạy lại, phê duyệt PR/merge riêng.
 Không đánh dấu Issue hoàn tất và không thay checklist trên GitHub.
+
+## Entry point sản phẩm
+
+CLI và API E0 ở trên là hợp đồng P06-B gốc. Ứng dụng E2 dùng CPU FP32, config real-v2 đã khóa và cùng `predict_request` chế độ tensor. [Chạy local và cấu hình Cloud](DEPLOYMENT.md)

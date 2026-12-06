@@ -154,3 +154,7 @@ Bằng chứng: hướng dẫn tái lập, báo cáo và buổi bàn giao trong 
 - Cuối tuần xem giờ thực tế, lỗi chặn và khối lượng còn lại. Nếu một người vượt tải, chuyển việc kèm hướng dẫn, không chỉ giao thêm review.
 
 Nếu chậm, giảm số seed/cấu hình trước; giữ dữ liệu đúng, CapsNet train thật, đánh giá, demo và báo cáo. P06-C là web demo Gradio đã được lập kế hoạch; không mở rộng web ngoài phạm vi P06-C hoặc thêm so sánh mới vào tuần cuối.
+
+## Cập nhật trạng thái khi bàn giao
+
+Phân công và deadline ở trên lưu lịch sử kế hoạch. Xem [trạng thái Issue và nghiệm thu](FINAL_STATUS.md) và [evidence cuối](evidence/final/README.md). Streamlit E2 là giao diện sản phẩm được chọn sau giai đoạn Gradio, không thay đổi phân công ban đầu.

@@ -1,0 +1,101 @@
+{
+  "pilot": {
+    "config_version": "1",
+    "config_id": "configs/p04_pilot_v1.json",
+    "scope": "P04 margin loss and proposed pilot defaults; no training acceptance claim",
+    "input_spec": {
+      "status": "agreed_p01_p03_p04",
+      "image_shape": [
+        1,
+        36,
+        36
+      ],
+      "class_count": 65,
+      "model_output_shape": [
+        65,
+        16
+      ],
+      "scores": "capsule_lengths(model(images))"
+    },
+    "loss": {
+      "status": "agreed_issue_19",
+      "import_path": "overlap_digits.losses.MarginLoss",
+      "parameters": {
+        "m_plus": 0.9,
+        "m_minus": 0.1,
+        "lambda_": 0.5
+      },
+      "reduction": "sum_classes_mean_batch"
+    },
+    "training_pilot": {
+      "status": "proposed_requires_owner_decision",
+      "batch_size": 8,
+      "epochs": 20,
+      "optimizer": {
+        "name": "Adam",
+        "lr": 0.001,
+        "weight_decay": 1e-05
+      },
+      "seed": 42,
+      "device": "cuda",
+      "precision": "float32",
+      "num_workers": 0,
+      "early_stopping": {
+        "enabled": true,
+        "patience": 4,
+        "monitor": "val_all_label_accuracy",
+        "mode": "max",
+        "min_delta": 0.0
+      }
+    },
+    "selection": {
+      "status": "agreed_issue_19",
+      "split": "val",
+      "metric": "all_label_accuracy",
+      "mode": "max"
+    },
+    "data": {
+      "generator_config_id": "configs/mnist_generator_v1.json",
+      "train_manifest": "train.jsonl",
+      "val_manifest": "val.jsonl",
+      "status": "manifest_paths_must_be_supplied_before_training; no test-based selection"
+    }
+  },
+  "source_hashes": {
+    "overlap_digits/__init__.py": "ea569ffca699bc06b975ccd0a30ee66d004c4bdf7ef0e0eb7518e01049d24d0b",
+    "overlap_digits/data/__init__.py": "7905f78de6bc5ef698c1461d3edc4b57b42cdd79433cc10c37c1e5b6d67ced9d",
+    "overlap_digits/data/dataset.py": "fd44fc8990c279d82973732ae17e1da1ac0f714fc86a993e7e1888e48aa4d55a",
+    "overlap_digits/data/generator.py": "d6a314164ceee86811a9970f3fb18ca1c535171b94a6207fd8d51b83cf340444",
+    "overlap_digits/data/image_ops.py": "85ddf69349d34f6ce719a5ec550567261be29d23766add8bff8f3e8139681178",
+    "overlap_digits/data/manifest.py": "29cb629fc6e0c405c123327ad3e6ff2fe2fb29b25e19282ceb9ba074d755bd60",
+    "overlap_digits/data/splits.py": "2c884e26e7be506f881821398e863b6b1675a661e256884612f8e492866607fb",
+    "overlap_digits/labels.py": "68ab418edf12d20e70b120ad4b7c635d2f3e0cf49339b992972826ff61f9596b",
+    "overlap_digits/losses.py": "cc66646e897a8b7316323b12ffccd835c5ad12228babbf283f4b6155b716fbc4",
+    "overlap_digits/models/__init__.py": "ae77d80822286f5760f038c6fb5d0a81662f2323054a914bd260242412111e56",
+    "overlap_digits/models/capsnet.py": "da8f2c1b7228276612746834a375e1c2fe2616e47de03de9e5f111266107c2b7",
+    "overlap_digits/models/primary_caps.py": "c8f3af01770c2b0df23385b5c3fee0305cab77887d26d1a9df9847e4630c8098",
+    "overlap_digits/models/routing.py": "40392f1021d999f8dec4cb3bda9b106a609508fa8a71866423a376bb735649b7",
+    "overlap_digits/training/__init__.py": "a8f099401ccc44c111b8b6df9da393b6a1947139d902dfccb33c9665b347d22b",
+    "overlap_digits/training/checkpoint.py": "205a6f02c6c2627b4ead4292e5d0d754478015fadff30729bc78ecd95cb2a57e",
+    "overlap_digits/training/data.py": "98ab249a5f98dadbed2316462826cc34efd0efd56a5d8882689e9d3007b1347b",
+    "overlap_digits/training/diagnostics.py": "2b2b0fec9dc9015fdf48e7445dde1ac47a31a4e937310953440657f0d75190c9",
+    "overlap_digits/training/engine.py": "893c8c94e39a83aa3b8106cee65f8d988e3d1196061f066d2a4f52f0ab977995",
+    "overlap_digits/training/runner.py": "3a4a18ae23ed01932ca5ff18ab658545530680794628be79a752f905b5bcf1df"
+  },
+  "registry_fingerprint": "4531e70f9f72b26a3414070ae8160f2304d54d7ea83e1186ba22066041e0f709",
+  "generator_config_sha256": {
+    "0/configs/mnist_generator_39000_v1.json": "09d6ec51c2f2491a47f3a986e8758d992da6722d0bd459c56f382cf23503ce51",
+    "1/configs/mnist_generator_39000_v1.json": "09d6ec51c2f2491a47f3a986e8758d992da6722d0bd459c56f382cf23503ce51"
+  },
+  "mapping_sha256": "68ab418edf12d20e70b120ad4b7c635d2f3e0cf49339b992972826ff61f9596b",
+  "model": "overlap_digits.models.CapsNet",
+  "original_fit_sha256": "a29ac7b0cdc88196829e523c41b3fa2d93fa485a28c1977c379dfb0b0d96eb9d",
+  "experimental_fit_sha256": "34bbbffc0e2c7ff78758fa248095085994969aae4eaccd39e9b537f5861cfb6c",
+  "dataset_archive": "dataset-39000-v1.zip",
+  "dataset_archive_sha256": "21f24d11f8603d8e15c0af4b39342e57476cc4a3d0f52cdc7633575bd4d06868",
+  "manifest_files": {
+    "train.jsonl": "6b364d64df4c6dbba66f1c1e2758ff13cbc7cb1f83c528c17c92d86b365021a3",
+    "val.jsonl": "d20a22fa3111b6918de45b015119a151525cf9f258b49ef4b81a09317582bfd7",
+    "test.jsonl": "1f22c0d13b4cedcf2ac534f7b490d9da3d98f481f16156c54a50aef8dd4b6cb1"
+  }
+}

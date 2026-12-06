@@ -33,7 +33,8 @@ COMMIT=COMMIT_MATCH.group(1)
 
 class MappingCheckoutTests(unittest.TestCase):
     def run_cell(self,destination,run):
-        code=CELL.replace('https://github.com/doonipon/Overlapping-digit-recognition.git',ROOT.as_posix()).replace('/content/overlapping-digit-recognition',destination.as_posix())
+        # Use file transport to avoid hardlinking shared Git objects into Windows fixtures.
+        code=CELL.replace('https://github.com/doonipon/Overlapping-digit-recognition.git',ROOT.as_uri()).replace('/content/overlapping-digit-recognition',destination.as_posix())
         colab=types.ModuleType('google.colab');colab.userdata=types.SimpleNamespace(get=lambda key:'TEST_TOKEN_NOT_A_SECRET')
         modules={k:v for k,v in sys.modules.items() if k=='overlap_digits' or k.startswith('overlap_digits.')}
         paths=sys.path[:]

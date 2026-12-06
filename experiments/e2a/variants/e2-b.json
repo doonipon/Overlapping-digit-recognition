@@ -1,0 +1,18 @@
+{
+  "schema": "e2-experiment-v1",
+  "experiment": "E2-B",
+  "base_e1_config_sha256": "0bb7762ce5047aec1f9b027f00814c7e5f302131932713df8037eae422c3529a",
+  "e1_manifest_sha256": "a6c8ce5485ef4dcad1d1e8b78371425a539056c9ee490d0f4b540a809446aabb",
+  "e0_dataset_lock_sha256": "7e3fbe2557b1e571d9fbe1d150261d9c8c307d3cd32c7f86bae684793f748120",
+  "num_samples_per_epoch": 120000,
+  "seed": 42,
+  "optimizer": "Adam",
+  "weight_decay": 0.00001,
+  "batch_size": 8,
+  "training_config_overrides": {"lr": 0.0005, "scheduler": "plateau"},
+  "scheduler_options": {"mode": "max", "factor": 0.5, "patience": 2, "min_lr": 0.00001},
+  "sampling": {"mode": "e1_shuffle"},
+  "target_group_probabilities": null,
+  "target_overlap_by_group": null,
+  "augmentation": {"enabled": false}
+}

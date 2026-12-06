@@ -1,0 +1,7 @@
+{
+  "values": {
+    "25": 0.33267736434936523,
+    "30": 0.331518292427063
+  },
+  "source": "CPU FP32 P06-B scores + MarginLoss on E0 validation, no interpolation"
+}

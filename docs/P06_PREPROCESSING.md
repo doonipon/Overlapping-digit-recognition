@@ -192,3 +192,7 @@ python -B -m overlap_digits.real_data adopt ../real-data ../real-data/collection
 ```
 
 Adoption chỉ xuất file khóa sau khi xác minh xong. Cờ `--verify-only` đối chiếu lại khóa và artifact theo chế độ chỉ đọc. Nếu adoption gián đoạn trước khi xuất khóa, chạy lại với cùng evidence. Nếu khóa đã xuất, dùng `--verify-only`.
+
+## Preprocessing của bản phát hành
+
+Ứng dụng E2 nạp [cấu hình global real-v2 đã khóa](../configs/locked-preprocessing-real-v2.json). Preprocessing này dùng cho ảnh Paint và ảnh tải lên. Synthetic đánh giá giữ PNG chuẩn P04 và chỉ chia 255. [Audit real-dev/test](evidence/final/provenance/data_audit.json)

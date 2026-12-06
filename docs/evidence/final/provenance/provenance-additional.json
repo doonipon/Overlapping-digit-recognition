@@ -1,0 +1,11 @@
+{
+  "source_release": "E2-Kaggle-v9.2",
+  "source_zip_sha256": "ab03d19c9465f7802b3a355882ddd1dd065c039f15e258dc960106e9f8f26f29",
+  "packed_manifest_sha256": "ffaecbc216439b7f8a53f3fcb9222ba267c8327bf4bec7c46f2b1b9a6df80c35",
+  "e1_e2_embedded_config_state_hashes": "PASS",
+  "e0_config_provenance": "embedded in checksum-pinned checkpoint; E0 refers to expanded p04-mnist-39000-v1",
+  "e1_archive_receipt_history_epochs": 15,
+  "e2_full_history_epochs": 30,
+  "e2_final_remote_readback": "owner reported; final ZIP contains no read-back receipt",
+  "mnist_idx_checksum_reference": "https://github.com/pytorch/vision/blob/main/torchvision/datasets/mnist.py"
+}

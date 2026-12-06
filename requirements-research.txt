@@ -1,0 +1,3 @@
+-r deploy/streamlit-e2e/requirements.txt
+nbformat==5.11.1
+matplotlib==3.11.2

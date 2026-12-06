@@ -1,0 +1,209 @@
+--- a/experiments/e1/kaggle_training.py
++++ b/experiments/e1/kaggle_training.py
+@@ -642,49 +642,17 @@
+     return receipt
+ 
+ 
+-_KAGGLE_DATASET_ROOT_AUX_FILES = {"README.md", "README.txt", "dataset-metadata.json"}
+-
+-
+-def _checkpoint_dataset_files(root: str | Path) -> list[Path]:
+-    """Liệt kê file remote an toàn; chỉ cho tài liệu mặc định tại root."""
+-    root = Path(root)
+-    if root.is_symlink() or not root.is_dir():
+-        raise ValueError("Checkpoint read-back root missing or linked")
+-    files = []
+-    for base, directories, filenames in os.walk(root, followlinks=False):
+-        base = Path(base)
+-        for name in directories:
+-            if (base / name).is_symlink():
+-                raise ValueError("Symlink directory in Kaggle checkpoint read-back")
+-        for name in filenames:
+-            path = base / name
+-            if path.is_symlink() or not path.is_file():
+-                raise ValueError("Symlink or non-file in Kaggle checkpoint read-back")
+-            if name in _KAGGLE_DATASET_ROOT_AUX_FILES and path.parent != root:
+-                raise ValueError("Kaggle dataset auxiliary file must be at read-back root")
+-            files.append(path)
+-    for name in _KAGGLE_DATASET_ROOT_AUX_FILES:
+-        if sum(path.name == name for path in files) > 1:
+-            raise ValueError(f"Kaggle dataset has duplicate auxiliary file: {name}")
+-    return files
+-
+-
+ def normalize_downloaded_snapshot(download_root: str | Path, destination: str | Path) -> Path:
+-    """Lấy snapshot hợp lệ; cho phép tối đa một README.md/txt ở root."""
++    """Lấy snapshot từ một Kaggle Dataset download, cho phép README cố định."""
+     root = Path(download_root)
+-    all_files = _checkpoint_dataset_files(root)
+-    allowed = SNAPSHOT_FILES | _KAGGLE_DATASET_ROOT_AUX_FILES
++    all_files = [path for path in root.rglob("*") if path.is_file()]
++    allowed = SNAPSHOT_FILES | {"README.md", "dataset-metadata.json"}
+     if any(path.name not in allowed for path in all_files):
+         raise ValueError("Checkpoint sink có file ngoài allowlist")
+     receipts = [path for path in all_files if path.name == "checkpoint_receipt.json"]
+     if len(receipts) != 1:
+         raise ValueError("Checkpoint sink cần đúng một checkpoint receipt")
+     parent = receipts[0].parent
+-    snapshot_files = [path for path in all_files if path.name in SNAPSHOT_FILES]
+-    if any(path.parent != parent for path in snapshot_files):
+-        raise ValueError("Checkpoint snapshot files must share one directory")
+-    if {path.name for path in snapshot_files} != SNAPSHOT_FILES or len(snapshot_files) != len(SNAPSHOT_FILES):
+-        raise ValueError("Checkpoint sink snapshot file set thiếu hoặc trùng")
+     target = Path(destination)
+     if target.exists():
+         raise FileExistsError("Không ghi đè snapshot download")
+@@ -717,7 +685,7 @@
+ 
+ _SINK_READY = {"READY", "COMPLETE", "COMPLETED", "SUCCESS"}
+ _SINK_PENDING = {"PENDING", "PROCESSING", "QUEUED", "RUNNING", "UPLOADING"}
+-_SINK_ALLOWED_FILES = {"checkpoint_receipt.json", "checkpoint_receipt.sha256", *_KAGGLE_DATASET_ROOT_AUX_FILES}
++_SINK_ALLOWED_FILES = {"checkpoint_receipt.json", "checkpoint_receipt.sha256", "README.md", "dataset-metadata.json"}
+ 
+ 
+ def _sink_state(value: Any) -> str:
+@@ -781,16 +749,10 @@
+ 
+ 
+ def _verify_probe_readback(remote: Path, expected: dict[str, Any], expected_raw: bytes, run_id: str) -> str:
+-    all_files = _checkpoint_dataset_files(remote)
+-    if any(path.name not in _SINK_ALLOWED_FILES for path in all_files):
+-        raise ValueError("Checkpoint storage probe found unexpected files")
+     receipt_path = _find_unique_probe_receipt(remote)
+     actual_raw = receipt_path.read_bytes()
+     actual = json.loads(actual_raw)
+-    sidecars = [path for path in all_files if path.name == "checkpoint_receipt.sha256"]
+-    if len(sidecars) != 1 or sidecars[0].parent != receipt_path.parent:
+-        raise ValueError("Checkpoint storage probe SHA sidecar missing or ambiguous")
+-    sidecar_path = sidecars[0]
++    sidecar_path = receipt_path.parent / "checkpoint_receipt.sha256"
+     if not sidecar_path.is_file() or sidecar_path.is_symlink():
+         raise ValueError("Checkpoint storage probe SHA sidecar missing")
+     sidecar = json.loads(sidecar_path.read_text(encoding="utf-8"))
+@@ -799,6 +761,8 @@
+         raise ValueError("Checkpoint storage probe receipt/run_id mismatch")
+     if sidecar != {"sha256": expected_sha} or hashlib.sha256(actual_raw).hexdigest() != expected_sha:
+         raise ValueError("Checkpoint storage probe SHA-256 mismatch")
++    if any(p.name not in _SINK_ALLOWED_FILES for p in remote.rglob("*") if p.is_file()):
++        raise ValueError("Checkpoint storage probe found unexpected files")
+     return expected_sha
+ 
+ 
+@@ -891,7 +855,7 @@
+                 else:
+                     try:
+                         remote = _download_fresh(download, handle, root / f"inspect-{attempt:02d}", attempt)
+-                        files = _checkpoint_dataset_files(remote)
++                        files = [path for path in remote.rglob("*") if path.is_file()]
+                         break
+                     except Exception as exc:
+                         last_error = f"{type(exc).__name__}: {exc}"
+@@ -927,7 +891,7 @@
+                     recoverable_partial = True
+             else:
+                 recoverable_partial = True
+-        elif files and any(path.name not in _KAGGLE_DATASET_ROOT_AUX_FILES for path in files):
++        elif files and any(path.name != "README.md" and path.name != "dataset-metadata.json" for path in files):
+             raise ValueError("Checkpoint sink has ambiguous content")
+         return {"status": "PASS", "sink_status": status, "existing_probe": bool(receipts),
+                 "recoverable_partial_probe": recoverable_partial}
+--- a/src/overlap_digits/training/checkpoint.py
++++ b/src/overlap_digits/training/checkpoint.py
+@@ -234,8 +234,6 @@
+         "manifest_hash",
+         "class_mapping_version",
+         "seed",
+-        "code_commit",
+-        "run_id",
+     }
+     unknown = set(expected_metadata) - allowed_fields
+     if unknown:
+--- a/tests/test_e1_kaggle_training_notebook.py
++++ b/tests/test_e1_kaggle_training_notebook.py
+@@ -35,7 +35,7 @@
+ 
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+-NOTEBOOK = ROOT / "experiments" / "e1" / "E1_Train_120k_Kaggle_Windows_Evidence.ipynb"
++NOTEBOOK = ROOT / "experiments" / "e1" / "E1_Train_120k_Kaggle.ipynb"
+ 
+ 
+ class KaggleTrainingNotebookTests(unittest.TestCase):
+@@ -80,7 +80,7 @@
+         self.assertIn("cuda_preflight", code)
+         self.assertIn("--train", code)
+         for pinned in (
+-            "7e3fbe2557b1e571d9fbe1d150261d9c8c307d3cd32c7f86bae684793f748120",
++            "21f24d11f8603d8e15c0af4b39342e57476cc4a3d0f52cdc7633575bd4d06868",
+             "a6c8ce5485ef4dcad1d1e8b78371425a539056c9ee490d0f4b540a809446aabb",
+             "448c96502e12104da342c471142e0a16a366a13f8412af4239a76c27a3199adb",
+         ):
+@@ -91,7 +91,7 @@
+         self.assertIn("datasets/phngngbchminh/e1-owner-approval/approval.json", code)
+         self.assertIn("phngngbchminh/e1-capsnet-checkpoints", code)
+         self.assertIn("actual_names != expected_names", code)
+-        self.assertIn("original ZIP SHA is not reasserted", code)
++        self.assertIn("original ZIP SHA-256 cannot be proven from an extracted directory", code)
+         self.assertNotIn("experiments.e1.run --", code)
+         self.assertNotIn("full_generation", code)
+         self.assertNotIn("--divisor", code)
+@@ -119,7 +119,7 @@
+             (source / "source_manifest.json").write_bytes(raw)
+             pin = hashlib.sha256(raw).hexdigest()
+             for notebook_name, cell_id in (
+-
++                ("E1_Train_120k_Kaggle.ipynb", "e1-train-02"),
+                 ("E1_Train_120k_Kaggle_Windows_Evidence.ipynb", "e1-win-2"),
+             ):
+                 notebook = nbformat.read(ROOT / "experiments" / "e1" / notebook_name, as_version=4)
+@@ -164,7 +164,7 @@
+                 return str(target)
+ 
+         for notebook_name, cell_id in (
+-
++            ("E1_Train_120k_Kaggle.ipynb", "e1-train-04"),
+             ("E1_Train_120k_Kaggle_Windows_Evidence.ipynb", "e1-win-4"),
+         ):
+             notebook=nbformat.read(ROOT/"experiments"/"e1"/notebook_name,as_version=4)
+@@ -367,10 +367,10 @@
+ 
+             # Execute the actual bootstrap verifier embedded in the notebook.
+             notebook = nbformat.read(NOTEBOOK, as_version=4)
+-            bootstrap_tree = ast.parse(next(cell.source for cell in notebook.cells if cell.cell_type == 'code' and 'def verify_copy_source_directory' in cell.source))
++            bootstrap_tree = ast.parse(notebook.cells[2].source)
+             function = next(
+                 node for node in bootstrap_tree.body
+-                if isinstance(node, ast.FunctionDef) and node.name == "verify_copy_source_directory"
++                if isinstance(node, ast.FunctionDef) and node.name == "verify_extracted_source_directory"
+             )
+             namespace = {
+                 "Path": Path,
+@@ -384,7 +384,7 @@
+             }
+             exec(compile(ast.Module(body=[function], type_ignores=[]), "notebook-source-bootstrap", "exec"), namespace)
+             notebook_copy = base / "notebook-copy"
+-            self.assertEqual(namespace["verify_copy_source_directory"](source, notebook_copy), manifest)
++            self.assertEqual(namespace["verify_extracted_source_directory"](source, notebook_copy), manifest)
+             self.assertEqual((notebook_copy / "src" / "module.py").read_bytes(), payload)
+ 
+             tampered = base / "tampered"
+@@ -398,8 +398,8 @@
+                     destination=base / "tampered-copy",
+                 )
+             notebook_tampered_copy = base / "notebook-tampered-copy"
+-            with self.assertRaisesRegex(RuntimeError, "payload SHA mismatch"):
+-                namespace["verify_copy_source_directory"](tampered, notebook_tampered_copy)
++            with self.assertRaisesRegex(RuntimeError, "payload checksum mismatch"):
++                namespace["verify_extracted_source_directory"](tampered, notebook_tampered_copy)
+             self.assertFalse(notebook_tampered_copy.exists())
+             extra = base / "extra"
+             shutil.copytree(source, extra)
+@@ -412,7 +412,7 @@
+                     destination=base / "extra-copy",
+                 )
+             with self.assertRaisesRegex(RuntimeError, "file set"):
+-                namespace["verify_copy_source_directory"](extra, base / "notebook-extra-copy")
++                namespace["verify_extracted_source_directory"](extra, base / "notebook-extra-copy")
+ 
+     def test_e0_validation_loader_uses_directory_or_original_zip_without_repack(self):
+         with tempfile.TemporaryDirectory() as temp:

@@ -54,6 +54,22 @@ class CheckpointTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             validate_checkpoint(checkpoint)
 
+    def test_resume_checks_run_id_and_commit_before_mutating_model(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = save_epoch_checkpoints(self._make_checkpoint(), directory, is_best=False)["last"]
+            model = nn.Linear(3, 2)
+            optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
+            expected = {key: self.metadata[key] for key in ("run_id", "code_commit")}
+            before = {key: tensor.clone() for key, tensor in model.state_dict().items()}
+            for field, invalid in (("run_id", "other"), ("code_commit", "f" * 40),
+                                   ("unknown", "value")):
+                with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                    load_checkpoint(path, model=model, optimizer=optimizer,
+                                    expected_metadata={**expected, field: invalid})
+                self.assertTrue(all(torch.equal(value, before[key]) for key, value in model.state_dict().items()))
+            self.assertEqual(load_checkpoint(path, model=model, optimizer=optimizer,
+                                             expected_metadata=expected)["epoch"], 2)
+
     def test_save_last_and_best_checkpoint(self):
         checkpoint = self._make_checkpoint()
         with tempfile.TemporaryDirectory() as temporary_dir:

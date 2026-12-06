@@ -1,0 +1,19 @@
+{
+  "zip_sha256": "b2b40ddbef4edef5432501b9dc899c727eb23f6727f5685d2dc3bd371bd5c247",
+  "kaggle_remote_readback": "owner-reported; receipt not in final evidence ZIP",
+  "hashes": {
+    "history.json": "7c40f98a3e638648b5dd9f589977e752548da843e7e26d5385328e98c32f78be",
+    "best.pt": "6f22e811455e6ff96898a66547443d50a4ff0798ed7b3b1a2a05abf91b4e3166",
+    "best_validation.json": "22b6961bc430b1d4a6c87a28c24831b139fcda0acec6d4558478eda744e32a24",
+    "benchmark.json": "017c257477ff65ae9d34f59775849e3778bf2e2acab1b90223d38dec1f3f80f9",
+    "last.pt": "ee49c35febd49aed53708b79ac68682c845357acf773b1241cab2d40096df673"
+  },
+  "config_sha256": "a9dd5564a996d3bf0fd00f8dda2f1f504e66e297eace56088a822580d5b3267e",
+  "manifest_sha256": "a6c8ce5485ef4dcad1d1e8b78371425a539056c9ee490d0f4b540a809446aabb",
+  "source_tree_sha256": "c9ec817ec12b184ef54b7cff26840cb05569822c20fcc230b09ea7b9befa7d81",
+  "best_epoch": 25,
+  "last_epoch": 30,
+  "all_label_accuracy": 0.5735384615384616,
+  "digit_count_accuracy": 0.9689230769230769,
+  "strict_load": "PASS"
+}

@@ -178,3 +178,7 @@ Xem docs/evidence/p06b/handoff-20261201/README.md và thư mục evidence mới 
 3. Sau duyệt, thêm adapter raw nhỏ và chạy integration trên real-dev được cấp
    quyền; không thay loader/checkpoint, không truy cập real-test để tối ưu.
 4. Doonipon nối callback đã có vào P06-C, reviewer chạy lại trước nghiệm thu.
+
+## Giao diện sản phẩm cuối
+
+Handoff lịch sử mô tả Gradio và adapter E0. Ứng dụng được chọn khi bàn giao là [Streamlit E2](DEPLOYMENT.md), vẫn dùng contract P06-A/B. Xem [trạng thái Issue #32](FINAL_STATUS.md).

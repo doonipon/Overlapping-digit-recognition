@@ -1,0 +1,66 @@
+{
+  "release_id": "E2-Kaggle-v9.2",
+  "supersedes": "E2-Kaggle-v9.1",
+  "notebook": {
+    "path": "experiments/e2a/E2_Train_120k_Kaggle.ipynb",
+    "sha256": "c734dd127c8b0447ab467379f35d36ca5a32c68e1ef61c879be2cd19ffa7669e"
+  },
+  "source_zip": {
+    "path": "output/e2-kaggle-release-v9.2/e2_source_v1.zip",
+    "sha256": "ab03d19c9465f7802b3a355882ddd1dd065c039f15e258dc960106e9f8f26f29",
+    "manifest_sha256": "e6ca37cefb3097e81958bf90fd5293a69778444e915fa0287f06aa4792987ad8",
+    "file_count": 80
+  },
+  "packed_unchanged": {
+    "zip": "output/e2-kaggle-release-v9/e2-packed-e1-e0-v1.zip",
+    "zip_sha256": "1c1956feced56ef463631fef8b44583d9b671d54887661fbfda78854baae48ff",
+    "manifest_sha256": "ffaecbc216439b7f8a53f3fcb9222ba267c8327bf4bec7c46f2b1b9a6df80c35"
+  },
+  "training_identity": {
+    "e1_source_tree_sha256": "c9ec817ec12b184ef54b7cff26840cb05569822c20fcc230b09ea7b9befa7d81",
+    "v9_1_identity_inputs_byte_identical": true
+  },
+  "snapshot_target": {
+    "run_id": "e2e-120k-run01",
+    "min_remote_epoch": 22,
+    "next_epoch_if_22": 23,
+    "global_step_if_22": 330000
+  },
+  "source_payload_changes": [
+    "experiments/e2a/build_source_bundle.py",
+    "experiments/e2a/build_training_notebook.py",
+    "experiments/e2a/resume_validation.py",
+    "experiments/e2a/runtime.py",
+    "src/overlap_digits/training/checkpoint.py",
+    "tests/test_e2a_notebook.py",
+    "tests/test_e2a_resume_validation.py"
+  ],
+  "focused_tests": {
+    "pass": 47,
+    "exit": 0
+  },
+  "runtime": {
+    "authentic_local_epoch21_cpu_batch": "PASS",
+    "epoch22_fixture_subprocess": "PASS",
+    "authentic_epoch22_pair": "NOT_PRESENT_LOCALLY",
+    "kaggle_t4": "NOT_RUN"
+  },
+  "evidence": {
+    "resume-tests.log": {
+      "path": "output/e2-kaggle-release-v9.2/resume-tests.log",
+      "sha256": "b5ea48ba44017bb75b55759efa858cc94028bb9dc08793bf19b37f50b944e081"
+    },
+    "resume-subprocess.log": {
+      "path": "output/e2-kaggle-release-v9.2/resume-subprocess.log",
+      "sha256": "63e26c93a313cc669ec387ca557d852be621e9fe5805fbae349955c5cb14dde6"
+    },
+    "real-epoch21-cpu.log": {
+      "path": "output/e2-kaggle-release-v9.2/real-epoch21-cpu.log",
+      "sha256": "283e45c3653a3b424ddd32d2f5edf497ebd65cc93e4a865ee0f29eb3b8e0b950"
+    },
+    "V9_2_RESUME.md": {
+      "path": "experiments/e2a/V9_2_RESUME.md",
+      "sha256": "1e5502d2590b01a0a1eb339af1bbc8cf7559443a1103e4bd6c43dea2972b51ad"
+    }
+  }
+}

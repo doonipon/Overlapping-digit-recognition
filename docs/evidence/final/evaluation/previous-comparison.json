@@ -1,0 +1,61 @@
+{
+  "previous_e2e_evaluation": [
+    {
+      "split": "synthetic_val",
+      "model": "E0",
+      "previous_all": 1982,
+      "current_all": 1982,
+      "previous_count": 3129,
+      "current_count": 3129,
+      "sample_prediction_differences": 0
+    },
+    {
+      "split": "synthetic_val",
+      "model": "E1",
+      "previous_all": 1659,
+      "current_all": 1659,
+      "previous_count": 3073,
+      "current_count": 3073,
+      "sample_prediction_differences": 0
+    },
+    {
+      "split": "synthetic_val",
+      "model": "E2",
+      "previous_all": 1864,
+      "current_all": 1864,
+      "previous_count": 3149,
+      "current_count": 3149,
+      "sample_prediction_differences": 0
+    },
+    {
+      "split": "real_dev",
+      "model": "E0",
+      "previous_all": 40,
+      "current_all": 40,
+      "previous_count": 71,
+      "current_count": 71,
+      "sample_prediction_differences": 0
+    },
+    {
+      "split": "real_dev",
+      "model": "E1",
+      "previous_all": 50,
+      "current_all": 50,
+      "previous_count": 76,
+      "current_count": 76,
+      "sample_prediction_differences": 0
+    },
+    {
+      "split": "real_dev",
+      "model": "E2",
+      "previous_all": 50,
+      "current_all": 50,
+      "previous_count": 74,
+      "current_count": 74,
+      "sample_prediction_differences": 0
+    }
+  ],
+  "prior_E1_real_dev_prediction_matches": 100,
+  "prior_E1_real_dev_records": 100,
+  "prediction_differences": []
+}
