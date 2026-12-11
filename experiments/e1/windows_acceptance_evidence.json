@@ -1,0 +1,105 @@
+{
+  "acceptance_origin": {
+    "identity_embedded": false,
+    "signature": "none",
+    "source": "Owner-authorized reuse of completed Windows acceptance evidence, as stated in the task request",
+    "timestamp_embedded": false
+  },
+  "approval": {
+    "human_data_qa_pass": true,
+    "human_qa_scope": {
+      "contact_sheets": 65,
+      "covers_entire_120000_dataset_individually": false,
+      "fallback_samples_included": 55,
+      "image_quality": "515/515 PASS",
+      "label_correctness": "515/515 PASS",
+      "readability": "515/515 PASS",
+      "samples_reviewed": 515
+    },
+    "manifest_sha256": "a6c8ce5485ef4dcad1d1e8b78371425a539056c9ee490d0f4b540a809446aabb",
+    "mnist_writer_limitation_accepted": true,
+    "sha256": "448c96502e12104da342c471142e0a16a366a13f8412af4239a76c27a3199adb"
+  },
+  "e0": {
+    "dataset_lock_sha256": "7e3fbe2557b1e571d9fbe1d150261d9c8c307d3cd32c7f86bae684793f748120",
+    "generation_run_identity_original_zip": "NOT VERIFIED: E1 generation used the locked extracted E0 directory",
+    "windows_locked_payload_sha256": "PASS",
+    "windows_original_zip_sha256": "21f24d11f8603d8e15c0af4b39342e57476cc4a3d0f52cdc7633575bd4d06868"
+  },
+  "e1": {
+    "config_sha256": "0bb7762ce5047aec1f9b027f00814c7e5f302131932713df8037eae422c3529a",
+    "files_sha256": {
+      "config.json": "0bb7762ce5047aec1f9b027f00814c7e5f302131932713df8037eae422c3529a",
+      "hashes.json": "2cb86e14ed135de28a7923100e732f13f129a207865bdc60f0ee46757139fbd9",
+      "manifest.jsonl": "a6c8ce5485ef4dcad1d1e8b78371425a539056c9ee490d0f4b540a809446aabb",
+      "report.json": "f284eda6f90fe853ed5dec96de82e0ca05839c8af50271b0e34cd28ea7e653a6",
+      "run_identity.json": "d4e4836242c0703625f8b85e06b25b7ae6999220e5120f6b718ca2d74b74b11f",
+      "state.json": "56e7dc010f1d19e166ba77280a2f9f27f3df080256fd1136ced79a992f701eba"
+    },
+    "recorded_payload_sha256": {
+      "config.json": "0bb7762ce5047aec1f9b027f00814c7e5f302131932713df8037eae422c3529a",
+      "journal.sqlite3": "a049b8e44f1765254026a19b6b0f88afb50a49b2818b705f5646b6d3aba92a58",
+      "manifest.jsonl": "a6c8ce5485ef4dcad1d1e8b78371425a539056c9ee490d0f4b540a809446aabb",
+      "report.json": "f284eda6f90fe853ed5dec96de82e0ca05839c8af50271b0e34cd28ea7e653a6",
+      "run_identity.json": "d4e4836242c0703625f8b85e06b25b7ae6999220e5120f6b718ca2d74b74b11f",
+      "sampling.jsonl": "b9eaac02436db5590660eceadf7ee614e9132d4cb616e7eea97c9aee2a1a9874"
+    },
+    "report_sha256": "f284eda6f90fe853ed5dec96de82e0ca05839c8af50271b0e34cd28ea7e653a6",
+    "run_identity_sha256": "d4e4836242c0703625f8b85e06b25b7ae6999220e5120f6b718ca2d74b74b11f",
+    "state": "COMPLETE"
+  },
+  "kaggle_scope": {
+    "e0": "Kaggle checks the pinned E0 lock and val manifest only; validation PNG hashes are checked when each validation sample is loaded. Original E0 ZIP SHA is not re-verified on Kaggle.",
+    "journal": "Windows evidence is reused; Kaggle does not open or re-run SQLite integrity check.",
+    "manifest": "Read once and hash against the Windows-accepted pin because the trainer needs labels/paths.",
+    "pngs": "Not batch-scanned before training; each PNG SHA and image contract are checked when the training/validation loader reads that sample.",
+    "preflight": "Check mounted paths/files, pinned source bundle and small metadata; do not walk/hash/decode all E1 PNGs or scan the E1 journal/quota/Human QA.",
+    "quota": "Kaggle GPU quota must be manually confirmed by the user; notebook requires an explicit boolean before training."
+  },
+  "schema": "e1-windows-acceptance-reuse-v1",
+  "source_v7": {
+    "base_commit": "74b8c224cbfb15197ee2cd04374e31bd4368a51a",
+    "source_manifest_sha256": "dc29a18f11fa316dda59720d62b827b774647a310bfa6f35910e8729f8b19d2d",
+    "zip_sha256": "e5a51ed070f67fb21b15e4b0cc78cd3d3a83473769acb68cd4480295ec967484"
+  },
+  "windows_acceptance": {
+    "class_counts": {
+      "pair_classes_10_to_64": 2000,
+      "single_classes_0_to_9": 1000
+    },
+    "classes": 65,
+    "dataset_run": "e1-successor-v2-prefix10448-20261204",
+    "groups": {
+      "different": 90000,
+      "repeated": 20000,
+      "single": 10000
+    },
+    "human_qa": {
+      "covers_entire_120000_dataset_individually": false,
+      "image_quality": "515/515 PASS",
+      "label_correctness": "515/515 PASS",
+      "readability": "515/515 PASS",
+      "samples_reviewed": 515,
+      "status": "PASS"
+    },
+    "journal_integrity": "ok",
+    "journal_sha256": "a049b8e44f1765254026a19b6b0f88afb50a49b2818b705f5646b6d3aba92a58",
+    "manifest_sha256": "a6c8ce5485ef4dcad1d1e8b78371425a539056c9ee490d0f4b540a809446aabb",
+    "overlap_bins": {
+      "high": 27500,
+      "low": 27500,
+      "medium": 27500,
+      "none": 27500
+    },
+    "png_count": 120000,
+    "replay_verified": 120000,
+    "sample_count": 120000,
+    "scope": "Full dataset, hash, Manifest, class/group/overlap quotas, journal integrity, source identity, E0 locked payload and replay were verified on Windows before this Kaggle run. This receipt reuses that evidence; it does not claim those checks were repeated on Kaggle.",
+    "source_audit": {
+      "cross_split_groups": [],
+      "test_pixels_read": false,
+      "writer_disjoint_verified": false
+    },
+    "status": "PASS"
+  }
+}

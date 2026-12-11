@@ -115,3 +115,7 @@ Tiền xử lý real: xác định polarity, chuyển xám, lấy vùng chứa t
 - Shape theo kích thước đầu vào đã khóa sau pilot (ứng viên 1×36×36), hữu hạn, đúng dải giá trị; cùng config/seed cho ảnh giống nhau.
 - Xem montage mẫu đơn, cặp lặp, cặp khác nhau và từng mức chồng của mẫu đôi trước khi khóa test.
 - Lưu báo cáo đếm 65 lớp, ba nhóm số lượng/kiểu cặp, nguồn, mức chồng của mẫu đôi và hash manifest. Không commit toàn bộ dữ liệu hoặc checkpoint.
+
+## Split dùng trong báo cáo cuối
+
+E0 dùng 32.500 train, 3.250 synthetic validation và 3.250 synthetic test. E1/E2 dùng 120.000 train và cùng validation E0. Real-dev gồm 100 ảnh QA/PH dùng chọn preprocessing; real-test TH có 50 ảnh và được mở sau khi cấu hình đã khóa. [Audit nguồn và checksum](evidence/final/provenance/data_audit.json). MNIST thiếu writer ID; audit không xác nhận writer-disjoint.

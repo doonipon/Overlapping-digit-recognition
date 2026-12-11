@@ -1,0 +1,26 @@
+{
+  "mnist": {
+    "origin": "https://github.com/cvdfoundation/mnist",
+    "usage": "Existing project MNIST input; private experiment; no dataset redistribution grant inferred from mirror",
+    "train_images_md5": "f68b3c2dcbeaaa9fbdd348bbdeb94873",
+    "train_labels_md5": "d53e105ee54ea40749a09fcbcd1e9432",
+    "orientation": "identity, raw IDX",
+    "writer_identity": "NOT AVAILABLE in IDX; source-only registry is not writer-disjoint proof"
+  },
+  "emnist_digits": {
+    "origin": "https://www.nist.gov/itl/products-and-services/emnist-dataset",
+    "publisher_rights_record": "https://researchdata.edu.au/extended-mnist-emnist-dataset/2368050",
+    "rights_record": "Copyright Western Sydney University; CC BY-ND 4.0",
+    "license": "https://creativecommons.org/licenses/by-nd/4.0/legalcode.en",
+    "orientation_reference": "https://www.tensorflow.org/datasets/catalog/emnist",
+    "orientation": "raw IDX transpose; do not transpose an already corrected export",
+    "status": "BLOCKED pending provenance, internal use review, writer origin map, locked test fingerprint index and orientation QA",
+    "redistribute_augmented_pixels": false,
+    "dataset_or_gpu_tests": "NOT RUN"
+  },
+  "usps": {
+    "origin": "https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/multiclass.html",
+    "status": "EXCLUDED: dataset-specific license and quality not verified",
+    "downloaded": false
+  }
+}

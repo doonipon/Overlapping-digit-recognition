@@ -1,0 +1,8 @@
+{
+  "canvas_size": 36,
+  "content_size": 28,
+  "foreground_threshold": 0.08,
+  "invert": "auto",
+  "background_method": "global",
+  "background_noise_floor": 0.025
+}

@@ -1,0 +1,12 @@
+# Preserve the source and evidence byte identities on every platform.
+docs/evidence/final/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+experiments/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+configs/locked-preprocessing-real-v2.json -text
+configs/mnist_generator_39000_v1.json -text
+
+# Keep audited release bytes and the unified patch context markers.
+experiments/e1/kaggle_training.py whitespace=trailing-space,space-before-tab,cr-at-eol,-blank-at-eof
+experiments/e2a/checkpoint_orchestration.py whitespace=trailing-space,space-before-tab,cr-at-eol,-blank-at-eof
+experiments/releases/*.patch whitespace=-blank-at-eol,space-before-tab,cr-at-eol
+# E2 v9.2 pins this mixed-line-ending regression fixture byte for byte.
+tests/test_e2a_sampling.py -text whitespace=trailing-space,space-before-tab,cr-at-eol

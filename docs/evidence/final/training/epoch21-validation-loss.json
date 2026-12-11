@@ -1,0 +1,8 @@
+{
+  "epoch": 21,
+  "margin_loss": 0.3322115918781895,
+  "all_label_correct": 1841,
+  "N": 3250,
+  "checkpoint_sha256": "9a178344f0ca3d4c5efaa27b731b2168fe314a4587497293ccaa0e611b162d00",
+  "batch_size": 8
+}

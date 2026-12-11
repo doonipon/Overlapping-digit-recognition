@@ -1,0 +1,536 @@
+[
+  {
+    "split": "synthetic_val",
+    "model": "E0",
+    "records": 3250,
+    "status": "PASS",
+    "independent_recount": {
+      "errors": 0,
+      "all": 1982,
+      "count": 3129
+    },
+    "groups": {
+      "single": {
+        "N": 500,
+        "all": 444,
+        "count": 468,
+        "error": 0
+      },
+      "double_same": {
+        "N": 500,
+        "all": 333,
+        "count": 474,
+        "error": 0
+      },
+      "double_diff": {
+        "N": 2250,
+        "all": 1205,
+        "count": 2187,
+        "error": 0
+      }
+    },
+    "overlap": {
+      "high": {
+        "N": 1664,
+        "all": 901,
+        "count": 1595,
+        "error": 0
+      },
+      "low": {
+        "N": 95,
+        "all": 55,
+        "count": 94,
+        "error": 0
+      },
+      "medium": {
+        "N": 977,
+        "all": 570,
+        "count": 959,
+        "error": 0
+      },
+      "none": {
+        "N": 14,
+        "all": 12,
+        "count": 13,
+        "error": 0
+      }
+    }
+  },
+  {
+    "split": "synthetic_val",
+    "model": "E1",
+    "records": 3250,
+    "status": "PASS",
+    "independent_recount": {
+      "errors": 0,
+      "all": 1659,
+      "count": 3073
+    },
+    "groups": {
+      "single": {
+        "N": 500,
+        "all": 434,
+        "count": 444,
+        "error": 0
+      },
+      "double_same": {
+        "N": 500,
+        "all": 278,
+        "count": 451,
+        "error": 0
+      },
+      "double_diff": {
+        "N": 2250,
+        "all": 947,
+        "count": 2178,
+        "error": 0
+      }
+    },
+    "overlap": {
+      "high": {
+        "N": 1664,
+        "all": 630,
+        "count": 1550,
+        "error": 0
+      },
+      "low": {
+        "N": 95,
+        "all": 68,
+        "count": 95,
+        "error": 0
+      },
+      "medium": {
+        "N": 977,
+        "all": 514,
+        "count": 970,
+        "error": 0
+      },
+      "none": {
+        "N": 14,
+        "all": 13,
+        "count": 14,
+        "error": 0
+      }
+    }
+  },
+  {
+    "split": "synthetic_val",
+    "model": "E2",
+    "records": 3250,
+    "status": "PASS",
+    "independent_recount": {
+      "errors": 0,
+      "all": 1864,
+      "count": 3149
+    },
+    "groups": {
+      "single": {
+        "N": 500,
+        "all": 447,
+        "count": 456,
+        "error": 0
+      },
+      "double_same": {
+        "N": 500,
+        "all": 339,
+        "count": 473,
+        "error": 0
+      },
+      "double_diff": {
+        "N": 2250,
+        "all": 1078,
+        "count": 2220,
+        "error": 0
+      }
+    },
+    "overlap": {
+      "high": {
+        "N": 1664,
+        "all": 798,
+        "count": 1612,
+        "error": 0
+      },
+      "low": {
+        "N": 95,
+        "all": 66,
+        "count": 95,
+        "error": 0
+      },
+      "medium": {
+        "N": 977,
+        "all": 540,
+        "count": 972,
+        "error": 0
+      },
+      "none": {
+        "N": 14,
+        "all": 13,
+        "count": 14,
+        "error": 0
+      }
+    }
+  },
+  {
+    "split": "real_dev",
+    "model": "E0",
+    "records": 100,
+    "status": "PASS",
+    "independent_recount": {
+      "errors": 0,
+      "all": 40,
+      "count": 71
+    },
+    "groups": {
+      "single": {
+        "N": 33,
+        "all": 23,
+        "count": 26,
+        "error": 0
+      },
+      "double_diff": {
+        "N": 33,
+        "all": 6,
+        "count": 21,
+        "error": 0
+      },
+      "double_same": {
+        "N": 34,
+        "all": 11,
+        "count": 24,
+        "error": 0
+      }
+    },
+    "overlap": {}
+  },
+  {
+    "split": "real_dev",
+    "model": "E1",
+    "records": 100,
+    "status": "PASS",
+    "independent_recount": {
+      "errors": 0,
+      "all": 50,
+      "count": 76
+    },
+    "groups": {
+      "single": {
+        "N": 33,
+        "all": 11,
+        "count": 11,
+        "error": 0
+      },
+      "double_diff": {
+        "N": 33,
+        "all": 15,
+        "count": 32,
+        "error": 0
+      },
+      "double_same": {
+        "N": 34,
+        "all": 24,
+        "count": 33,
+        "error": 0
+      }
+    },
+    "overlap": {}
+  },
+  {
+    "split": "real_dev",
+    "model": "E2",
+    "records": 100,
+    "status": "PASS",
+    "independent_recount": {
+      "errors": 0,
+      "all": 50,
+      "count": 74
+    },
+    "groups": {
+      "single": {
+        "N": 33,
+        "all": 8,
+        "count": 8,
+        "error": 0
+      },
+      "double_diff": {
+        "N": 33,
+        "all": 16,
+        "count": 32,
+        "error": 0
+      },
+      "double_same": {
+        "N": 34,
+        "all": 26,
+        "count": 34,
+        "error": 0
+      }
+    },
+    "overlap": {}
+  },
+  {
+    "split": "synthetic_test",
+    "model": "E0",
+    "records": 3250,
+    "status": "PASS",
+    "independent_recount": {
+      "errors": 0,
+      "all": 1959,
+      "count": 3118
+    },
+    "groups": {
+      "single": {
+        "N": 500,
+        "all": 448,
+        "count": 462,
+        "error": 0
+      },
+      "double_same": {
+        "N": 500,
+        "all": 307,
+        "count": 460,
+        "error": 0
+      },
+      "double_diff": {
+        "N": 2250,
+        "all": 1204,
+        "count": 2196,
+        "error": 0
+      }
+    },
+    "overlap": {
+      "high": {
+        "N": 1742,
+        "all": 938,
+        "count": 1658,
+        "error": 0
+      },
+      "medium": {
+        "N": 920,
+        "all": 524,
+        "count": 910,
+        "error": 0
+      },
+      "low": {
+        "N": 72,
+        "all": 37,
+        "count": 72,
+        "error": 0
+      },
+      "none": {
+        "N": 16,
+        "all": 12,
+        "count": 16,
+        "error": 0
+      }
+    }
+  },
+  {
+    "split": "synthetic_test",
+    "model": "E1",
+    "records": 3250,
+    "status": "PASS",
+    "independent_recount": {
+      "errors": 0,
+      "all": 1591,
+      "count": 3068
+    },
+    "groups": {
+      "single": {
+        "N": 500,
+        "all": 428,
+        "count": 436,
+        "error": 0
+      },
+      "double_same": {
+        "N": 500,
+        "all": 262,
+        "count": 446,
+        "error": 0
+      },
+      "double_diff": {
+        "N": 2250,
+        "all": 901,
+        "count": 2186,
+        "error": 0
+      }
+    },
+    "overlap": {
+      "high": {
+        "N": 1742,
+        "all": 666,
+        "count": 1631,
+        "error": 0
+      },
+      "medium": {
+        "N": 920,
+        "all": 441,
+        "count": 914,
+        "error": 0
+      },
+      "low": {
+        "N": 72,
+        "all": 42,
+        "count": 71,
+        "error": 0
+      },
+      "none": {
+        "N": 16,
+        "all": 14,
+        "count": 16,
+        "error": 0
+      }
+    }
+  },
+  {
+    "split": "synthetic_test",
+    "model": "E2",
+    "records": 3250,
+    "status": "PASS",
+    "independent_recount": {
+      "errors": 0,
+      "all": 1773,
+      "count": 3147
+    },
+    "groups": {
+      "single": {
+        "N": 500,
+        "all": 454,
+        "count": 461,
+        "error": 0
+      },
+      "double_same": {
+        "N": 500,
+        "all": 312,
+        "count": 465,
+        "error": 0
+      },
+      "double_diff": {
+        "N": 2250,
+        "all": 1007,
+        "count": 2221,
+        "error": 0
+      }
+    },
+    "overlap": {
+      "high": {
+        "N": 1742,
+        "all": 756,
+        "count": 1679,
+        "error": 0
+      },
+      "medium": {
+        "N": 920,
+        "all": 507,
+        "count": 919,
+        "error": 0
+      },
+      "low": {
+        "N": 72,
+        "all": 43,
+        "count": 72,
+        "error": 0
+      },
+      "none": {
+        "N": 16,
+        "all": 13,
+        "count": 16,
+        "error": 0
+      }
+    }
+  },
+  {
+    "split": "real_test",
+    "model": "E0",
+    "records": 50,
+    "status": "PASS",
+    "independent_recount": {
+      "errors": 0,
+      "all": 11,
+      "count": 36
+    },
+    "groups": {
+      "single": {
+        "N": 17,
+        "all": 2,
+        "count": 5,
+        "error": 0
+      },
+      "double_diff": {
+        "N": 17,
+        "all": 4,
+        "count": 15,
+        "error": 0
+      },
+      "double_same": {
+        "N": 16,
+        "all": 5,
+        "count": 16,
+        "error": 0
+      }
+    },
+    "overlap": {}
+  },
+  {
+    "split": "real_test",
+    "model": "E1",
+    "records": 50,
+    "status": "PASS",
+    "independent_recount": {
+      "errors": 0,
+      "all": 17,
+      "count": 37
+    },
+    "groups": {
+      "single": {
+        "N": 17,
+        "all": 4,
+        "count": 4,
+        "error": 0
+      },
+      "double_diff": {
+        "N": 17,
+        "all": 6,
+        "count": 17,
+        "error": 0
+      },
+      "double_same": {
+        "N": 16,
+        "all": 7,
+        "count": 16,
+        "error": 0
+      }
+    },
+    "overlap": {}
+  },
+  {
+    "split": "real_test",
+    "model": "E2",
+    "records": 50,
+    "status": "PASS",
+    "independent_recount": {
+      "errors": 0,
+      "all": 19,
+      "count": 37
+    },
+    "groups": {
+      "single": {
+        "N": 17,
+        "all": 4,
+        "count": 4,
+        "error": 0
+      },
+      "double_diff": {
+        "N": 17,
+        "all": 8,
+        "count": 17,
+        "error": 0
+      },
+      "double_same": {
+        "N": 16,
+        "all": 7,
+        "count": 16,
+        "error": 0
+      }
+    },
+    "overlap": {}
+  }
+]

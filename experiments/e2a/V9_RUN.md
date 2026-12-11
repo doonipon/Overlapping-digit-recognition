@@ -1,0 +1,9 @@
+# Chạy E2-Kaggle-v9
+
+1. Tạo Dataset **Private** `phngngbchminh/e2-packed-e1-e0-v1`. Upload chín file trong thư mục bàn giao `e2-packed-e1-e0-v1` vào thư mục gốc của Dataset. Nếu dùng ZIP bàn giao, giải nén trước khi upload nếu Kaggle giữ ZIP nguyên. Trong phần Input phải nhìn thấy `packed_manifest.json`, bốn file `.npy` và bốn file metadata. Không cần gắn lại các dataset PNG E1/E0.
+2. Cập nhật source Dataset `phngngbchminh/e2a-capsnet-source` bằng ZIP v9 và gắn đúng một source Dataset. Gắn `phngngbchminh/e1-owner-approval` hiện có và Dataset packed ở bước 1. Import notebook v9 rồi khởi động kernel mới với GPU T4. Checkpoint sink dùng API, giữ ngoài Input.
+3. Ở cell cấu hình, giữ `EXPERIMENT='E2-E'`. Bật `RUN_CHECKPOINT_PREFLIGHT=True`, `RUN_GPU_BENCHMARK=True` và `GPU_QUOTA_CONFIRMED=True` sau khi xác nhận quota. Với checkpoint E2-E đã có, đặt `MODE='resume'`, giữ đúng `RUN_ID` và sink `phngngbchminh/e2e-capsnet-checkpoints`. Chọn `MODE='new'` cho sink mới hợp lệ. Nếu muốn bắt đầu training trong cùng lần Run All khi mọi cổng PASS, bật rõ `RUN_TRAINING=True`; mặc định False để xem benchmark trước. Chỉ sửa các giá trị trong cell cấu hình.
+
+Benchmark đo 1.000 batch sau warm-up, chạy validation đầy đủ, cộng thời gian nạp và xác minh packed data cùng chi phí checkpoint local và dự phòng mạng. Gate tối đa 600 giây. Có thể điền `PROFILE_EVIDENCE_DATASET` bằng handle Private riêng `phngngbchminh/e2-profile-<run>` để sao lưu log benchmark ngoài phiên. Giữ dataset evidence tách khỏi sink checkpoint.
+
+Mảng chứa train E1 và validation E0, theo đúng thứ tự Manifest, dạng `uint8`. Notebook khóa SHA của `packed_manifest.json`, file này khóa SHA từng mảng và metadata. Loader đọc và xác minh mảng trước khi đưa vào RAM; mỗi batch chuyển pixel sang FP32 theo đúng phép chia 255 của loader cũ.

@@ -1,0 +1,1371 @@
+{
+  "selection": "20 mã sample_id sai đầu tiên theo thứ tự từ điển, riêng từng tập, gồm cả lỗi xử lý",
+  "records": [
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c00-0018",
+      "true_labels": [
+        0
+      ],
+      "pred_labels": [
+        0,
+        6
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c00-0018.png",
+      "sha256": "2ba6ba6dcdca1d76d90df20b154326ea47c013fd4f4c342d7af606aaa37fe7a8",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c00-0020",
+      "true_labels": [
+        0
+      ],
+      "pred_labels": [
+        1,
+        6
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c00-0020.png",
+      "sha256": "07d0917f79acc01db9a6776e97169fa40b81b07eb52a8c691ba5fec432cda501",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c00-0031",
+      "true_labels": [
+        0
+      ],
+      "pred_labels": [
+        0,
+        0
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c00-0031.png",
+      "sha256": "c6ac6d9602e6b30005c02b5f68d422a4f888e1ac566bae0b26630d91d8f0b342",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c00-0045",
+      "true_labels": [
+        0
+      ],
+      "pred_labels": [
+        0,
+        0
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c00-0045.png",
+      "sha256": "456b03d813f46fcf72a4b63f47c5ae77b2d23e1298dea56f544b240beeaed251",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c00-0049",
+      "true_labels": [
+        0
+      ],
+      "pred_labels": [
+        0,
+        3
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c00-0049.png",
+      "sha256": "503ddc065c516bfe08d91fb01e16e54ccfdb793a22b9530501f2a796f8447218",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c01-0022",
+      "true_labels": [
+        1
+      ],
+      "pred_labels": [
+        2
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c01-0022.png",
+      "sha256": "8503c56319532c436d4648a2ee32af074bf2753d073d243efa3835112e4a35f9",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c02-0013",
+      "true_labels": [
+        2
+      ],
+      "pred_labels": [
+        2,
+        5
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c02-0013.png",
+      "sha256": "1462bea2625d779284addcc1e1523f69d29770db98629743416966d93730c7e1",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c02-0018",
+      "true_labels": [
+        2
+      ],
+      "pred_labels": [
+        0,
+        2
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c02-0018.png",
+      "sha256": "bc62c577615500e35310ac5fcb91915d8fb66b1fff342331021a0d82424f3679",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c02-0022",
+      "true_labels": [
+        2
+      ],
+      "pred_labels": [
+        7
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c02-0022.png",
+      "sha256": "453dd2ef75b5fbe89b5f18df14398ecde2421aa4017417a1e377ad9ff1b17d3c",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c02-0040",
+      "true_labels": [
+        2
+      ],
+      "pred_labels": [
+        4
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c02-0040.png",
+      "sha256": "b0dbd81a9544522c5c6a824fc5da4a5e06f19826118fd1d358c58119e2a2e2a1",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c02-0044",
+      "true_labels": [
+        2
+      ],
+      "pred_labels": [
+        2,
+        4
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c02-0044.png",
+      "sha256": "eda6cb860c1a0075c8f04aae2ed38f00c9431a93f2f3bac8fbfe4b7c16dbea69",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c03-0019",
+      "true_labels": [
+        3
+      ],
+      "pred_labels": [
+        2,
+        3
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c03-0019.png",
+      "sha256": "d3b78ed5c8764f86efa61ffc3d01620f851aad372a8960dfbc041d27ca20d9fc",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c03-0020",
+      "true_labels": [
+        3
+      ],
+      "pred_labels": [
+        8
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c03-0020.png",
+      "sha256": "372dd9d4bdb26b79173febfb0181aa8e1d9566ccbf5b115ceb8b1599776efa24",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c03-0032",
+      "true_labels": [
+        3
+      ],
+      "pred_labels": [
+        3,
+        3
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c03-0032.png",
+      "sha256": "44551ef8f08fcbb3d7f0d40f4e2614d708f3341081462f4b4978c5ffe59c4568",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c03-0040",
+      "true_labels": [
+        3
+      ],
+      "pred_labels": [
+        1,
+        3
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c03-0040.png",
+      "sha256": "d1b22741a3eed139c8d031e263cc8ec652e84d3adcca943cbc16ec774c99e070",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c03-0041",
+      "true_labels": [
+        3
+      ],
+      "pred_labels": [
+        6,
+        7
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c03-0041.png",
+      "sha256": "d5ab164f195b8a9c1d95559ffa42817af8a225dccef8321b5c7bd49346c40f30",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c04-0007",
+      "true_labels": [
+        4
+      ],
+      "pred_labels": [
+        1,
+        4
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c04-0007.png",
+      "sha256": "afef0dc326d07ba1d418ed7094d3bde0755c4266b868f70b210cf2f0133e2ebf",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c04-0027",
+      "true_labels": [
+        4
+      ],
+      "pred_labels": [
+        1,
+        4
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c04-0027.png",
+      "sha256": "6e2ce660baf4792f1cb0634b11020640ef13b1e3d678bb6bf41d2d7d4cbea2e1",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c04-0035",
+      "true_labels": [
+        4
+      ],
+      "pred_labels": [
+        1,
+        4
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c04-0035.png",
+      "sha256": "0055a21e6e89a713d3e8d02f9d35dd8784633c011555420f53f92500d0b821f7",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "synthetic_val",
+      "sample_id": "p04-mnist-39000-v1-val-c04-0040",
+      "true_labels": [
+        4
+      ],
+      "pred_labels": [
+        1,
+        4
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_val/p04-mnist-39000-v1-val-c04-0040.png",
+      "sha256": "a74ea05a44d23d471c7fb5c5bde7c703d778a0c519b32836ecdf8eb2415f8308",
+      "total_errors_in_split": 1386
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_02",
+      "true_labels": [
+        1
+      ],
+      "pred_labels": [
+        1,
+        2
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_02.png",
+      "sha256": "9cad9f89c3d65e198352b90ebec97aec5e13eb0434889a7d059606215ad614a2",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_03",
+      "true_labels": [
+        2
+      ],
+      "pred_labels": [
+        2,
+        2
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_03.png",
+      "sha256": "5b55f921ca9fbf078adc33f8885daec41c9220796891fe2cf52b11be82d3e7e6",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_05",
+      "true_labels": [
+        4
+      ],
+      "pred_labels": [
+        1,
+        4
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_05.png",
+      "sha256": "1ee915d92f753a87b3a1b5b29a7a89db1bf29f1271a9e7abefa75b572de41c46",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_07",
+      "true_labels": [
+        6
+      ],
+      "pred_labels": [
+        0,
+        6
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_07.png",
+      "sha256": "bd4bb058140ec084c682b1290c7442f64cb8a33887f8436066c642e37ab54611",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_08",
+      "true_labels": [
+        7
+      ],
+      "pred_labels": [
+        7,
+        7
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_08.png",
+      "sha256": "80611dbf331149b3d1c97bbc7adfa835223f68b8cb7ad62f2562537efb2d4f2f",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_09",
+      "true_labels": [
+        8
+      ],
+      "pred_labels": [
+        0,
+        9
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_09.png",
+      "sha256": "13c9deaa7efe9ed295189b3c20d3322e92b492f18c190a33e8a61492c13ef4f7",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_10",
+      "true_labels": [
+        9
+      ],
+      "pred_labels": [
+        9,
+        9
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_10.png",
+      "sha256": "2ab9fa8fffb507b3bd0513b97f67bf31bf7affdd3b873b019f81177d07b23c44",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_14",
+      "true_labels": [
+        6
+      ],
+      "pred_labels": [
+        0,
+        6
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_14.png",
+      "sha256": "c39c139d29a8528df54443d04413e917923ff2b1202c4624264ab78273649535",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_15",
+      "true_labels": [
+        8
+      ],
+      "pred_labels": [
+        0,
+        9
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_15.png",
+      "sha256": "f95e3d184d67da1c4b47fb712eef95fcb39d14ad5fa5fa253a0ddd390e8fc82e",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_16",
+      "true_labels": [
+        1
+      ],
+      "pred_labels": [
+        1,
+        1
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_16.png",
+      "sha256": "e9db8a8c4fe9fe050a26f9e9b27901e0bd12dd40bd3a7809560a67503e1a4025",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_17",
+      "true_labels": [
+        9
+      ],
+      "pred_labels": [
+        1,
+        9
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_17.png",
+      "sha256": "69ec865c4eeb07b4af971a92f22125baa61cae3c2e12129c1443ad8ecc6360d3",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_20",
+      "true_labels": [
+        1,
+        6
+      ],
+      "pred_labels": [
+        6,
+        6
+      ],
+      "group": "double_diff",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_20.png",
+      "sha256": "7976ff78268f6e1a0c3bf1a0344a3a228bc0de9b2f5b8f231962691010bdbd76",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_24",
+      "true_labels": [
+        1,
+        9
+      ],
+      "pred_labels": [
+        6,
+        9
+      ],
+      "group": "double_diff",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_24.png",
+      "sha256": "155219b75cb17bb0538fbd1b7536f48ef8031aab758a46296eba5b020c3b85ef",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_28",
+      "true_labels": [
+        1,
+        8
+      ],
+      "pred_labels": [
+        2,
+        8
+      ],
+      "group": "double_diff",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_28.png",
+      "sha256": "9cd3bf8b0f7a032ddd6a790bd5e50e96072bf9d3fda29ee857d3703bc5742a3c",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_29",
+      "true_labels": [
+        4,
+        6
+      ],
+      "pred_labels": [
+        6,
+        6
+      ],
+      "group": "double_diff",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_29.png",
+      "sha256": "2acc4ee8937fdaa41eae044be3b1a78b200ba0554193b301c30a8fe7e7a1cec1",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_35",
+      "true_labels": [
+        1,
+        1
+      ],
+      "pred_labels": [
+        4,
+        4
+      ],
+      "group": "double_same",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_35.png",
+      "sha256": "ff49fcb8edf6f4affba49b8455e469e82b5d08d0f24f84cb5876664ea88c97ff",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "ph_36",
+      "true_labels": [
+        2,
+        2
+      ],
+      "pred_labels": [
+        2,
+        3
+      ],
+      "group": "double_same",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/ph_36.png",
+      "sha256": "071ee2e9beb3429a8611080c40a2b050aa3ff3b0dfd291b8153004898031e86a",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "qa_01",
+      "true_labels": [
+        1
+      ],
+      "pred_labels": [
+        1,
+        1
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/qa_01.png",
+      "sha256": "4839ccfb79e5ad84ae8856da594c990c28099a790891a0c9d04a8efcb694006a",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "qa_02",
+      "true_labels": [
+        3
+      ],
+      "pred_labels": [
+        3,
+        3
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/qa_02.png",
+      "sha256": "d782f161932247ef1980ae3bfa82a5f3ad41db93ebcaf09b6082d7ff1fe7400c",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "real_dev",
+      "sample_id": "qa_03",
+      "true_labels": [
+        4
+      ],
+      "pred_labels": [
+        1,
+        4
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_dev/qa_03.png",
+      "sha256": "85707b5f99b0f6727b421a2e52d0eaf81ecbb49f3eaf07e25d9ffc471c976bde",
+      "total_errors_in_split": 50
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c00-0020",
+      "true_labels": [
+        0
+      ],
+      "pred_labels": [
+        0,
+        0
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c00-0020.png",
+      "sha256": "148983ba79a2369e27641c2774046108447102bf9939b189164c375cb6a21d05",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c00-0021",
+      "true_labels": [
+        0
+      ],
+      "pred_labels": [
+        3
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c00-0021.png",
+      "sha256": "beb91b600272606ddfd5012f03157c96ac0ca8a6a0b4626ad49e108097ff83d2",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c00-0035",
+      "true_labels": [
+        0
+      ],
+      "pred_labels": [
+        0,
+        6
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c00-0035.png",
+      "sha256": "129479d9d66f276dbd25e581b20d2b2e119a0efbdbd046796c6cff9da25a9467",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c00-0041",
+      "true_labels": [
+        0
+      ],
+      "pred_labels": [
+        0,
+        0
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c00-0041.png",
+      "sha256": "09d86f27aa7f92aaed9a234cee13b17aab09d7a51acb9ceb5e3dd54a3a30c322",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c00-0044",
+      "true_labels": [
+        0
+      ],
+      "pred_labels": [
+        0,
+        5
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c00-0044.png",
+      "sha256": "d646a1dde431cdb9eca6d35357825e83c874d38a0e062b7379e878fd25f2edd8",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c00-0048",
+      "true_labels": [
+        0
+      ],
+      "pred_labels": [
+        0,
+        7
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c00-0048.png",
+      "sha256": "187b1629272de7e5581fde315b25893de9db7ff0c46e830a5b339cf65b6b76b7",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c02-0039",
+      "true_labels": [
+        2
+      ],
+      "pred_labels": [
+        1,
+        2
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c02-0039.png",
+      "sha256": "340e6a008218770da691c4210e11fb9b00b62d4726697e5c1e66ff36e4862d03",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c03-0013",
+      "true_labels": [
+        3
+      ],
+      "pred_labels": [
+        2,
+        3
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c03-0013.png",
+      "sha256": "470a12b538d0e467ee1874dddc3af4269b7d559559257218bff20bb7841b71f2",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c03-0015",
+      "true_labels": [
+        3
+      ],
+      "pred_labels": [
+        3,
+        3
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c03-0015.png",
+      "sha256": "406949863e23f3878c0ade28b7c8c4da101a205bab1e9bc30bb2818f67803e72",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c03-0017",
+      "true_labels": [
+        3
+      ],
+      "pred_labels": [
+        1,
+        3
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c03-0017.png",
+      "sha256": "5b07d131ae56ca190cdc1cc5f07ac004f9690dfa939684b182a4c3f1b4bdce8c",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c03-0031",
+      "true_labels": [
+        3
+      ],
+      "pred_labels": [
+        3,
+        6
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c03-0031.png",
+      "sha256": "e4aaff2fe05d439fdb3dcfd67f7bb5b1808befb02d912f27bf7ef786ffb9c8a9",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c04-0007",
+      "true_labels": [
+        4
+      ],
+      "pred_labels": [
+        1,
+        4
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c04-0007.png",
+      "sha256": "466e3b75937f02b1bb06cc601df2cd8316cca301c63b52c05b5a1fd486322746",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c04-0011",
+      "true_labels": [
+        4
+      ],
+      "pred_labels": [
+        1,
+        4
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c04-0011.png",
+      "sha256": "3663ccd61aa551d6ac72d5ba1eaf539b908ac347515b3b0c10c9a35a7dd1f005",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c04-0019",
+      "true_labels": [
+        4
+      ],
+      "pred_labels": [
+        1,
+        6
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c04-0019.png",
+      "sha256": "bdca33af080b17fd59a6376c39c32c81477c1f901759df7fc0a8c4c8dce2316c",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c04-0021",
+      "true_labels": [
+        4
+      ],
+      "pred_labels": [
+        4,
+        9
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c04-0021.png",
+      "sha256": "52135a523a7379c96ee5f1ddf5950441c73f3708e41e6cf1d7f68b53b243dbd4",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c05-0019",
+      "true_labels": [
+        5
+      ],
+      "pred_labels": [
+        7
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c05-0019.png",
+      "sha256": "95890b59fb2cbcf3505f4d8756edbdcfdb0cbfc783c492e585a5c9fe9c086eff",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c05-0027",
+      "true_labels": [
+        5
+      ],
+      "pred_labels": [
+        2,
+        5
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c05-0027.png",
+      "sha256": "b7c6f67634dd41cfbe026934d7793fb675b5710262cff37389f583434a4664d0",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c05-0040",
+      "true_labels": [
+        5
+      ],
+      "pred_labels": [
+        3
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c05-0040.png",
+      "sha256": "8c251ea314c7b91c3ea3a5c8de5979d29aad433c262a9b56ae590b1d77ffed93",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c05-0046",
+      "true_labels": [
+        5
+      ],
+      "pred_labels": [
+        5,
+        5
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c05-0046.png",
+      "sha256": "f3485b22fbae99cd2db5f0f81fac2ab3242d54925a154abdd8092713829dd438",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "synthetic_test",
+      "sample_id": "p04-mnist-39000-v1-test-c05-0049",
+      "true_labels": [
+        5
+      ],
+      "pred_labels": [
+        4,
+        5
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/synthetic_test/p04-mnist-39000-v1-test-c05-0049.png",
+      "sha256": "36b4c60a7f6257cc9d610fd8f45cc699b1718fa245b40d5821b1d01f53db0f33",
+      "total_errors_in_split": 1477
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_01",
+      "true_labels": [
+        3
+      ],
+      "pred_labels": [
+        1,
+        3
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_01.png",
+      "sha256": "3f5f0348c9eac45e75d74a70679f3729048a775e212a5b1211c0c72ff4b69ec5",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_02",
+      "true_labels": [
+        8
+      ],
+      "pred_labels": [
+        1,
+        1
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_02.png",
+      "sha256": "980eec12cc3bb4ab7570c361bb90375dd284fd2abebd477dfe7ab8cdf37cceca",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_03",
+      "true_labels": [
+        1
+      ],
+      "pred_labels": [
+        1,
+        1
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_03.png",
+      "sha256": "2d767874bcfe057022907afe59b62af0d99884a154d159c1644a0715af4d1d02",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_05",
+      "true_labels": [
+        0
+      ],
+      "pred_labels": [
+        1,
+        7
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_05.png",
+      "sha256": "2f0f50c1e6ed5fcfb43ec367385a5454668c484fc91ed1f0dc319c2548971a41",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_06",
+      "true_labels": [
+        2
+      ],
+      "pred_labels": [
+        1,
+        2
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_06.png",
+      "sha256": "24a45d62e4607b8d237c1130b273b3d99e8976d8a2308d7004d8a5819a3be599",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_07",
+      "true_labels": [
+        7
+      ],
+      "pred_labels": [
+        1,
+        7
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_07.png",
+      "sha256": "e674d8e8febb915834af657cef5c720876d797b777ad721d9baa43d82d35f713",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_09",
+      "true_labels": [
+        4
+      ],
+      "pred_labels": [
+        1,
+        6
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_09.png",
+      "sha256": "ab5150023726a9897441382b77dfc12d58c7bda51029ddd6972d103ffbacac38",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_10",
+      "true_labels": [
+        6
+      ],
+      "pred_labels": [
+        1,
+        5
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_10.png",
+      "sha256": "d47cb092ba07b940098c8a3e3a74c7d75b583bb9f3cfc6e05fe2e07be5e10cdd",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_12",
+      "true_labels": [
+        3
+      ],
+      "pred_labels": [
+        1,
+        3
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_12.png",
+      "sha256": "6df36355d2da8e2cb710df31e6248f74029f46ac15deeb518524de32138f7297",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_13",
+      "true_labels": [
+        8
+      ],
+      "pred_labels": [
+        1,
+        1
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_13.png",
+      "sha256": "68881fb49920d70416e37ca5b630ba59005c4e1e514cda1f1d21fde3ae169d75",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_14",
+      "true_labels": [
+        0
+      ],
+      "pred_labels": [
+        1,
+        1
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_14.png",
+      "sha256": "c490343cde279e6680f5561da7bae2035deb7e8b01ad8c16bb5a191f9f14c6cf",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_15",
+      "true_labels": [
+        2
+      ],
+      "pred_labels": [
+        1,
+        2
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_15.png",
+      "sha256": "0fba6afa42581c5b39fdc5dea67d64adf58758fb4fcc176e76b02b501cb3656c",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_16",
+      "true_labels": [
+        7
+      ],
+      "pred_labels": [
+        5,
+        7
+      ],
+      "group": "single",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_16.png",
+      "sha256": "651e04a950465ee303050f581c16d4cea57ad70f51545c20e9f2246894a04446",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_20",
+      "true_labels": [
+        3,
+        8
+      ],
+      "pred_labels": [
+        1,
+        3
+      ],
+      "group": "double_diff",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_20.png",
+      "sha256": "d7c25c526d8b97645adb78b32a75cbe959fe14eaba2e23613350c3175805183f",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_21",
+      "true_labels": [
+        0,
+        5
+      ],
+      "pred_labels": [
+        1,
+        5
+      ],
+      "group": "double_diff",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_21.png",
+      "sha256": "00ac5262c684b54e8303db1c59e470392bd72786883892c20969a89b0f39633a",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_22",
+      "true_labels": [
+        1,
+        4
+      ],
+      "pred_labels": [
+        7,
+        9
+      ],
+      "group": "double_diff",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_22.png",
+      "sha256": "ef368e8443adce415dbb0f79667b2b69500a1671bcfb3b526134a8f4de8f3ab8",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_25",
+      "true_labels": [
+        4,
+        7
+      ],
+      "pred_labels": [
+        4,
+        9
+      ],
+      "group": "double_diff",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_25.png",
+      "sha256": "311ed1109949a420f1cf4b890193c80aff4727de64c72d3732290e5f4b0b96c5",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_28",
+      "true_labels": [
+        1,
+        9
+      ],
+      "pred_labels": [
+        0,
+        5
+      ],
+      "group": "double_diff",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_28.png",
+      "sha256": "c4c19697793010e4bcee20501a75e2357cc8a49f928c3b1c9d240d593f722306",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_29",
+      "true_labels": [
+        3,
+        6
+      ],
+      "pred_labels": [
+        5,
+        8
+      ],
+      "group": "double_diff",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_29.png",
+      "sha256": "88bd4045976d2f42c894cfc99d5139218e0dfbcd82ec9dc9f28e96e0c4f09069",
+      "total_errors_in_split": 31
+    },
+    {
+      "split": "real_test",
+      "sample_id": "th_32",
+      "true_labels": [
+        4,
+        9
+      ],
+      "pred_labels": [
+        4,
+        5
+      ],
+      "group": "double_diff",
+      "overlap_bin": null,
+      "status": "ok",
+      "file": "errors/real_test/th_32.png",
+      "sha256": "83ad961a9b143e168c695aa832fe969cc61d64a8bbc314c9022ed59da6e3fab2",
+      "total_errors_in_split": 31
+    }
+  ]
+}

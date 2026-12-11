@@ -108,3 +108,7 @@ Cấu trúc triển khai theo các gói việc. Chốt một môi trường PyTo
 - Tạo dữ liệu trên ổ cục bộ của phiên, lưu manifest và kết quả cần giữ lên Drive; tránh đọc từng ảnh nhỏ từ Drive trong vòng lặp huấn luyện.
 - Nếu thiếu tài nguyên: giảm batch, dùng cache/on-the-fly tái lập, giảm số mẫu train theo phiên bản đã ghi rõ; ghi rõ thay đổi. Giữ test đã khóa để đánh giá cuối.
 - Nếu CapsNet không học ở tuần 2: kiểm tra shape, norm, loss, gradient và khả năng overfit tập nhỏ trước. Giữ kết quả không thuận lợi; không đổi sang CNN rồi vẫn gọi sản phẩm là CapsNet.
+
+## Sản phẩm cuối
+
+`src/overlap_digits/models/` hiện triển khai đầy đủ Conv, PrimaryCaps, DigitCaps 65 lớp và routing. `src/overlap_digits/inference.py` giữ hợp đồng tensor và argmax. `deploy/streamlit-e2e/` gọi pipeline P06-A/B đã chốt. [Kiến trúc triển khai và artifact](DEPLOYMENT.md)

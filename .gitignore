@@ -13,3 +13,25 @@ data/processed/*
 output/
 __pycache__/
 *.pyc
+
+# Runtime, private artifacts and deployment credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+**/secrets.toml
+*.pt
+*.pth
+*.safetensors
+*.npy
+*.npz
+*.sqlite3*
+*.zip
+*.log
+.ipynb_checkpoints/
+.pytest_cache/
+.cache/
+venv/
+private-artifacts/
+private-data/
+artifacts/

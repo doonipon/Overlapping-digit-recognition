@@ -1,0 +1,38 @@
+{
+  "schema": "e2a-weighted-sampling-v1",
+  "experiment": "E2-A-group-balanced-sampling",
+  "inherits_e1_config": "experiments/e1/config.json",
+  "base_e1_config_sha256": "0bb7762ce5047aec1f9b027f00814c7e5f302131932713df8037eae422c3529a",
+  "e1_manifest_sha256": "a6c8ce5485ef4dcad1d1e8b78371425a539056c9ee490d0f4b540a809446aabb",
+  "e0_dataset_lock_sha256": "7e3fbe2557b1e571d9fbe1d150261d9c8c307d3cd32c7f86bae684793f748120",
+  "num_samples_per_epoch": 120000,
+  "replacement": true,
+  "group_definition": "single / double_same / double_diff from manifest labels; validation data is never sampled",
+  "target_group_probabilities": {
+    "single": 0.4,
+    "double_same": 0.2,
+    "double_diff": 0.4
+  },
+  "expected_group_source_counts": {
+    "single": 10000,
+    "double_same": 20000,
+    "double_diff": 90000
+  },
+  "expected_overlap_counts_by_group": {
+    "double_same": {"none": 5000, "low": 5000, "medium": 5000, "high": 5000},
+    "double_diff": {"none": 22500, "low": 22500, "medium": 22500, "high": 22500}
+  },
+  "expected_draws_per_class": {
+    "single_class": 4800.0,
+    "repeated_pair_class": 2400.0,
+    "different_pair_class": 1066.6666666666667
+  },
+  "sampler_seed_rule": "reuse E1 model_seed=42; deterministic epoch generator initialized by E1 seed_epoch_sampler(seed, epoch)",
+  "sampler_implementation": "torch.utils.data.WeightedRandomSampler with replacement=True and per-sample weight target_group_probability/group_population",
+  "training_config_overrides": {},
+  "notes": [
+    "Model, Margin Loss, Adam, learning rate, weight decay, batch size, epochs, early stopping, augmentation, validation and budget are inherited unchanged from the pinned E1 config.",
+    "The 40/20/40 rates are expectations, not exact per-epoch quotas.",
+    "Use E1's accepted training Manifest and E0 validation only; no test split is opened."
+  ]
+}

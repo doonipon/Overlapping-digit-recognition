@@ -24,3 +24,10 @@
 | [archive/INITIAL_RESEARCH.md](archive/INITIAL_RESEARCH.md) | Câu hỏi nghiên cứu ban đầu; các điểm còn ảnh hưởng triển khai được đưa vào tài liệu hiện hành |
 
 Thứ tự đọc: **PLAN → ARCHITECTURE → DATA → EVALUATION**; mở `research/` khi cần truy nguồn và `archive/` khi cần đối chiếu lịch sử.
+
+## Bàn giao cuối
+
+- [Huấn luyện và tái lập E0/E1/E2](TRAINING.md)
+- [Ứng dụng Streamlit và triển khai](DEPLOYMENT.md)
+- [Evidence cuối](evidence/final/README.md)
+- [Trạng thái Issue và nghiệm thu](FINAL_STATUS.md)

@@ -1,0 +1,81 @@
+﻿split,sample_id,true_labels,pred_labels,group,overlap_bin,status,file,sha256,total_errors_in_split
+synthetic_val,p04-mnist-39000-v1-val-c00-0018,[0],"[0, 6]",single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c00-0018.png,2ba6ba6dcdca1d76d90df20b154326ea47c013fd4f4c342d7af606aaa37fe7a8,1386
+synthetic_val,p04-mnist-39000-v1-val-c00-0020,[0],"[1, 6]",single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c00-0020.png,07d0917f79acc01db9a6776e97169fa40b81b07eb52a8c691ba5fec432cda501,1386
+synthetic_val,p04-mnist-39000-v1-val-c00-0031,[0],"[0, 0]",single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c00-0031.png,c6ac6d9602e6b30005c02b5f68d422a4f888e1ac566bae0b26630d91d8f0b342,1386
+synthetic_val,p04-mnist-39000-v1-val-c00-0045,[0],"[0, 0]",single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c00-0045.png,456b03d813f46fcf72a4b63f47c5ae77b2d23e1298dea56f544b240beeaed251,1386
+synthetic_val,p04-mnist-39000-v1-val-c00-0049,[0],"[0, 3]",single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c00-0049.png,503ddc065c516bfe08d91fb01e16e54ccfdb793a22b9530501f2a796f8447218,1386
+synthetic_val,p04-mnist-39000-v1-val-c01-0022,[1],[2],single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c01-0022.png,8503c56319532c436d4648a2ee32af074bf2753d073d243efa3835112e4a35f9,1386
+synthetic_val,p04-mnist-39000-v1-val-c02-0013,[2],"[2, 5]",single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c02-0013.png,1462bea2625d779284addcc1e1523f69d29770db98629743416966d93730c7e1,1386
+synthetic_val,p04-mnist-39000-v1-val-c02-0018,[2],"[0, 2]",single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c02-0018.png,bc62c577615500e35310ac5fcb91915d8fb66b1fff342331021a0d82424f3679,1386
+synthetic_val,p04-mnist-39000-v1-val-c02-0022,[2],[7],single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c02-0022.png,453dd2ef75b5fbe89b5f18df14398ecde2421aa4017417a1e377ad9ff1b17d3c,1386
+synthetic_val,p04-mnist-39000-v1-val-c02-0040,[2],[4],single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c02-0040.png,b0dbd81a9544522c5c6a824fc5da4a5e06f19826118fd1d358c58119e2a2e2a1,1386
+synthetic_val,p04-mnist-39000-v1-val-c02-0044,[2],"[2, 4]",single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c02-0044.png,eda6cb860c1a0075c8f04aae2ed38f00c9431a93f2f3bac8fbfe4b7c16dbea69,1386
+synthetic_val,p04-mnist-39000-v1-val-c03-0019,[3],"[2, 3]",single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c03-0019.png,d3b78ed5c8764f86efa61ffc3d01620f851aad372a8960dfbc041d27ca20d9fc,1386
+synthetic_val,p04-mnist-39000-v1-val-c03-0020,[3],[8],single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c03-0020.png,372dd9d4bdb26b79173febfb0181aa8e1d9566ccbf5b115ceb8b1599776efa24,1386
+synthetic_val,p04-mnist-39000-v1-val-c03-0032,[3],"[3, 3]",single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c03-0032.png,44551ef8f08fcbb3d7f0d40f4e2614d708f3341081462f4b4978c5ffe59c4568,1386
+synthetic_val,p04-mnist-39000-v1-val-c03-0040,[3],"[1, 3]",single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c03-0040.png,d1b22741a3eed139c8d031e263cc8ec652e84d3adcca943cbc16ec774c99e070,1386
+synthetic_val,p04-mnist-39000-v1-val-c03-0041,[3],"[6, 7]",single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c03-0041.png,d5ab164f195b8a9c1d95559ffa42817af8a225dccef8321b5c7bd49346c40f30,1386
+synthetic_val,p04-mnist-39000-v1-val-c04-0007,[4],"[1, 4]",single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c04-0007.png,afef0dc326d07ba1d418ed7094d3bde0755c4266b868f70b210cf2f0133e2ebf,1386
+synthetic_val,p04-mnist-39000-v1-val-c04-0027,[4],"[1, 4]",single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c04-0027.png,6e2ce660baf4792f1cb0634b11020640ef13b1e3d678bb6bf41d2d7d4cbea2e1,1386
+synthetic_val,p04-mnist-39000-v1-val-c04-0035,[4],"[1, 4]",single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c04-0035.png,0055a21e6e89a713d3e8d02f9d35dd8784633c011555420f53f92500d0b821f7,1386
+synthetic_val,p04-mnist-39000-v1-val-c04-0040,[4],"[1, 4]",single,,ok,errors/synthetic_val/p04-mnist-39000-v1-val-c04-0040.png,a74ea05a44d23d471c7fb5c5bde7c703d778a0c519b32836ecdf8eb2415f8308,1386
+real_dev,ph_02,[1],"[1, 2]",single,,ok,errors/real_dev/ph_02.png,9cad9f89c3d65e198352b90ebec97aec5e13eb0434889a7d059606215ad614a2,50
+real_dev,ph_03,[2],"[2, 2]",single,,ok,errors/real_dev/ph_03.png,5b55f921ca9fbf078adc33f8885daec41c9220796891fe2cf52b11be82d3e7e6,50
+real_dev,ph_05,[4],"[1, 4]",single,,ok,errors/real_dev/ph_05.png,1ee915d92f753a87b3a1b5b29a7a89db1bf29f1271a9e7abefa75b572de41c46,50
+real_dev,ph_07,[6],"[0, 6]",single,,ok,errors/real_dev/ph_07.png,bd4bb058140ec084c682b1290c7442f64cb8a33887f8436066c642e37ab54611,50
+real_dev,ph_08,[7],"[7, 7]",single,,ok,errors/real_dev/ph_08.png,80611dbf331149b3d1c97bbc7adfa835223f68b8cb7ad62f2562537efb2d4f2f,50
+real_dev,ph_09,[8],"[0, 9]",single,,ok,errors/real_dev/ph_09.png,13c9deaa7efe9ed295189b3c20d3322e92b492f18c190a33e8a61492c13ef4f7,50
+real_dev,ph_10,[9],"[9, 9]",single,,ok,errors/real_dev/ph_10.png,2ab9fa8fffb507b3bd0513b97f67bf31bf7affdd3b873b019f81177d07b23c44,50
+real_dev,ph_14,[6],"[0, 6]",single,,ok,errors/real_dev/ph_14.png,c39c139d29a8528df54443d04413e917923ff2b1202c4624264ab78273649535,50
+real_dev,ph_15,[8],"[0, 9]",single,,ok,errors/real_dev/ph_15.png,f95e3d184d67da1c4b47fb712eef95fcb39d14ad5fa5fa253a0ddd390e8fc82e,50
+real_dev,ph_16,[1],"[1, 1]",single,,ok,errors/real_dev/ph_16.png,e9db8a8c4fe9fe050a26f9e9b27901e0bd12dd40bd3a7809560a67503e1a4025,50
+real_dev,ph_17,[9],"[1, 9]",single,,ok,errors/real_dev/ph_17.png,69ec865c4eeb07b4af971a92f22125baa61cae3c2e12129c1443ad8ecc6360d3,50
+real_dev,ph_20,"[1, 6]","[6, 6]",double_diff,,ok,errors/real_dev/ph_20.png,7976ff78268f6e1a0c3bf1a0344a3a228bc0de9b2f5b8f231962691010bdbd76,50
+real_dev,ph_24,"[1, 9]","[6, 9]",double_diff,,ok,errors/real_dev/ph_24.png,155219b75cb17bb0538fbd1b7536f48ef8031aab758a46296eba5b020c3b85ef,50
+real_dev,ph_28,"[1, 8]","[2, 8]",double_diff,,ok,errors/real_dev/ph_28.png,9cd3bf8b0f7a032ddd6a790bd5e50e96072bf9d3fda29ee857d3703bc5742a3c,50
+real_dev,ph_29,"[4, 6]","[6, 6]",double_diff,,ok,errors/real_dev/ph_29.png,2acc4ee8937fdaa41eae044be3b1a78b200ba0554193b301c30a8fe7e7a1cec1,50
+real_dev,ph_35,"[1, 1]","[4, 4]",double_same,,ok,errors/real_dev/ph_35.png,ff49fcb8edf6f4affba49b8455e469e82b5d08d0f24f84cb5876664ea88c97ff,50
+real_dev,ph_36,"[2, 2]","[2, 3]",double_same,,ok,errors/real_dev/ph_36.png,071ee2e9beb3429a8611080c40a2b050aa3ff3b0dfd291b8153004898031e86a,50
+real_dev,qa_01,[1],"[1, 1]",single,,ok,errors/real_dev/qa_01.png,4839ccfb79e5ad84ae8856da594c990c28099a790891a0c9d04a8efcb694006a,50
+real_dev,qa_02,[3],"[3, 3]",single,,ok,errors/real_dev/qa_02.png,d782f161932247ef1980ae3bfa82a5f3ad41db93ebcaf09b6082d7ff1fe7400c,50
+real_dev,qa_03,[4],"[1, 4]",single,,ok,errors/real_dev/qa_03.png,85707b5f99b0f6727b421a2e52d0eaf81ecbb49f3eaf07e25d9ffc471c976bde,50
+synthetic_test,p04-mnist-39000-v1-test-c00-0020,[0],"[0, 0]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c00-0020.png,148983ba79a2369e27641c2774046108447102bf9939b189164c375cb6a21d05,1477
+synthetic_test,p04-mnist-39000-v1-test-c00-0021,[0],[3],single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c00-0021.png,beb91b600272606ddfd5012f03157c96ac0ca8a6a0b4626ad49e108097ff83d2,1477
+synthetic_test,p04-mnist-39000-v1-test-c00-0035,[0],"[0, 6]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c00-0035.png,129479d9d66f276dbd25e581b20d2b2e119a0efbdbd046796c6cff9da25a9467,1477
+synthetic_test,p04-mnist-39000-v1-test-c00-0041,[0],"[0, 0]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c00-0041.png,09d86f27aa7f92aaed9a234cee13b17aab09d7a51acb9ceb5e3dd54a3a30c322,1477
+synthetic_test,p04-mnist-39000-v1-test-c00-0044,[0],"[0, 5]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c00-0044.png,d646a1dde431cdb9eca6d35357825e83c874d38a0e062b7379e878fd25f2edd8,1477
+synthetic_test,p04-mnist-39000-v1-test-c00-0048,[0],"[0, 7]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c00-0048.png,187b1629272de7e5581fde315b25893de9db7ff0c46e830a5b339cf65b6b76b7,1477
+synthetic_test,p04-mnist-39000-v1-test-c02-0039,[2],"[1, 2]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c02-0039.png,340e6a008218770da691c4210e11fb9b00b62d4726697e5c1e66ff36e4862d03,1477
+synthetic_test,p04-mnist-39000-v1-test-c03-0013,[3],"[2, 3]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c03-0013.png,470a12b538d0e467ee1874dddc3af4269b7d559559257218bff20bb7841b71f2,1477
+synthetic_test,p04-mnist-39000-v1-test-c03-0015,[3],"[3, 3]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c03-0015.png,406949863e23f3878c0ade28b7c8c4da101a205bab1e9bc30bb2818f67803e72,1477
+synthetic_test,p04-mnist-39000-v1-test-c03-0017,[3],"[1, 3]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c03-0017.png,5b07d131ae56ca190cdc1cc5f07ac004f9690dfa939684b182a4c3f1b4bdce8c,1477
+synthetic_test,p04-mnist-39000-v1-test-c03-0031,[3],"[3, 6]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c03-0031.png,e4aaff2fe05d439fdb3dcfd67f7bb5b1808befb02d912f27bf7ef786ffb9c8a9,1477
+synthetic_test,p04-mnist-39000-v1-test-c04-0007,[4],"[1, 4]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c04-0007.png,466e3b75937f02b1bb06cc601df2cd8316cca301c63b52c05b5a1fd486322746,1477
+synthetic_test,p04-mnist-39000-v1-test-c04-0011,[4],"[1, 4]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c04-0011.png,3663ccd61aa551d6ac72d5ba1eaf539b908ac347515b3b0c10c9a35a7dd1f005,1477
+synthetic_test,p04-mnist-39000-v1-test-c04-0019,[4],"[1, 6]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c04-0019.png,bdca33af080b17fd59a6376c39c32c81477c1f901759df7fc0a8c4c8dce2316c,1477
+synthetic_test,p04-mnist-39000-v1-test-c04-0021,[4],"[4, 9]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c04-0021.png,52135a523a7379c96ee5f1ddf5950441c73f3708e41e6cf1d7f68b53b243dbd4,1477
+synthetic_test,p04-mnist-39000-v1-test-c05-0019,[5],[7],single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c05-0019.png,95890b59fb2cbcf3505f4d8756edbdcfdb0cbfc783c492e585a5c9fe9c086eff,1477
+synthetic_test,p04-mnist-39000-v1-test-c05-0027,[5],"[2, 5]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c05-0027.png,b7c6f67634dd41cfbe026934d7793fb675b5710262cff37389f583434a4664d0,1477
+synthetic_test,p04-mnist-39000-v1-test-c05-0040,[5],[3],single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c05-0040.png,8c251ea314c7b91c3ea3a5c8de5979d29aad433c262a9b56ae590b1d77ffed93,1477
+synthetic_test,p04-mnist-39000-v1-test-c05-0046,[5],"[5, 5]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c05-0046.png,f3485b22fbae99cd2db5f0f81fac2ab3242d54925a154abdd8092713829dd438,1477
+synthetic_test,p04-mnist-39000-v1-test-c05-0049,[5],"[4, 5]",single,,ok,errors/synthetic_test/p04-mnist-39000-v1-test-c05-0049.png,36b4c60a7f6257cc9d610fd8f45cc699b1718fa245b40d5821b1d01f53db0f33,1477
+real_test,th_01,[3],"[1, 3]",single,,ok,errors/real_test/th_01.png,3f5f0348c9eac45e75d74a70679f3729048a775e212a5b1211c0c72ff4b69ec5,31
+real_test,th_02,[8],"[1, 1]",single,,ok,errors/real_test/th_02.png,980eec12cc3bb4ab7570c361bb90375dd284fd2abebd477dfe7ab8cdf37cceca,31
+real_test,th_03,[1],"[1, 1]",single,,ok,errors/real_test/th_03.png,2d767874bcfe057022907afe59b62af0d99884a154d159c1644a0715af4d1d02,31
+real_test,th_05,[0],"[1, 7]",single,,ok,errors/real_test/th_05.png,2f0f50c1e6ed5fcfb43ec367385a5454668c484fc91ed1f0dc319c2548971a41,31
+real_test,th_06,[2],"[1, 2]",single,,ok,errors/real_test/th_06.png,24a45d62e4607b8d237c1130b273b3d99e8976d8a2308d7004d8a5819a3be599,31
+real_test,th_07,[7],"[1, 7]",single,,ok,errors/real_test/th_07.png,e674d8e8febb915834af657cef5c720876d797b777ad721d9baa43d82d35f713,31
+real_test,th_09,[4],"[1, 6]",single,,ok,errors/real_test/th_09.png,ab5150023726a9897441382b77dfc12d58c7bda51029ddd6972d103ffbacac38,31
+real_test,th_10,[6],"[1, 5]",single,,ok,errors/real_test/th_10.png,d47cb092ba07b940098c8a3e3a74c7d75b583bb9f3cfc6e05fe2e07be5e10cdd,31
+real_test,th_12,[3],"[1, 3]",single,,ok,errors/real_test/th_12.png,6df36355d2da8e2cb710df31e6248f74029f46ac15deeb518524de32138f7297,31
+real_test,th_13,[8],"[1, 1]",single,,ok,errors/real_test/th_13.png,68881fb49920d70416e37ca5b630ba59005c4e1e514cda1f1d21fde3ae169d75,31
+real_test,th_14,[0],"[1, 1]",single,,ok,errors/real_test/th_14.png,c490343cde279e6680f5561da7bae2035deb7e8b01ad8c16bb5a191f9f14c6cf,31
+real_test,th_15,[2],"[1, 2]",single,,ok,errors/real_test/th_15.png,0fba6afa42581c5b39fdc5dea67d64adf58758fb4fcc176e76b02b501cb3656c,31
+real_test,th_16,[7],"[5, 7]",single,,ok,errors/real_test/th_16.png,651e04a950465ee303050f581c16d4cea57ad70f51545c20e9f2246894a04446,31
+real_test,th_20,"[3, 8]","[1, 3]",double_diff,,ok,errors/real_test/th_20.png,d7c25c526d8b97645adb78b32a75cbe959fe14eaba2e23613350c3175805183f,31
+real_test,th_21,"[0, 5]","[1, 5]",double_diff,,ok,errors/real_test/th_21.png,00ac5262c684b54e8303db1c59e470392bd72786883892c20969a89b0f39633a,31
+real_test,th_22,"[1, 4]","[7, 9]",double_diff,,ok,errors/real_test/th_22.png,ef368e8443adce415dbb0f79667b2b69500a1671bcfb3b526134a8f4de8f3ab8,31
+real_test,th_25,"[4, 7]","[4, 9]",double_diff,,ok,errors/real_test/th_25.png,311ed1109949a420f1cf4b890193c80aff4727de64c72d3732290e5f4b0b96c5,31
+real_test,th_28,"[1, 9]","[0, 5]",double_diff,,ok,errors/real_test/th_28.png,c4c19697793010e4bcee20501a75e2357cc8a49f928c3b1c9d240d593f722306,31
+real_test,th_29,"[3, 6]","[5, 8]",double_diff,,ok,errors/real_test/th_29.png,88bd4045976d2f42c894cfc99d5139218e0dfbcd82ec9dc9f28e96e0c4f09069,31
+real_test,th_32,"[4, 9]","[4, 5]",double_diff,,ok,errors/real_test/th_32.png,83ad961a9b143e168c695aa832fe969cc61d64a8bbc314c9022ed59da6e3fab2,31
