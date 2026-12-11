@@ -157,4 +157,4 @@ Nếu chậm, giảm số seed/cấu hình trước; giữ dữ liệu đúng, C
 
 ## Cập nhật trạng thái khi bàn giao
 
-Phân công và deadline ở trên lưu lịch sử kế hoạch. Xem [trạng thái Issue và nghiệm thu](FINAL_STATUS.md) và [evidence cuối](evidence/final/README.md). Streamlit E2 là giao diện sản phẩm được chọn sau giai đoạn Gradio, không thay đổi phân công ban đầu.
+Phân công và deadline ở trên lưu lịch sử kế hoạch. Xem [trạng thái Issue và nghiệm thu](FINAL_STATUS.md) và [evidence cuối](evidence/final/README.md). Streamlit E2 là giao diện sản phẩm chính thức sau khi PR #40 được merge. Lịch và checklist Gradio ở trên ghi lại phạm vi ban đầu. Xem [biên bản bàn giao](evidence/FINAL_HANDOFF_20261211.md) để đối chiếu checklist theo phiên bản cuối.
