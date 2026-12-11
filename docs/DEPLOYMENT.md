@@ -2,6 +2,8 @@
 
 Ứng dụng chính thức chạy E2 epoch 25 trên CPU FP32. Upload PNG/JPEG hoặc vẽ trên canvas. Hai đường nhập dùng chung P06-A global real-v2, CapsNet, 65 lớp và argmax P06-B. [Website chính thức](https://overlapping-digit-recognition-gvvfdmymyh9ox7ocucnkhk.streamlit.app/)
 
+[PR #40](https://github.com/doonipon/Overlapping-digit-recognition/pull/40) đưa Streamlit E2 vào main và thay thế Gradio của PR #38. Xem [trạng thái bàn giao](FINAL_STATUS.md) và [checklist evidence](evidence/FINAL_HANDOFF_20261211.md).
+
 ## Chạy local
 
 Từ repository root với Python 3.12, cài `python -m pip install -r deploy/streamlit-e2e/requirements.txt`. Xin owner hai artifact qua kho Hugging Face **Private** hiện có. Chỉ đưa model inference-only và config vào môi trường chạy. Các checksum nằm trong [hướng dẫn app](../deploy/streamlit-e2e/README.md).
